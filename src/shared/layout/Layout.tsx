@@ -1,7 +1,7 @@
 import { ShieldIcon } from "lucide-react";
-import { PropsWithChildren } from "react";
+import { Outlet } from "react-router-dom";
 
-export default function Layout(props: PropsWithChildren) {
+export default function Layout() {
   return (
     <div className="grid grid-rows-layout h-screen">
       <header className="bg-primary px-8 flex justify-between items-center">
@@ -18,7 +18,9 @@ export default function Layout(props: PropsWithChildren) {
             <li></li>
           </ul>
         </nav>
-        <main>{props.children}</main>
+        <main>
+          <Outlet />
+        </main>
       </section>
     </div>
   );
