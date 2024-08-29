@@ -1,0 +1,3 @@
+-> data de nascimento
+-> Cadastro - > Seleção de planos -> 3 planos -> Cartão de crédito -> Atrela certificado
+-> Agendar entrevista enotariado
