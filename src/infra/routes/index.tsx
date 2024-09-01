@@ -5,9 +5,9 @@ import { ProtectedRoute } from "./ProtectedRoute";
 import Layout from "../../shared/layout/Layout";
 import Home from "../../features/Home";
 import Cadastro from "../../features/Cadastro";
+import Listagem from "../../features/Home/Listagem";
 
 function Routes() {
-
   const routes = createBrowserRouter([
     {
       path: "/",
@@ -37,9 +37,17 @@ function Routes() {
               <Home />
             </ProtectedRoute>
           ),
-        }
-      ]
-    }
+        },
+        {
+          path: Paths.TMP,
+          element: (
+            <ProtectedRoute>
+              <Listagem />
+            </ProtectedRoute>
+          ),
+        },
+      ],
+    },
   ]);
 
   return <RouterProvider router={routes} />;
