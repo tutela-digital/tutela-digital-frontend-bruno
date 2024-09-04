@@ -6,7 +6,7 @@ import { FaShieldAlt } from "react-icons/fa";
 export default function Layout() {
   return (
     <div className="grid grid-rows-layout h-screen">
-      <header className="bg-primary px-10 flex flex justify-start items-center">
+      <header className="bg-primary px-10 flex justify-start items-center">
         <FaShieldAlt fontSize={30} color="#fff" /> <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
       </header>
       <section className="grid grid-cols-layout">
