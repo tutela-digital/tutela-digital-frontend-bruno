@@ -1,13 +1,29 @@
 import { ShieldIcon } from "lucide-react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import Notificacoes from "../notificacoes";
-import { FaShieldAlt } from "react-icons/fa";
+import { FaPowerOff, FaShieldAlt } from "react-icons/fa";
+import { Paths } from "../../infra/paths";
 
 export default function Layout() {
+
+  const navigate = useNavigate();
+
   return (
     <div className="grid grid-rows-layout h-screen">
-      <header className="bg-primary px-10 flex justify-start items-center">
-        <FaShieldAlt fontSize={30} color="#fff" /> <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
+      <header className="bg-primary px-10 flex justify-between items-center">
+        <div className="flex justify-between items-center">
+          <FaShieldAlt fontSize={30} color="#fff" /> <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
+        </div>
+        <div className="flex justify-between items-center text-white">
+          <span className="mr-5 font-bold">Olá, Rodolfo Ramos</span>
+          <button className="flex justify-between items-center text-primary hover:opacity-90 bg-white px-2 py-1 rounded-md"
+            onClick={() => {
+              navigate(Paths.LOGIN)
+            }}
+          >
+            <FaPowerOff fontSize={16} color="#825b3b" /> <span className="ml-1 font-bold">Sair</span>
+          </button>
+        </div>
       </header>
       <section className="grid grid-cols-layout">
         <nav className="bg-[#ededed] text-[#21242B] shadow-sm">

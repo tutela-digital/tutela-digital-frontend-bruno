@@ -1,10 +1,13 @@
 import Button from "./Button";
 import PinInput from "./PinCode";
 import useModalMFA from "../hooks/useModalMFA";
+import { useNavigate } from "react-router-dom";
+import { Paths } from "../../../infra/paths";
 
 const ModalMFA = () => {
 
   const { isOpen, closeModal } = useModalMFA();
+  const navigate = useNavigate();
 
   if (!isOpen) return null;
 
@@ -22,7 +25,10 @@ const ModalMFA = () => {
         <Button
           title="Validar código de ativação"
           className="text-center w-auto block mx-auto mt-4 py-1 border-primary border-2"
-          onClick={closeModal}
+          onClick={() => {
+            closeModal();
+            navigate(Paths.HOME);
+          }}
         />
       </div>
     </div>
