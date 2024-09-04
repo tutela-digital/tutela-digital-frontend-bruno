@@ -68,7 +68,7 @@ function Index() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <li className="relative py-3 gap-1 flex flex-col items-center w-full cursor-pointer border-l-4 hover:border-[#301A8E]">
+        <li className="relative py-3 gap-1 flex flex-col items-center w-full cursor-pointer border-l-4 hover:border-[#301A8E] border-[#555]">
           <IoNotificationsOutline className="w-6 h-6" />
           <span className="text-[9px] text-center">Notificações</span>
 
@@ -85,25 +85,22 @@ function Index() {
               return (
                 <div
                   key={notification.id}
-                  className={`mb-4 last:mb-0 p-3 rounded-lg transition-colors ${
-                    notification.read
-                      ? "bg-gray-50 hover:bg-gray-100"
-                      : "bg-blue-50 hover:bg-blue-100"
-                  }`}
+                  className={`mb-4 last:mb-0 p-3 rounded-lg transition-colors ${notification.read
+                    ? "bg-gray-50 hover:bg-gray-100"
+                    : "bg-blue-50 hover:bg-blue-100"
+                    }`}
                 >
                   <div className="flex items-center">
                     <Icon
-                      className={`h-5 w-5 mr-2 ${
-                        notification.read ? "text-gray-400" : "text-blue-500"
-                      }`}
+                      className={`h-5 w-5 mr-2 ${notification.read ? "text-gray-400" : "text-blue-500"
+                        }`}
                     />
                     <div>
                       <p
-                        className={`text-sm ${
-                          notification.read
-                            ? "text-gray-600"
-                            : "text-gray-900 font-medium"
-                        }`}
+                        className={`text-sm ${notification.read
+                          ? "text-gray-600"
+                          : "text-gray-900 font-medium"
+                          }`}
                       >
                         {notification.message}
                       </p>
