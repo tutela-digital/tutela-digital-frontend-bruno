@@ -6,7 +6,7 @@ import Input from "./components/Input";
 import useModalMFA from "./hooks/useModalMFA";
 import ModalMFA from "./components/ModalMFA";
 import { FaShieldAlt } from "react-icons/fa";
-import ModalCadastro from "../Cadastro/ModalCadastro";
+import ModalCadastro from "../Cadastro/components/ModalCadastro";
 import useModalCadastro from "../Cadastro/hooks/useModalCadastro";
 
 type Inputs = {
