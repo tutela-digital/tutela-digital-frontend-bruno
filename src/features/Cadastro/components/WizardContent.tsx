@@ -25,22 +25,22 @@ export default function WizardContent({ step }: { step: Step }) {
   return (
     <div className="relative min-h-72">
       <div
-        className={`transition-opacity duration-300 ${isFading ? 'opacity-0' : 'opacity-100'
+        className={`min-h-72 transition-opacity duration-300 ${isFading ? 'opacity-0' : 'opacity-100'
           }`}
       >
-        <div className={`${fadeStep === Step.DADOS_PESSOAIS ? '' : 'hidden'}`}>
+        <div className={`${fadeStep === Step.DADOS_PESSOAIS ? '' : 'hidden'} min-h-72`}>
           <DadosPessoais />
         </div>
-        <div className={`${fadeStep === Step.PLANO ? '' : 'hidden'}`}>
+        <div className={`${fadeStep === Step.PLANO ? '' : 'hidden'} min-h-72`}>
           <Plano />
         </div>
-        <div className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'}`}>
+        <div className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'} min-h-72`}>
           <Agendamento />
         </div>
-        <div className={`${fadeStep === Step.CERTIFICADO ? '' : 'hidden'}`}>
+        <div className={`${fadeStep === Step.CERTIFICADO ? '' : 'hidden'} min-h-72`}>
           <Certificado />
         </div>
-        <div className={`${fadeStep === Step.PAGAMENTO ? '' : 'hidden'}`}>
+        <div className={`${fadeStep === Step.PAGAMENTO ? '' : 'hidden'} min-h-72`}>
           <Pagamento />
         </div>
       </div>

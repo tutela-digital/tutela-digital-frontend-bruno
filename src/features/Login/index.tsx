@@ -81,7 +81,7 @@ export default function Login() {
               )
             }
 
-            <div className="flex items-center mb-4">
+            <div className="flex items-center mb-4 mt-2">
               <input
                 id="default-checkbox"
                 type="checkbox"
