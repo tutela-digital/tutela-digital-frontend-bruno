@@ -16,6 +16,7 @@ export default function DadosPessoais() {
           <label className="text-gray-600 font-bold">CPF</label>
           <Input
             placeholder="123.456.789-10"
+            mask="999.999.999-99"
             type="text"
             className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
           />
@@ -23,6 +24,7 @@ export default function DadosPessoais() {
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Celular (WhatsApp)</label>
           <Input
+            mask="(99) 9 9999-9999"
             placeholder="(99) 9 9999-9999"
             type="text"
             className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"

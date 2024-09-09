@@ -1,6 +1,16 @@
+import { useState } from "react";
 import Button from "../../Login/components/Button";
 
-export default function Plano() {
+enum Plano {
+  ANUAL = "ANUAL",
+  SEMESTRAL = "SEMESTRAL",
+  TRIMESTRAL = "TRIMESTRAL",
+}
+
+export default function PlanoStep() {
+
+  const [plano, setPlano] = useState<Plano | undefined>();
+
   return (
     <div className="my-10 flex w-5/6 mx-auto gap-6">
       <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
@@ -13,7 +23,15 @@ export default function Plano() {
 
         <Button
           title="Selecionar plano"
-          className="w-auto rounded-lg mx-auto uppercase bg-white text-primary border-primary border-2"
+          onClick={() => {
+            setPlano(Plano.ANUAL);
+          }}
+          className={`
+            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${plano === Plano.ANUAL
+              ? "bg-primary text-white"
+              : "bg-white text-primary"
+            }
+          `}
         />
       </div>
       <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
@@ -26,7 +44,15 @@ export default function Plano() {
 
         <Button
           title="Selecionar plano"
-          className="w-auto rounded-lg mx-auto uppercase bg-white text-primary border-primary border-2"
+          onClick={() => {
+            setPlano(Plano.SEMESTRAL);
+          }}
+          className={`
+            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${plano === Plano.SEMESTRAL
+              ? "bg-primary text-white"
+              : "bg-white text-primary"
+            }
+          `}
         />
       </div>
       <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
@@ -39,7 +65,15 @@ export default function Plano() {
 
         <Button
           title="Selecionar plano"
-          className="w-auto rounded-lg mx-auto uppercase bg-white text-primary border-primary border-2"
+          onClick={() => {
+            setPlano(Plano.TRIMESTRAL);
+          }}
+          className={`
+            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${plano === Plano.TRIMESTRAL
+              ? "bg-primary text-white"
+              : "bg-white text-primary"
+            }
+          `}
         />
       </div>
     </div>

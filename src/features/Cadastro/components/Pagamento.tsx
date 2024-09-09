@@ -6,6 +6,7 @@ export default function Pagamento() {
       <div>
         <label className="text-gray-600 font-bold">Número do cartão</label>
         <Input
+          mask="9999-9999-9999-9999"
           placeholder="1234-5678-9876-5432"
           type="text"
           className="mb-0 shadow-none w-full rounded-xl mt-0"
@@ -23,6 +24,7 @@ export default function Pagamento() {
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Data de validade</label>
           <Input
+            mask="99/99"
             placeholder="12/23"
             type="text"
             className="mb-0 shadow-none w-full rounded-xl mt-0 uppercase"
@@ -31,6 +33,7 @@ export default function Pagamento() {
         <div className="flex-1">
           <label className="text-gray-600 font-bold">CVV</label>
           <Input
+            mask="999"
             placeholder="Ex: 999"
             type="text"
             className="mb-0 shadow-none w-full rounded-xl mt-0"

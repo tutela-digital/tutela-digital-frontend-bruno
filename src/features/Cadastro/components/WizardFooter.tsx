@@ -19,7 +19,7 @@ export default function WizardFooter() {
         disabled={isFirst}
       />
       <Button
-        title={isLast ? "Salvar dados" : "Próximo"}
+        title={isLast ? "Concluir" : "Próximo"}
         className="text-center w-auto block py-1 border-primary border-2"
         onClick={() => {
           if (isLast) {

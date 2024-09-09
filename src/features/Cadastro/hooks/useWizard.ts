@@ -19,8 +19,8 @@ export const steps: Steps[] = [
   { id: 1, label: "Dados", description: "Dados básicos", value: Step.DADOS_PESSOAIS },
   { id: 2, label: "Plano", description: "Escolha um plano", value: Step.PLANO },
   { id: 3, label: "Pagamento", description: "Valor do plano", value: Step.PAGAMENTO },
-  { id: 4, label: "Agendamento", description: "Agendar verificação de identidade", value: Step.AGENDAMENTO },
-  { id: 5, label: "Login", description: "Configurar certificado", value: Step.CERTIFICADO },
+  { id: 4, label: "Login", description: "Configurar certificado", value: Step.CERTIFICADO },
+  { id: 5, label: "Agendamento", description: "Agendar verificação de identidade", value: Step.AGENDAMENTO },
 ];
 
 interface State {
