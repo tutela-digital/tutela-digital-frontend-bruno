@@ -1,8 +1,7 @@
+import { ptBR } from "date-fns/locale";
 import { useState } from "react";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
-import { ptBR } from "date-fns/locale";
-import Select from "../../../shared/components/Select";
 
 const generateTimeOptions = () => {
   const options = [];
@@ -23,10 +22,11 @@ const timeOptions = generateTimeOptions();
 export default function Agendamento() {
 
   const [selected, setSelected] = useState<Date>();
+  const [time, setTime] = useState<string>();
 
   return (
     <div className="my-2 justify-center flex">
-      <div className="flex gap-4 mt-0">
+      <div className="flex gap-4 mt-0 w-3/6">
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Selecione uma data</label>
           <DayPicker
@@ -49,7 +49,30 @@ export default function Agendamento() {
         </div>
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Selecione o horário</label>
-          <Select options={timeOptions} className="rounded-md" defaultValue="" />
+          <div className="relative w-full">
+            <div className="shadow-md p-4 border-2 my-2 overflow-y-auto" style={{
+              height: 343
+            }}>
+              <ul className="space-y-2">
+                {timeOptions.map((t, index) => (
+                  <li key={index} className={`py-1 px-2 ${t.value === time ? "bg-gray-200" : "bg-gray-50"}`}>
+                    <label className="flex items-center cursor-pointer">
+                      <input
+                        type="radio"
+                        name="time"
+                        value={t.value}
+                        className="form-radio text-blue-600"
+                        onChange={e => {
+                          setTime(e.target.value)
+                        }}
+                      />
+                      <span className="ml-2 text-gray-700 font-semibold select-none">{t.label}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
