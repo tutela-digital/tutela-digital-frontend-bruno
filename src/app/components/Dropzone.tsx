@@ -5,7 +5,7 @@ import { Paths } from "../../infra/paths";
 
 function Dropzone() {
   const navigate = useNavigate();
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(['tag existente 1', 'tag 2', ]);
   const [newTag, setNewTag] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
@@ -25,7 +25,7 @@ function Dropzone() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-xl shadow-sm w-1/2 gap-4 min-w-96 ">
+    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm w-1/2 gap-4 min-w-96 ">
       <span className="text-2xl font-bold">Upload de arquivos digitais</span>
       <span>Arraste e solte seus arquivos ou busque no seu computador</span>
 
@@ -44,7 +44,7 @@ function Dropzone() {
         </div>
       </div>
 
-      <div className="w-full mt-6">
+      <div className="w-full mt-1">
         <h2 className="text-lg font-bold mb-4">TAGS</h2>
         
         <div className="flex items-center gap-2 mb-4">
