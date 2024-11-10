@@ -12,6 +12,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import userApi from "../../../services/userApi";
+import { useModal } from "@ebay/nice-modal-react";
 
 const formSchema = z.object({
   name: z.string({ required_error: "Nome é obrigatório" }),
@@ -25,6 +26,7 @@ function DadosPessoais() {
     resolver: zodResolver(formSchema),
   });
 
+  const modal = useModal();
   const { mutate: onSubmit } = useMutation({
     mutationFn: async (values: z.infer<typeof formSchema>) => {
       const formattedDate = values.birth_date.split("/").reverse().join("-");
@@ -34,7 +36,7 @@ function DadosPessoais() {
       }>("/users/register", {
         ...values,
         birth_date: formattedDate,
-        email: "rodolfo@tuteladigital.com.br",
+        email: modal.args?.email,
       });
 
       return response.data;

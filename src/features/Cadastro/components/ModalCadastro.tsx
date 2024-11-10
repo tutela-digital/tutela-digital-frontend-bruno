@@ -1,33 +1,43 @@
-import useModalCadastro from "../hooks/useModalCadastro";
+import NiceModal, { useModal } from "@ebay/nice-modal-react";
 import useWizard from "../hooks/useWizard";
 import WizardContent from "./WizardContent";
 import WizardFooter from "./WizardFooter";
 import WizardMenu from "./WizardMenu";
+import Portal from "../../../shared/components/Portal";
 
-const ModalCadastro = () => {
+export interface ModalCadastroProps {
+  email: string;
+}
+
+const ModalCadastro = NiceModal.create((props: ModalCadastroProps) => {
   const { step } = useWizard();
 
-  const { isOpen, closeModal } = useModalCadastro();
+  const modal = useModal();
 
-  if (!isOpen) return null;
+  if (!modal.visible) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50">
-      <div
-        className="backdrop-blur-sm bg-black/30 absolute inset-0"
-        onClick={closeModal}
-      ></div>
-      <div className="bg-white p-6 rounded-lg shadow-lg z-10 w-full max-w-6xl">
-        <h2 className="text-2xl font-bold">Cadastro</h2>
-        <div className="border-y border-gray-100 my-4"></div>
-        <WizardMenu />
-        <div className="border-y border-gray-100 my-4"></div>
-        <WizardContent step={step} />
-        <div className="border-y border-gray-100 my-4"></div>
-        <WizardFooter />
+    <Portal>
+      <div className="fixed inset-0 flex items-center justify-center z-50">
+        <div
+          className="backdrop-blur-sm bg-black/30 absolute inset-0"
+          onClick={modal.hide}
+        ></div>
+        <div className="bg-white p-6 rounded-lg shadow-lg z-10 w-full max-w-6xl">
+          <h2 className="text-2xl font-bold">Cadastro</h2>
+          <div className="border-y border-gray-100 my-4"></div>
+          <WizardMenu />
+          <div className="border-y border-gray-100 my-4"></div>
+          <WizardContent step={step} />
+          <div className="border-y border-gray-100 my-4"></div>
+          <WizardFooter />
+        </div>
       </div>
-    </div>
+    </Portal>
   );
-};
+});
+
+export const showModalCadastro = (props: ModalCadastroProps) =>
+  NiceModal.show(ModalCadastro, props);
 
 export default ModalCadastro;

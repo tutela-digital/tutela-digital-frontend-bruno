@@ -6,16 +6,15 @@ import Input from "./components/Input";
 import useModalMFA from "./hooks/useModalMFA";
 import ModalMFA from "./components/ModalMFA";
 import { FaShieldAlt } from "react-icons/fa";
-import ModalCadastro from "../Cadastro/components/ModalCadastro";
+import { showModalCadastro } from "../Cadastro/components/ModalCadastro";
 import useModalCadastro from "../Cadastro/hooks/useModalCadastro";
 
 type Inputs = {
   termos: boolean;
-  email: string
-}
+  email: string;
+};
 
 export default function Login() {
-
   const {
     watch,
     register,
@@ -25,8 +24,8 @@ export default function Login() {
     reValidateMode: "onChange",
     defaultValues: {
       termos: false,
-      email: ""
-    }
+      email: "",
+    },
   });
 
   const termos = watch("termos");
@@ -40,9 +39,13 @@ export default function Login() {
   return (
     <div>
       <div className="h-16 bg-primary w-full flex justify-start items-center px-10">
-        <FaShieldAlt fontSize={30} color="#fff" /> <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
+        <FaShieldAlt fontSize={30} color="#fff" />{" "}
+        <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
       </div>
-      <div className="flex items-center" style={{ minHeight: 'calc(100dvh - 4rem)' }}>
+      <div
+        className="flex items-center"
+        style={{ minHeight: "calc(100dvh - 4rem)" }}
+      >
         <div className="py-4 flex-initial w-6/12 justify-center flex">
           <img src="./start-page-image.png" alt="" className="w-8/12 h-auto" />
         </div>
@@ -59,7 +62,10 @@ export default function Login() {
             onClick={openModal}
           />
 
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-center"
+          >
             <h1 className="text-4xl font-bold mb-5 mt-5">Faça seu cadastro</h1>
 
             <Input
@@ -75,11 +81,11 @@ export default function Login() {
               className="mb-0 lowercase"
             />
 
-            {
-              errors.email?.message && (
-                <p className="text-red-600 font-bold mb-5">{errors.email?.message}</p>
-              )
-            }
+            {errors.email?.message && (
+              <p className="text-red-600 font-bold mb-5">
+                {errors.email?.message}
+              </p>
+            )}
 
             <div className="flex items-center mb-4 mt-2">
               <input
@@ -88,7 +94,12 @@ export default function Login() {
                 className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                 {...register("termos")}
               />
-              <label htmlFor="default-checkbox" className="ms-2 text-lg font-medium text-black">Eu aceito os <strong> Termos de uso</strong></label>
+              <label
+                htmlFor="default-checkbox"
+                className="ms-2 text-lg font-medium text-black"
+              >
+                Eu aceito os <strong> Termos de uso</strong>
+              </label>
             </div>
 
             <Button
@@ -96,13 +107,12 @@ export default function Login() {
               type="submit"
               className="justify-center"
               disabled={!termos || !email.length || !!errors.email?.message}
-              onClick={modalCadastro.openModal}
+              onClick={() => showModalCadastro({ email })}
             />
           </form>
         </div>
       </div>
       <ModalMFA />
-      <ModalCadastro />
     </div>
-  )
+  );
 }
