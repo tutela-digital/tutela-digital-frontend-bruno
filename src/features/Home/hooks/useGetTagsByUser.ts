@@ -1,0 +1,13 @@
+import filesApi from "../../../services/filesApi";
+import { useQuery } from "@tanstack/react-query";
+
+export default function useGetTagsByUser() {
+    const user_id = "ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd"
+    return useQuery({
+        queryKey: ['tagsByUser', user_id],
+        queryFn: async () => {
+            const { data } = await filesApi.get('/tags/users/' + user_id);
+            return data;
+        },
+    });
+}
