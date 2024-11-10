@@ -1,14 +1,23 @@
 import { useForm } from "react-hook-form";
 import Input from "../../Login/components/Input";
-import { Form, FormControl, FormField } from "../../../shared/components/Form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "../../../shared/components/Form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import userApi from "../../../services/userApi";
 
 const formSchema = z.object({
-  name: z.string(),
-  cpf_cnpj: z.string(),
-  phone: z.string(),
-  birth_date: z.string(),
+  name: z.string({ required_error: "Nome é obrigatório" }),
+  cpf_cnpj: z.string({ required_error: "CPF é obrigatório" }),
+  phone: z.string({ required_error: "Celular é obrigatório" }),
+  birth_date: z.string({ required_error: "Data de nascimento é obrigatória" }),
 });
 
 function DadosPessoais() {
@@ -16,65 +25,128 @@ function DadosPessoais() {
     resolver: zodResolver(formSchema),
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-  }
+  const { mutate: onSubmit } = useMutation({
+    mutationFn: async (values: z.infer<typeof formSchema>) => {
+      const formattedDate = values.birth_date.split("/").reverse().join("-");
+
+      const response = await userApi.post<{
+        id: string;
+      }>("/users/register", {
+        ...values,
+        birth_date: formattedDate,
+        email: "rodolfo@tuteladigital.com.br",
+      });
+
+      return response.data;
+    },
+    onSuccess: (data) => {
+      // TODO: guardar id temporario
+      console.log(data);
+    },
+  });
 
   return (
     <Form {...form}>
       <form
-        className="my-10 w-5/6 mx-auto"
-        onSubmit={form.handleSubmit(onSubmit)}
+        className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
+        onSubmit={form.handleSubmit((val) => onSubmit(val))}
       >
-        <div className="flex gap-4 mb-4">
-          <FormField
-            control={form.control}
-            name="nome"
-            render={() => {
-              return <FormControl></FormControl>;
-            }}
-          />
-          <div className="flex-1">
-            <label className="text-gray-600 font-bold">Nome</label>
-            <Input
-              placeholder="Nome completo"
-              type="text"
-              className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-            />
-          </div>
-          <div className="flex-1">
-            <label className="text-gray-600 font-bold">CPF</label>
-            <Input
-              placeholder="123.456.789-10"
-              mask="999.999.999-99"
-              type="text"
-              className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-            />
-          </div>
-        </div>
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => {
+            return (
+              <FormItem className="flex-1">
+                <FormLabel className="text-gray-600 font-bold text-base">
+                  Nome
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="Nome completo"
+                    type="text"
+                    className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
 
-        <div className="flex gap-4 mt-4">
-          <div className="flex-1">
-            <label className="text-gray-600 font-bold">Data nascimento</label>
-            <Input
-              placeholder="DD/MM/AAAA"
-              mask="99/99/9999"
-              type="text"
-              className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-            />
-          </div>
-          <div className="flex-1">
-            <label className="text-gray-600 font-bold">
-              Celular (WhatsApp)
-            </label>
-            <Input
-              mask="(99) 9 9999-9999"
-              placeholder="(99) 9 9999-9999"
-              type="text"
-              className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-            />
-          </div>
-        </div>
+        <FormField
+          control={form.control}
+          name="cpf_cnpj"
+          render={({ field }) => {
+            return (
+              <FormItem className="flex-1">
+                <FormLabel className="text-gray-600 font-bold text-base">
+                  CPF
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="123.456.789-10"
+                    mask="999.999.999-99"
+                    type="text"
+                    className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => {
+            return (
+              <FormItem className="flex-1">
+                <FormLabel className="text-gray-600 font-bold text-base">
+                  Celular (WhatsApp)
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    mask="(99) 9 9999-9999"
+                    placeholder="(99) 9 9999-9999"
+                    type="text"
+                    className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <FormField
+          control={form.control}
+          name="birth_date"
+          render={({ field }) => {
+            return (
+              <FormItem className="flex-1">
+                <FormLabel className="text-gray-600 font-bold text-base">
+                  Data nascimento
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="DD/MM/AAAA"
+                    mask="99/99/9999"
+                    type="text"
+                    className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <button type="submit">Salvar</button>
       </form>
     </Form>
   );
