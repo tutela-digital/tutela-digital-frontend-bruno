@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import Input from "../../Login/components/Input";
 import { Form, FormControl, FormField } from "../../../shared/components/Form";
 import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 const formSchema = z.object({
   name: z.string(),
@@ -11,7 +12,7 @@ const formSchema = z.object({
 });
 
 function DadosPessoais() {
-  const form = useForm({
+  const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
 
@@ -80,24 +81,3 @@ function DadosPessoais() {
 }
 
 export default DadosPessoais;
-function zodResolver(
-  formSchema: z.ZodObject<
-    {
-      name: z.ZodString;
-      cpf_cnpj: z.ZodString;
-      phone: z.ZodString;
-      birth_date: z.ZodString;
-    },
-    "strip",
-    z.ZodTypeAny,
-    { name: string; cpf_cnpj: string; phone: string; birth_date: string },
-    { name: string; cpf_cnpj: string; phone: string; birth_date: string }
-  >
-):
-  | import("react-hook-form").Resolver<
-      import("react-hook-form").FieldValues,
-      any
-    >
-  | undefined {
-  throw new Error("Function not implemented.");
-}
