@@ -34,7 +34,6 @@ function Dropzone() {
       isLoading={isLoading}
         tags={data?.tags ?? []}
         selectedTags={selectedTags}
-        onAddTag={(value)=>console.log("adicionou", value)}
         setSelectedTags={setSelectedTags}
       />
     </div>

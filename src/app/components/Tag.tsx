@@ -1,23 +1,29 @@
 import { FaPlus } from "react-icons/fa";
 import { Dispatch, SetStateAction, useState } from "react";
+import useCreateTag from "../../features/Home/hooks/useCreateTag";
 
 interface TagProps {
   tags: string[];
   selectedTags: string[];
-  onAddTag: (tag: string) => void;
   isLoading: boolean;
-  setSelectedTags:  Dispatch<SetStateAction<string[]>>;
+  setSelectedTags: Dispatch<SetStateAction<string[]>>;
 }
 
-const Tag: React.FC<TagProps> = ({ tags, selectedTags, onAddTag, setSelectedTags, isLoading = false }) => {
+const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoading = false }) => {
   const [newTag, setNewTag] = useState("");
+  const { mutate: createTag, isPending } = useCreateTag();
 
-  const handleAddTag = () => {
-    if (newTag.trim() && !tags.includes(newTag)) {
-      onAddTag(newTag.trim());
+  const isLoadingTags = isLoading || isPending;
+  console.log(isLoadingTags)
+
+  const handleAddTag = async () => {
+    if (newTag.trim()) {
+      createTag({ name: newTag.trim(), color: "green", user_id: "ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd" });
       setNewTag("");
+      console.log("adicionou", newTag.trim())
     }
-  };
+  }
+
   const handleSelectTag = (tag: string) => {
     setSelectedTags((prevSelected) =>
       prevSelected.includes(tag)
@@ -25,6 +31,7 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, onAddTag, setSelectedTags
         : [...prevSelected, tag]
     );
   };
+  
   return (
     <div className="w-full mt-1">
       <h2 className="text-lg font-bold mb-4">TAGS</h2>
@@ -49,9 +56,8 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, onAddTag, setSelectedTags
         {tags?.map((tag) => (
           <div
             key={tag}
-            className={`px-4 py-2 rounded-full cursor-pointer ${
-              selectedTags.includes(tag) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
-            }`}
+            className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
+              }`}
             onClick={() => handleSelectTag(tag)}
           >
             {tag}
