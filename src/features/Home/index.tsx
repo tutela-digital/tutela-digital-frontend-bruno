@@ -1,9 +1,21 @@
 import Dropzone from "../../app/components/Dropzone";
+import useGetFilesByUser from "./hooks/useGetFilesByUser";
+import Listagem from "./Listagem";
 
 export default function Home() {
-  return (
-    <div className="flex items-center justify-center w-full h-full">
-      <Dropzone />
-    </div>
-  );
+  const { data, isLoading } = useGetFilesByUser();
+
+  if (data?.length && data?.length === 0) {
+    return (
+      <div className="flex items-center justify-center w-full h-full">
+        <Dropzone />
+      </div>
+    );
+  }
+
+  if(data?.length && data?.length > 0){
+   return <Listagem files={data ?? []} isLoading={isLoading} />
+  }
+
 }
+

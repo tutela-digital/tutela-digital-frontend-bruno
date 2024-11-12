@@ -1,6 +1,11 @@
+import { FileResponse } from "@/features/Home/hooks/useGetFilesByUser";
 import ArquivoCard from "./ArquivoCard";
 
-function ListaArquivos() {
+function ListaArquivos({ files, isLoading }: { files: FileResponse[], isLoading: boolean }) {
+
+  console.log('arquivos', files)
+  console.log('isLoading lista', isLoading)
+
   return (
     <div className="bg-white shadow-md w-4/5 mx-auto p-4 flex flex-col gap-2 mb-5">
       <span>Meus arquivos</span>
@@ -15,7 +20,7 @@ function ListaArquivos() {
       </div>
 
       <div className="flex flex-wrap gap-2 justify-between">
-        {Array.from({ length: 8 }).map((_, i) => (
+        {files.map((_, i) => (
           <ArquivoCard key={i} />
         ))}
       </div>

@@ -12,13 +12,13 @@ interface FileProps {
 
 
 interface PreSignedUrlResponse {
-  created_at: string; // ISO date string
+  created_at: string; 
   extension: string;
   id: string;
   name: string;
   pre_signed_url: string;
   size: number;
-  status: "WAITING_UPLOAD" | "UPLOADED" | "FAILED"; // Enum example
+  status: string
   tags: {
     color: string;
     id: string;

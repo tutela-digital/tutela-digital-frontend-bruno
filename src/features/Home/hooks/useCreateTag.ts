@@ -26,6 +26,7 @@ export default function useCreateTag() {
             queryClient.invalidateQueries({ queryKey: ['tagsByUser', user_id] });
             toast({
                 title: "Tag criada com sucesso",
+                variant: "success"
             })
         },
     });

@@ -1,3 +1,4 @@
+import { showModalDropzone } from "@/features/Home/ModalDropzone";
 import React from "react";
 import { FaCloudUploadAlt } from "react-icons/fa";
 
@@ -11,10 +12,7 @@ function DropzonePage({ children }: DropzonePageProps) {
       <div className="flex items-center justify-center pt-8">
         <div className="flex items-center gap-2">
           <FaCloudUploadAlt className="w-10 h-10 text-primary" />
-          <span className="text-xl font-medium">
-            Arraste e solte os arquivos aqui
-          </span>
-          <button className="bg-primary text-white px-8 py-2 rounded-full">
+          <button className="bg-primary text-white px-8 py-2 rounded-full"  onClick={() => showModalDropzone()}>
             Selecionar arquivo
           </button>
         </div>
