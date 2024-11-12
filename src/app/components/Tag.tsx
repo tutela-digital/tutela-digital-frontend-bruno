@@ -1,15 +1,15 @@
 import { FaPlus } from "react-icons/fa";
 import { Dispatch, SetStateAction, useState } from "react";
 import useCreateTag from "../../features/Home/hooks/useCreateTag";
+import { Skeleton } from "@/components/ui/skeleton";
 
-
-
-interface Tag {
+export interface Tag {
   id: string;
   name: string;
   color: string;
   user_id: string;
 }
+
 interface TagProps {
   tags: Tag[];
   selectedTags: string[];
@@ -22,13 +22,11 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
   const { mutate: createTag, isPending } = useCreateTag();
 
   const isLoadingTags = isLoading || isPending;
-  console.log(isLoadingTags)
 
   const handleAddTag = async () => {
     if (newTag.trim()) {
       createTag({ name: newTag.trim(), color: "green", user_id: "ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd" });
       setNewTag("");
-      console.log("adicionou", newTag.trim())
     }
   }
 
@@ -42,7 +40,7 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
 
   return (
     <div className="w-full mt-1">
-      <h2 className="text-lg font-bold mb-4">TAGS</h2>
+      <h2 className="text-lg font-bold mb-4">TAGS*</h2>
 
       <div className="flex items-center gap-2 mb-4">
         <input
@@ -51,26 +49,37 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
           className="flex-grow px-4 py-2 border border-gray-300 rounded-md"
           value={newTag}
           onChange={(e) => setNewTag(e.target.value)}
+          disabled={isLoadingTags}
         />
         <button
           className="bg-primary text-white p-2 rounded-md"
           onClick={handleAddTag}
+          disabled={isLoadingTags}
         >
           <FaPlus />
         </button>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {tags?.map((tag) => (
-          <div
-            key={tag.id}
-            className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag.id) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
-              }`}
-            onClick={() => handleSelectTag(tag.id)}
-          >
-            {tag.name}
-          </div>
-        ))}
+        {isLoadingTags ? (
+          Array.from({ length: 5 }).map((_, index) => (
+            <Skeleton
+              key={index}
+              className="w-20 h-8 rounded-full bg-gray-300"
+            />
+          ))
+        ) : (
+          tags?.map((tag) => (
+            <div
+              key={tag.id}
+              className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag.id) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
+                }`}
+              onClick={() => handleSelectTag(tag.id)}
+            >
+              {tag.name}
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

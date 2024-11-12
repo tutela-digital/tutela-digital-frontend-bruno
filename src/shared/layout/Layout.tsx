@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { FaPowerOff, FaShieldAlt, FaSearch } from "react-icons/fa";
 import Notificacoes from "../notificacoes";
 import { Paths } from "../../infra/paths";
+import { Toaster } from "@/components/ui/toaster";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ export default function Layout() {
 
         <main>
           <Outlet />
-
+          <Toaster />
         </main>
       </section>
     </div>

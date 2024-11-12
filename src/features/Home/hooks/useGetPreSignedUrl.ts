@@ -9,26 +9,39 @@ interface FileProps {
   tag_ids: string[];
 }
 
+
+
 interface PreSignedUrlResponse {
-  preSignedUrl: string;
+  created_at: string; // ISO date string
+  extension: string;
+  id: string;
+  name: string;
+  pre_signed_url: string;
+  size: number;
+  status: "WAITING_UPLOAD" | "UPLOADED" | "FAILED"; // Enum example
+  tags: {
+    color: string;
+    id: string;
+    name: string;
+    userId: string;
+  }[];
+  updated_at: string; // ISO date string
+  user_id: string;
 }
 
+
 export default function useGetPreSignedUrl() {
-  const getPreSignedUrlMutation = useMutation<string, Error, FileProps>(async ({ name, size, extension, user_id, tag_ids }) => {
-    const response = await filesApi.post<PreSignedUrlResponse>("/files", { 
-      name, 
-      size, 
-      extension, 
-      user_id, 
-      tag_ids 
-    });
+  return useMutation<PreSignedUrlResponse, Error, FileProps>({
+    mutationFn: async ({ name, size, extension, user_id, tag_ids }: FileProps) => {
+      const response = await filesApi.post<PreSignedUrlResponse>("/files", {
+        name,
+        size,
+        extension,
+        user_id,
+        tag_ids,
+      });
 
-    if (!response.data || !response.data.preSignedUrl) {
-      throw new Error("Erro ao obter URL pré-assinada");
-    }
-
-    return response.data.preSignedUrl; 
+      return response.data;
+    },
   });
-
-  return getPreSignedUrlMutation; 
 }

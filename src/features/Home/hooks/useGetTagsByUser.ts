@@ -9,6 +9,7 @@ export default function useGetTagsByUser() {
         queryKey: ['tagsByUser', user_id],
         queryFn: async () => {
             const { data } = await filesApi.get(`/tags/users/${user_id}`);
+
             return data;
         },
        

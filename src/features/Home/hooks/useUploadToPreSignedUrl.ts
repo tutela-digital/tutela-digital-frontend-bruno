@@ -1,28 +1,26 @@
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 
-// Interface para os dados do arquivo e URL
 interface UploadToPreSignedUrlProps {
   file: File;
   preSignedUrl: string;
+  fileId: string;
+  userId: string;
 }
 
 export default function useUploadToPreSignedUrl() {
-  const uploadToPreSignedUrlMutation = useMutation<void, Error, UploadToPreSignedUrlProps>(
-    async ({ file, preSignedUrl }: UploadToPreSignedUrlProps) => {
-      // Fazendo o upload do arquivo para a URL pré-assinada
+  return useMutation<void, Error, UploadToPreSignedUrlProps>({
+    mutationFn: async ({ file, preSignedUrl, fileId, userId }: UploadToPreSignedUrlProps) => {
       const response = await axios.put(preSignedUrl, file, {
         headers: {
-          "Content-Type": file.type, 
+          "Content-Type": file.type,
+          "x-amz-meta-fileid": fileId,
+          "x-amz-meta-userid": userId,
+          "x-amz-meta-fileprocess": "ENCRYPT_FILE",
         },
       });
+      return response.data;
+    },
 
-      // Verificando se a resposta foi bem-sucedida
-      if (response.status !== 200) {
-        throw new Error("Erro ao enviar arquivo para a URL pré-assinada");
-      }
-    }
-  );
-
-  return uploadToPreSignedUrlMutation;
+  });
 }
