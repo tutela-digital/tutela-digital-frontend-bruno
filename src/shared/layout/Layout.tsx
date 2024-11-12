@@ -51,6 +51,7 @@ export default function Layout() {
 
         <main>
           <Outlet />
+
         </main>
       </section>
     </div>

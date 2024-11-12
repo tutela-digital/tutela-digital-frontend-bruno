@@ -10,6 +10,7 @@ interface CreateTagParams {
 
 export default function useCreateTag() {
     const queryClient = useQueryClient();
+    
     const user_id = "ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd"
     return useMutation({
         mutationFn: async (tag: CreateTagParams) => {

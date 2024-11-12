@@ -2,8 +2,16 @@ import { FaPlus } from "react-icons/fa";
 import { Dispatch, SetStateAction, useState } from "react";
 import useCreateTag from "../../features/Home/hooks/useCreateTag";
 
+
+
+interface Tag {
+  id: string;
+  name: string;
+  color: string;
+  user_id: string;
+}
 interface TagProps {
-  tags: string[];
+  tags: Tag[];
   selectedTags: string[];
   isLoading: boolean;
   setSelectedTags: Dispatch<SetStateAction<string[]>>;
@@ -31,7 +39,7 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
         : [...prevSelected, tag]
     );
   };
-  
+
   return (
     <div className="w-full mt-1">
       <h2 className="text-lg font-bold mb-4">TAGS</h2>
@@ -55,12 +63,12 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
       <div className="flex flex-wrap gap-2">
         {tags?.map((tag) => (
           <div
-            key={tag}
-            className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
+            key={tag.id}
+            className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag.id) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
               }`}
-            onClick={() => handleSelectTag(tag)}
+            onClick={() => handleSelectTag(tag.id)}
           >
-            {tag}
+            {tag.name}
           </div>
         ))}
       </div>
