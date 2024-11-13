@@ -56,7 +56,11 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
           onClick={handleAddTag}
           disabled={isLoadingTags}
         >
-          <FaPlus />
+          <div className="flex items-center gap-2">
+            <FaPlus />
+            <span>Adicionar tag</span>
+          </div>
+        
         </button>
       </div>
 
@@ -69,7 +73,7 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
             />
           ))
         ) : (
-          tags?.map((tag) => (
+          tags?.slice(10).map((tag) => (
             <div
               key={tag.id}
               className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag.id) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"

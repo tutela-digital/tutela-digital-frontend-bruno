@@ -8,7 +8,10 @@ export default function Home() {
   if (data?.length && data?.length === 0) {
     return (
       <div className="flex items-center justify-center w-full h-full">
+        <div className="w-1/2">
+
         <Dropzone />
+        </div>
       </div>
     );
   }

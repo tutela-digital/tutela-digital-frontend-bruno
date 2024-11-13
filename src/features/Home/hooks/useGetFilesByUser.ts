@@ -26,7 +26,7 @@ export default function useGetFilesByUser() {
         queryFn: async () => {
             const { data } = await filesApi.get(`/files/users/${user_id}`) ;
 
-            return data.files.filter((file: FileResponse) => file.status === "SENT_TO_BLOCKCHAIN") as FileResponse[];
+            return data?.files as FileResponse[];
         },
 
         staleTime: Infinity,

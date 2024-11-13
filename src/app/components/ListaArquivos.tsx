@@ -19,9 +19,9 @@ function ListaArquivos({ files, isLoading }: { files: FileResponse[], isLoading:
         </select>
       </div>
 
-      <div className="flex flex-wrap gap-2 justify-between">
-        {files.map((_, i) => (
-          <ArquivoCard key={i} />
+      <div className="flex flex-wrap gap-2">
+        {files.map((file, i) => (
+          <ArquivoCard key={i} arquivo={file} />
         ))}
       </div>
     </div>

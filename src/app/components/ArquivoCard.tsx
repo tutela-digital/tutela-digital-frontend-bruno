@@ -1,20 +1,29 @@
 import { FaEye, FaFilePdf } from "react-icons/fa";
 import Button from "../../features/Login/components/Button";
+import { FileResponse } from "@/features/Home/hooks/useGetFilesByUser";
+import { parseISO,format } from "date-fns";
 
-function ArquivoCard() {
+  interface ArquivoCardProps {
+    arquivo: FileResponse;
+  }
+function ArquivoCard(
+  { arquivo }: ArquivoCardProps
+) {
+  console.log('arquivo', arquivo)
+  const formattedDate = format(parseISO(arquivo.created_at), "dd/MM/yyyy");
   return (
     <div className="flex flex-col gap-2 border border-slate-300 rounded-sm shadow-sm basis-[calc(25%-0.5rem)] h-80">
       <div className="bg-slate-100 p-2 border-b border-slate-300">
-        <span>ee8a89d8</span>
+        <span>{arquivo.id.slice(arquivo.id.length-10 )}</span>
       </div>
       <div className="px-4 grow">
         <div className="border-b border-slate-300 flex flex-col items-center justify-center h-full gap-2">
           <FaFilePdf className="text-gray-500 text-5xl" />
-          <span className="text-primary font-bold">Certidao_Cartorio.pdf</span>
+          <span className="text-primary font-bold">{arquivo.name}</span>
           <div className="border-b-2 w-52"></div>
           <div className="flex justify-between flex-col w-full mt-2">
-            <span className="text-blue-950 font-bold"><span className="font-semibold">Tamanho: </span>1.5mb</span>
-            <span className="font-bold text-gray-600"><span className="font-semibold">Criado em: </span> 15/01/2014</span>
+            <span className="text-blue-950 font-bold"><span className="font-semibold">Tamanho: </span>{arquivo.size / 1000} MB</span>
+            <span className="font-bold text-gray-600"><span className="font-semibold">Criado em: </span> {formattedDate}</span>
             <span className="font-bold text-blue-600"><span className="font-semibold text-gray-600">Status: </span> Aguardando aprovação</span>
           </div>
         </div>

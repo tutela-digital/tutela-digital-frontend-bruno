@@ -10,7 +10,7 @@ import queryClient from "@/infra/reactQueryConfig";
 import { hideModalDropzone } from "@/features/Home/ModalDropzone";
 
 function Dropzone() {
-  const { data, isLoading } = useGetTagsByUser();
+  const { data, isPending } = useGetTagsByUser();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const { mutate: getPreSignedUrlMutation, isPending: isPendingGetPreSignedUrl } = useGetPreSignedUrl();
   const { mutate: uploadToPreSignedUrlMutation, isPending: isPendingUploadToPreSignedUrl } = useUploadToPreSignedUrl();
@@ -64,7 +64,7 @@ function Dropzone() {
   });
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm gap-4">
+    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm   gap-4">
       {isPendingUpload ? (
         <div className="flex flex-col items-center justify-center gap-4 h-72">
           <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
@@ -76,7 +76,7 @@ function Dropzone() {
           <span>
             Arraste e solte seus arquivos ou busque no seu computador.
             <br />
-            É necessário selecionar ao menos uma tag para enviar o arquivo.
+            <b>É necessário selecionar ao menos uma tag para enviar o arquivo.</b>
           </span>
 
           <div
@@ -100,7 +100,7 @@ function Dropzone() {
           </div>
 
           <Tag
-            isLoading={isLoading}
+            isLoading={isPending}
             tags={data?.tags ?? []}
             selectedTags={selectedTags}
             setSelectedTags={setSelectedTags}
