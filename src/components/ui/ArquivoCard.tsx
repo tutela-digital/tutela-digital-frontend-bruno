@@ -92,7 +92,9 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
                 </div>
                 <div>
                   <span className="font-semibold">Status: </span>
-                  <span>{getStatusText(arquivo.status)}</span>
+                  <span className="font-bold  text-blue-600">
+                    {getStatusText(arquivo.status)}
+                  </span>
                 </div>
                 <div>
                   <span className="font-semibold">Criado em: </span>
@@ -122,7 +124,7 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
             </div>
             <div className="border-t border-gray-300 mt-4"></div>
           </ScrollArea>
-          <div className="flex items-center justify-center gap-2 mt-4">
+          <div className="flex items-center justify-center mt-2">
             <Button
               title="Solicitar download"
               Icon={FaDownload}
