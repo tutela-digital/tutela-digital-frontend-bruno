@@ -5,7 +5,7 @@ import Listagem from './components/Listagem';
 export default function Home() {
   const { data, isLoading } = useGetFilesByUser();
 
-  if (data?.length && data?.length === 0) {
+  if (data?.files?.length && data.files?.length === 0) {
     return (
       <div className="flex items-center justify-center w-full h-full">
         <div className="w-1/2">
@@ -15,5 +15,5 @@ export default function Home() {
     );
   }
 
-  return <Listagem files={data ?? []} isLoading={isLoading} />;
+  return <Listagem files={data?.files ?? []} isLoading={isLoading} />;
 }

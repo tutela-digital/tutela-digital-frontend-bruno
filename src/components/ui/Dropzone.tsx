@@ -8,10 +8,13 @@ import useUploadToPreSignedUrl from '../../features/Home/hooks/useUploadToPreSig
 import { useToast } from '@/hooks/use-toast';
 import queryClient from '@/infra/reactQueryConfig';
 import { hideModalDropzone } from '@/features/Home/components/ModalDropzone';
+import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
 
 function Dropzone() {
+  const { toast } = useToast();
   const { data, isPending } = useGetTagsByUser();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const { sortBy, tagIds, pageNumber } = useFilesFilters();
   const {
     mutate: getPreSignedUrlMutation,
     isPending: isPendingGetPreSignedUrl,
@@ -20,7 +23,6 @@ function Dropzone() {
     mutate: uploadToPreSignedUrlMutation,
     isPending: isPendingUploadToPreSignedUrl,
   } = useUploadToPreSignedUrl();
-  const { toast } = useToast();
 
   const isPendingUpload =
     isPendingGetPreSignedUrl || isPendingUploadToPreSignedUrl;
@@ -50,7 +52,13 @@ function Dropzone() {
               onSuccess: () => {
                 setSelectedTags([]);
                 queryClient.invalidateQueries({
-                  queryKey: ['filesByUser', response.user_id],
+                  queryKey: [
+                    'filesByUser',
+                    response.user_id,
+                    sortBy,
+                    tagIds,
+                    pageNumber,
+                  ],
                 });
                 toast({
                   title: 'Arquivo enviado com sucesso!',
