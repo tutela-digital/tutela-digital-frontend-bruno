@@ -1,7 +1,7 @@
-import { FaPlus } from "react-icons/fa";
-import { Dispatch, SetStateAction, useState } from "react";
-import useCreateTag from "../../features/Home/hooks/useCreateTag";
-import { Skeleton } from "@/components/ui/skeleton";
+import { FaPlus } from 'react-icons/fa';
+import { Dispatch, SetStateAction, useState } from 'react';
+import useCreateTag from '../../features/Home/hooks/useCreateTag';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export interface Tag {
   id: string;
@@ -17,23 +17,32 @@ interface TagProps {
   setSelectedTags: Dispatch<SetStateAction<string[]>>;
 }
 
-const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoading = false }) => {
-  const [newTag, setNewTag] = useState("");
+const Tag: React.FC<TagProps> = ({
+  tags,
+  selectedTags,
+  setSelectedTags,
+  isLoading = false,
+}) => {
+  const [newTag, setNewTag] = useState('');
   const { mutate: createTag, isPending } = useCreateTag();
 
   const isLoadingTags = isLoading || isPending;
 
   const handleAddTag = async () => {
     if (newTag.trim()) {
-      createTag({ name: newTag.trim(), color: "green", user_id: "ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd" });
-      setNewTag("");
+      createTag({
+        name: newTag.trim(),
+        color: 'green',
+        user_id: 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd',
+      });
+      setNewTag('');
     }
-  }
+  };
 
   const handleSelectTag = (tag: string) => {
-    setSelectedTags((prevSelected) =>
+    setSelectedTags(prevSelected =>
       prevSelected.includes(tag)
-        ? prevSelected.filter((t) => t !== tag)
+        ? prevSelected.filter(t => t !== tag)
         : [...prevSelected, tag]
     );
   };
@@ -48,7 +57,7 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
           placeholder="Digite uma nova tag"
           className="flex-grow px-4 py-2 border border-gray-300 rounded-md"
           value={newTag}
-          onChange={(e) => setNewTag(e.target.value)}
+          onChange={e => setNewTag(e.target.value)}
           disabled={isLoadingTags}
         />
         <button
@@ -60,30 +69,30 @@ const Tag: React.FC<TagProps> = ({ tags, selectedTags, setSelectedTags, isLoadin
             <FaPlus />
             <span>Adicionar tag</span>
           </div>
-        
         </button>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {isLoadingTags ? (
-          Array.from({ length: 5 }).map((_, index) => (
-            <Skeleton
-              key={index}
-              className="w-20 h-8 rounded-full bg-gray-300"
-            />
-          ))
-        ) : (
-          tags?.slice(10).map((tag) => (
-            <div
-              key={tag.id}
-              className={`px-4 py-2 rounded-full cursor-pointer ${selectedTags.includes(tag.id) ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
+        {isLoadingTags
+          ? Array.from({ length: 5 }).map((_, index) => (
+              <Skeleton
+                key={index}
+                className="w-20 h-8 rounded-full bg-gray-300"
+              />
+            ))
+          : tags?.map(tag => (
+              <div
+                key={tag.id}
+                className={`px-2 py-2 rounded-sm cursor-pointer ${
+                  selectedTags.includes(tag.id)
+                    ? 'bg-primary text-white'
+                    : 'bg-gray-200 text-gray-700'
                 }`}
-              onClick={() => handleSelectTag(tag.id)}
-            >
-              {tag.name}
-            </div>
-          ))
-        )}
+                onClick={() => handleSelectTag(tag.id)}
+              >
+                {tag.name}
+              </div>
+            ))}
       </div>
     </div>
   );
