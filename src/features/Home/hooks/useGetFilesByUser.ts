@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import filesApi from "../../../services/filesApi";
-import { Tag } from "@/app/components/Tag";
+import { Tag } from "@/components/ui/Tag";
 
 
 export interface FileResponse {
@@ -26,7 +26,7 @@ export default function useGetFilesByUser() {
         queryFn: async () => {
             const { data } = await filesApi.get(`/files/users/${user_id}`) ;
 
-            return data?.files as FileResponse[];
+            return data?.data as FileResponse[];
         },
 
         staleTime: Infinity,

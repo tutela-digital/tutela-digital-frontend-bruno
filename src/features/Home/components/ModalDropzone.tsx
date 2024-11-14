@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import Dropzone from "@/app/components/Dropzone";
+import Dropzone from "@/components/ui/Dropzone";
 import Portal from "@/shared/components/Portal";
 import NiceModal, { useModal } from "@ebay/nice-modal-react";
 

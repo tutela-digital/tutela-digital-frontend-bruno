@@ -1,4 +1,4 @@
-import { showModalDropzone } from "@/features/Home/ModalDropzone";
+import { showModalDropzone } from "@/features/Home/components/ModalDropzone";
 import React from "react";
 import { FaCloudUploadAlt } from "react-icons/fa";
 

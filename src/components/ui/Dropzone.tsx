@@ -7,7 +7,7 @@ import useGetPreSignedUrl from "../../features/Home/hooks/useGetPreSignedUrl";
 import useUploadToPreSignedUrl from "../../features/Home/hooks/useUploadToPreSignedUrl";
 import { useToast } from "@/hooks/use-toast";
 import queryClient from "@/infra/reactQueryConfig";
-import { hideModalDropzone } from "@/features/Home/ModalDropzone";
+import { hideModalDropzone } from "@/features/Home/components/ModalDropzone";
 
 function Dropzone() {
   const { data, isPending } = useGetTagsByUser();

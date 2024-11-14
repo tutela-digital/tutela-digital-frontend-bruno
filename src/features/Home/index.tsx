@@ -1,6 +1,6 @@
-import Dropzone from "../../app/components/Dropzone";
+import Dropzone from "@/components/ui/Dropzone";
 import useGetFilesByUser from "./hooks/useGetFilesByUser";
-import Listagem from "./Listagem";
+import Listagem from "./components/Listagem";
 
 export default function Home() {
   const { data, isLoading } = useGetFilesByUser();
@@ -9,7 +9,6 @@ export default function Home() {
     return (
       <div className="flex items-center justify-center w-full h-full">
         <div className="w-1/2">
-
         <Dropzone />
         </div>
       </div>
