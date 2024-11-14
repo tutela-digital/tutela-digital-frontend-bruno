@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { Tag } from '@/components/ui/Tag';
+import useFilesFilters from './useFilesFilters';
 
 export interface FileResponse {
   created_at: string;
@@ -17,10 +18,16 @@ export interface FileResponse {
 
 export default function useGetFilesByUser() {
   const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const { sortBy, tagIds } = useFilesFilters();
   return useQuery({
-    queryKey: ['filesByUser', user_id],
+    queryKey: ['filesByUser', user_id, sortBy, tagIds],
     queryFn: async () => {
-      const { data } = await filesApi.get(`/files/users/${user_id}`);
+      const { data } = await filesApi.get(`/files/users/${user_id}`, {
+        params: {
+          sortBy,
+          tagIds,
+        },
+      });
 
       return data?.data as FileResponse[];
     },

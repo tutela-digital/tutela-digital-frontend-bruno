@@ -83,27 +83,27 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
               <div className="border-b border-gray-300 mb-4"></div>{' '}
               <div className="space-y-2 font-bold text-gray-600">
                 <div>
-                  <span className="font-semibold">Nome: </span>
+                  <span className="font-bold">Nome: </span>
                   <span>{arquivo.name}</span>
                 </div>
                 <div>
-                  <span className="font-semibold">Tamanho: </span>
+                  <span className="font-bold">Tamanho: </span>
                   <span>{arquivo.size / 1000} MB</span>
                 </div>
                 <div>
-                  <span className="font-semibold">Status: </span>
+                  <span className="font-bold">Status: </span>
                   <span className="font-bold  text-blue-600">
                     {getStatusText(arquivo.status)}
                   </span>
                 </div>
                 <div>
-                  <span className="font-semibold">Criado em: </span>
+                  <span className="font-bold">Criado em: </span>
                   <span>
                     {format(parseISO(arquivo.created_at), 'dd/MM/yyyy')}
                   </span>
                 </div>
                 <div>
-                  <span className="font-semibold">Atualizado em: </span>
+                  <span className="font-bold">Atualizado em: </span>
                   <span>
                     {format(parseISO(arquivo.updated_at), 'dd/MM/yyyy')}
                   </span>
@@ -111,7 +111,7 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
               </div>
               <div className="border-t border-gray-300 mt-4"></div>{' '}
             </div>
-            <span className="font-semibold">Tags</span>
+            <span className="font-bold">Tags</span>
             <div className="flex flex-wrap gap-2 mt-2">
               {arquivo.tags?.map(tag => (
                 <div
