@@ -10,7 +10,7 @@ interface FilesFiltersState {
 }
 
 const useFilesFilters = create<FilesFiltersState>(set => ({
-  sortBy: undefined,
+  sortBy: 'id',
   tagIds: [],
   pageNumber: 1,
 

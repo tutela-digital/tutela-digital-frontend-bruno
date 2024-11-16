@@ -35,7 +35,7 @@ function Dropzone() {
         name: file.name,
         size: file.size,
         extension: file.type.split('/').pop() ?? '',
-        user_id: 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd',
+        user_id: 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd', //TODO - remover mock
         tag_ids: selectedTags,
       };
 
