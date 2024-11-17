@@ -37,7 +37,7 @@ const ModalCadastro = NiceModal.create((props: ModalCadastroProps) => {
   );
 });
 
-export const showModalCadastro = (props: ModalCadastroProps) =>
-  NiceModal.show(ModalCadastro, props);
-
+// eslint-disable-next-line react-refresh/only-export-components
+export const showModalCadastro = (props: ModalCadastroProps) => NiceModal.show(ModalCadastro, props);
+  
 export default ModalCadastro;
