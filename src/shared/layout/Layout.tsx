@@ -14,7 +14,7 @@ export default function Layout() {
 
   return (
     <div className="grid grid-rows-layout h-screen">
-      <header className="bg-primary px-10 flex justify-between items-center">
+      <header className="bg-primary px-10 min-h-16 flex justify-between items-center">
         <div className="flex items-center">
           <FaShieldAlt fontSize={30} color="#fff" />
           <h1 className="text-2xl font-bold ml-4 text-white">Tutela Digital</h1>
@@ -91,10 +91,12 @@ const MultiSelectSearch = () => {
     availableItems?.filter(item =>
       item.name.toLowerCase().includes(searchText.toLowerCase())
     ) ?? [];
-
+  const needToPaddingTop = selectedItems.length > 4 ? true : false;
   return (
     <div className="relative w-full max-w-screen-md" ref={wrapperRef}>
-      <div className="flex bg-white rounded-full overflow-hidden">
+      <div
+        className={`flex bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto z-50 ${needToPaddingTop ? 'mt-8' : ''}`}
+      >
         <div className="flex flex-wrap flex-grow gap-2 p-2 items-start min-h-[40px]">
           <div className="flex flex-wrap gap-2 w-full">
             {selectedItems.map(item => (
