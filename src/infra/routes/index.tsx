@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "../../features/Home";
-import Listagem from "../../features/Home/Listagem";
+import Listagem from "../../features/Home/components/Listagem";
 import Login from "../../features/Login";
 import Layout from "../../shared/layout/Layout";
 import { Paths } from "../paths";

@@ -1,9 +1,16 @@
-import Button from '../../Login/components/Button';
+import { Button } from '@/components/ui/button';
 import useModalCadastro from '../hooks/useModalCadastro';
 import useWizard, { Step, steps } from '../hooks/useWizard';
 
-export default function WizardFooter() {
+export interface WizardFooterProps {
+  isLoading?: boolean;
+  currentForm?: string;
+}
 
+export default function WizardFooter({
+  isLoading,
+  currentForm,
+}: WizardFooterProps) {
   const { gotToNextStep, gotToPrevStep, step, setStep } = useWizard();
   const { closeModal } = useModalCadastro();
 
@@ -13,23 +20,28 @@ export default function WizardFooter() {
   return (
     <div className="flex justify-end">
       <Button
-        title="Voltar"
-        className="text-center w-auto block mr-4 py-1 bg-white text-primary border-primary border-2"
+        className="text-center w-auto block mr-4 py-1 bg-white text-primary border-primary border-2 rounded-3xl"
         onClick={gotToPrevStep}
         disabled={isFirst}
-      />
+      >
+        Voltar
+      </Button>
       <Button
-        title={isLast ? "Concluir" : "Próximo"}
-        className="text-center w-auto block py-1 border-primary border-2"
+        type="submit"
+        form={currentForm}
+        disabled={isLoading}
+        className="text-center w-auto block py-1 border-primary bg-primary border-2 rounded-3xl"
         onClick={() => {
           if (isLast) {
-            setStep(Step.DADOS_PESSOAIS)
+            setStep(Step.DADOS_PESSOAIS);
             closeModal();
           } else {
             gotToNextStep();
           }
         }}
-      />
+      >
+        {isLast ? 'Concluir' : 'Próximo'}
+      </Button>
     </div>
-  )
+  );
 }
