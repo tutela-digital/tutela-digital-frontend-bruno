@@ -1,5 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
-import filesApi from "../../../services/filesApi";
+import { useMutation } from '@tanstack/react-query';
+import filesApi from '../../../services/filesApi';
+import { Endpoints } from '@/services/endpoints';
 
 interface FileProps {
   name: string;
@@ -9,16 +10,14 @@ interface FileProps {
   tag_ids: string[];
 }
 
-
-
 interface PreSignedUrlResponse {
-  created_at: string; 
+  created_at: string;
   extension: string;
   id: string;
   name: string;
   pre_signed_url: string;
   size: number;
-  status: string
+  status: string;
   tags: {
     color: string;
     id: string;
@@ -29,17 +28,25 @@ interface PreSignedUrlResponse {
   user_id: string;
 }
 
-
 export default function useGetPreSignedUrl() {
   return useMutation<PreSignedUrlResponse, Error, FileProps>({
-    mutationFn: async ({ name, size, extension, user_id, tag_ids }: FileProps) => {
-      const response = await filesApi.post<PreSignedUrlResponse>("/files", {
-        name,
-        size,
-        extension,
-        user_id,
-        tag_ids,
-      });
+    mutationFn: async ({
+      name,
+      size,
+      extension,
+      user_id,
+      tag_ids,
+    }: FileProps) => {
+      const response = await filesApi.post<PreSignedUrlResponse>(
+        Endpoints.FILES,
+        {
+          name,
+          size,
+          extension,
+          user_id,
+          tag_ids,
+        }
+      );
 
       return response.data;
     },

@@ -1,9 +1,10 @@
-import { FaDownload, FaEye, FaFilePdf } from 'react-icons/fa';
+import { FaDownload, FaEye, FaFilePdf, FaSpinner } from 'react-icons/fa';
 import Button from '../../features/Login/components/Button';
 import { FileResponse } from '@/features/Home/hooks/useGetFilesByUser';
 import { parseISO, format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/popover';
 import { ScrollArea } from '@/shared/scrollarea';
+import useRequestDownload from '@/features/Home/hooks/useRequestDownload';
 
 const getStatusText = (status: string) => {
   if (
@@ -62,6 +63,8 @@ interface PopoverDetalhesProps {
 }
 
 const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
+  const { mutate: solicitarDownload, isPending } = useRequestDownload();
+  const isProcessado = getStatusText(arquivo.status) === 'Arquivo processado';
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -124,13 +127,17 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
             </div>
             <div className="border-t border-gray-300 mt-4"></div>
           </ScrollArea>
-          <div className="flex items-center justify-center mt-2">
-            <Button
-              title="Solicitar download"
-              Icon={FaDownload}
-              className="py-2 w-auto"
-            />
-          </div>
+          {isProcessado && (
+            <div className="flex items-center justify-center mt-2">
+              <Button
+                onClick={() => solicitarDownload(arquivo.id)}
+                title={isPending ? 'Solicitando...' : 'Solicitar download'}
+                Icon={isPending ? FaSpinner : FaDownload}
+                disabled={isPending}
+                className="py-2 w-auto"
+              />
+            </div>
+          )}
         </div>
       </PopoverContent>
     </Popover>
