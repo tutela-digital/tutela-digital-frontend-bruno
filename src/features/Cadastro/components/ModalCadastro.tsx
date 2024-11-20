@@ -1,15 +1,14 @@
-import NiceModal, { useModal } from "@ebay/nice-modal-react";
-import useWizard from "../hooks/useWizard";
-import WizardContent from "./WizardContent";
-import WizardFooter from "./WizardFooter";
-import WizardMenu from "./WizardMenu";
-import Portal from "../../../shared/components/Portal";
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import useWizard from '../hooks/useWizard';
+import WizardContent from './WizardContent';
+import WizardMenu from './WizardMenu';
+import Portal from '../../../shared/components/Portal';
 
 export interface ModalCadastroProps {
   email: string;
 }
 
-const ModalCadastro = NiceModal.create((props: ModalCadastroProps) => {
+const ModalCadastro = NiceModal.create((_: ModalCadastroProps) => {
   const { step } = useWizard();
 
   const modal = useModal();
@@ -29,8 +28,6 @@ const ModalCadastro = NiceModal.create((props: ModalCadastroProps) => {
           <WizardMenu />
           <div className="border-y border-gray-100 my-4"></div>
           <WizardContent step={step} />
-          <div className="border-y border-gray-100 my-4"></div>
-          <WizardFooter />
         </div>
       </div>
     </Portal>
@@ -38,6 +35,7 @@ const ModalCadastro = NiceModal.create((props: ModalCadastroProps) => {
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalCadastro = (props: ModalCadastroProps) => NiceModal.show(ModalCadastro, props);
-  
+export const showModalCadastro = (props: ModalCadastroProps) =>
+  NiceModal.show(ModalCadastro, props);
+
 export default ModalCadastro;

@@ -1,5 +1,5 @@
-import { useForm } from "react-hook-form";
-import Input from "../../Login/components/Input";
+import { useForm } from 'react-hook-form';
+import Input from '../../Login/components/Input';
 import {
   Form,
   FormControl,
@@ -7,18 +7,18 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "../../../shared/components/Form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import userApi from "../../../services/userApi";
-import { useModal } from "@ebay/nice-modal-react";
+} from '../../../shared/components/Form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
+import userApi from '../../../services/userApi';
+import { useModal } from '@ebay/nice-modal-react';
 
 const formSchema = z.object({
-  name: z.string({ required_error: "Nome é obrigatório" }),
-  cpf_cnpj: z.string({ required_error: "CPF é obrigatório" }),
-  phone: z.string({ required_error: "Celular é obrigatório" }),
-  birth_date: z.string({ required_error: "Data de nascimento é obrigatória" }),
+  name: z.string({ required_error: 'Nome é obrigatório' }),
+  cpf_cnpj: z.string({ required_error: 'CPF é obrigatório' }),
+  phone: z.string({ required_error: 'Celular é obrigatório' }),
+  birth_date: z.string({ required_error: 'Data de nascimento é obrigatória' }),
 });
 
 function DadosPessoais() {
@@ -29,11 +29,11 @@ function DadosPessoais() {
   const modal = useModal();
   const { mutate: onSubmit } = useMutation({
     mutationFn: async (values: z.infer<typeof formSchema>) => {
-      const formattedDate = values.birth_date.split("/").reverse().join("-");
+      const formattedDate = values.birth_date.split('/').reverse().join('-');
 
       const response = await userApi.post<{
         id: string;
-      }>("/users/register", {
+      }>('/users/register', {
         ...values,
         birth_date: formattedDate,
         email: modal.args?.email,
@@ -41,7 +41,7 @@ function DadosPessoais() {
 
       return response.data;
     },
-    onSuccess: (data) => {
+    onSuccess: data => {
       // TODO: guardar id temporario
       console.log(data);
     },
@@ -51,7 +51,7 @@ function DadosPessoais() {
     <Form {...form}>
       <form
         className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
-        onSubmit={form.handleSubmit((val) => onSubmit(val))}
+        onSubmit={form.handleSubmit(val => onSubmit(val))}
       >
         <FormField
           control={form.control}
@@ -147,8 +147,6 @@ function DadosPessoais() {
             );
           }}
         />
-
-        <button type="submit">Salvar</button>
       </form>
     </Form>
   );
