@@ -1,0 +1,48 @@
+import userApi from '@/services/userApi';
+import { useModal } from '@ebay/nice-modal-react';
+import { useMutation } from '@tanstack/react-query';
+import { z } from 'zod';
+import useWizard from './useWizard';
+
+export const dadosPessoaisFormSchema = z.object({
+  name: z.string({ required_error: 'Nome é obrigatório' }),
+  cpf_cnpj: z.string({ required_error: 'CPF é obrigatório' }),
+  phone: z.string({ required_error: 'Celular é obrigatório' }),
+  birth_date: z.string({ required_error: 'Data de nascimento é obrigatória' }),
+});
+
+function useCadastrarDadosPessoais() {
+  const modal = useModal();
+  const { gotToNextStep } = useWizard();
+
+  const {
+    mutate: cadastrarDadosPessoais,
+    isPending: cadastrandoDadosPessoais,
+    ...rest
+  } = useMutation({
+    mutationFn: async (values: z.infer<typeof dadosPessoaisFormSchema>) => {
+      const formattedDate = values.birth_date.split('/').reverse().join('-');
+
+      const response = await userApi.post<{
+        id: string;
+      }>('/users/register', {
+        ...values,
+        birth_date: formattedDate,
+        email: modal.args?.email,
+      });
+
+      return response.data;
+    },
+    onSuccess: () => {
+      gotToNextStep();
+    },
+  });
+
+  return {
+    cadastrandoDadosPessoais,
+    cadastrarDadosPessoais,
+    ...rest,
+  };
+}
+
+export default useCadastrarDadosPessoais;

@@ -26,7 +26,7 @@ export default function WizardFooter({ isLoading }: WizardFooterProps) {
         disabled={isLoading}
         className="text-center w-auto block py-1 border-primary bg-primary border-2 rounded-3xl"
       >
-        {isLast ? 'Concluir' : 'Próximo'}
+        {isLoading ? 'Aguarde...' : isLast ? 'Concluir' : 'Próximo'}
       </Button>
     </div>
   );

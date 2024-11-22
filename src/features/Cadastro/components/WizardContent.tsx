@@ -6,6 +6,7 @@ import Agendamento from './Agendamento';
 import Certificado from './Certificado';
 import Pagamento from './Pagamento';
 import WizardFooter from './WizardFooter';
+import useCadastrarDadosPessoais from '../hooks/useCadastrarDadosPessoais';
 
 export default function WizardContent({ step }: { step: Step }) {
   const [fadeStep, setFadeStep] = useState(step);
@@ -23,6 +24,11 @@ export default function WizardContent({ step }: { step: Step }) {
     }
   }, [step, fadeStep]);
 
+  const { cadastrarDadosPessoais, cadastrandoDadosPessoais } =
+    useCadastrarDadosPessoais();
+
+  const isLoading = cadastrandoDadosPessoais;
+
   return (
     <div>
       <div className="relative min-h-72">
@@ -34,7 +40,7 @@ export default function WizardContent({ step }: { step: Step }) {
           <div
             className={`${fadeStep === Step.DADOS_PESSOAIS ? '' : 'hidden'} min-h-72`}
           >
-            <DadosPessoais />
+            <DadosPessoais onSubmit={cadastrarDadosPessoais} />
           </div>
           <div
             className={`${fadeStep === Step.PLANO ? '' : 'hidden'} min-h-72`}
@@ -59,7 +65,7 @@ export default function WizardContent({ step }: { step: Step }) {
         </div>
       </div>
       <div className="border-y border-gray-100 my-4"></div>
-      <WizardFooter />
+      <WizardFooter isLoading={isLoading} />
     </div>
   );
 }
