@@ -13,6 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import userApi from '../../../services/userApi';
 import { useModal } from '@ebay/nice-modal-react';
+import useWizard, { Step } from '../hooks/useWizard';
 
 const formSchema = z.object({
   name: z.string({ required_error: 'Nome é obrigatório' }),
@@ -22,11 +23,12 @@ const formSchema = z.object({
 });
 
 function DadosPessoais() {
+  const modal = useModal();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
 
-  const modal = useModal();
+  const { gotToNextStep } = useWizard();
   const { mutate: onSubmit } = useMutation({
     mutationFn: async (values: z.infer<typeof formSchema>) => {
       const formattedDate = values.birth_date.split('/').reverse().join('-');
@@ -41,15 +43,15 @@ function DadosPessoais() {
 
       return response.data;
     },
-    onSuccess: data => {
-      // TODO: guardar id temporario
-      console.log(data);
+    onSuccess: () => {
+      gotToNextStep();
     },
   });
 
   return (
     <Form {...form}>
       <form
+        id={Step.DADOS_PESSOAIS}
         className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
         onSubmit={form.handleSubmit(val => onSubmit(val))}
       >
