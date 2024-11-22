@@ -45,7 +45,7 @@ export default function WizardContent({ step }: { step: Step }) {
           <div
             className={`${fadeStep === Step.PLANO ? '' : 'hidden'} min-h-72`}
           >
-            <Plano />
+            {fadeStep === Step.PLANO && <Plano />}
           </div>
           <div
             className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'} min-h-72`}

@@ -13,7 +13,7 @@ export const dadosPessoaisFormSchema = z.object({
 
 function useCadastrarDadosPessoais() {
   const modal = useModal();
-  const { gotToNextStep } = useWizard();
+  const { gotToNextStep, setUserId } = useWizard();
 
   const {
     mutate: cadastrarDadosPessoais,
@@ -33,7 +33,8 @@ function useCadastrarDadosPessoais() {
 
       return response.data;
     },
-    onSuccess: () => {
+    onSuccess: data => {
+      setUserId(data.id);
       gotToNextStep();
     },
   });

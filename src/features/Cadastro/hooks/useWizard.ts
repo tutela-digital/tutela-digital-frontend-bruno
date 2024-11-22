@@ -48,6 +48,9 @@ interface State {
   setStep: (step: Step) => void;
   gotToNextStep: () => void;
   gotToPrevStep: () => void;
+
+  userId?: string;
+  setUserId: (userId: string) => void;
 }
 
 const useWizard = create<State>((set, get) => ({
@@ -67,6 +70,8 @@ const useWizard = create<State>((set, get) => ({
       set(state => ({ ...state, step: steps[currentStepIndex - 1].value }));
     }
   },
+
+  setUserId: userId => set({ userId }),
 }));
 
 export default useWizard;
