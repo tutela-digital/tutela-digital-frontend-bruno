@@ -107,18 +107,24 @@ function Dropzone() {
           <span>
             Arraste e solte seus arquivos ou busque no seu computador.
             <br />
-            <b>
-              É necessário selecionar ao menos uma tag para enviar o arquivo.
-            </b>
+            {data.tags.length === 0 ? (
+              <b>
+                É necessário cadastrar e selecionar ao menos uma tag para enviar
+                o arquivo.
+              </b>
+            ) : (
+              <b>
+                É necessário selecionar ao menos uma tag para enviar o arquivo.
+              </b>
+            )}
           </span>
 
           <div
             {...getRootProps({
-              className: `flex flex-col items-center justify-center px-4 py-12 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${
-                selectedTags.length === 0
+              className: `flex flex-col items-center justify-center px-4 py-12 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${selectedTags.length === 0
                   ? 'border-gray-400 opacity-50 cursor-not-allowed'
                   : 'border-gray-400'
-              }`,
+                }`,
             })}
           >
             <input {...getInputProps()} disabled={selectedTags.length === 0} />

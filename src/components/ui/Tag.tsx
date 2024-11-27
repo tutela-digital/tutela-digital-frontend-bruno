@@ -74,25 +74,24 @@ const Tag: React.FC<TagProps> = ({
 
       <div className="flex flex-wrap gap-2">
         {isLoadingTags
-          ? Array.from({ length: 5 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="w-20 h-8 rounded-full bg-gray-300"
-              />
-            ))
+          ? Array.from({ length: 8 }).map((_, index) => (
+            <Skeleton
+              key={index}
+              className="w-20 h-8 rounded-sm bg-gray-300"
+            />
+          ))
           : tags?.map(tag => (
-              <div
-                key={tag.id}
-                className={`px-2 py-2 rounded-sm cursor-pointer ${
-                  selectedTags.includes(tag.id)
-                    ? 'bg-primary text-white'
-                    : 'bg-gray-200 text-gray-700'
+            <div
+              key={tag.id}
+              className={`px-2 py-2 rounded-sm cursor-pointer ${selectedTags.includes(tag.id)
+                ? 'bg-primary text-white'
+                : 'bg-gray-200 text-gray-700'
                 }`}
-                onClick={() => handleSelectTag(tag.id)}
-              >
-                {tag.name}
-              </div>
-            ))}
+              onClick={() => handleSelectTag(tag.id)}
+            >
+              {tag.name}
+            </div>
+          ))}
       </div>
     </div>
   );
