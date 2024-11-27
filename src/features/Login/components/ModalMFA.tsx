@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { Paths } from "../../../infra/paths";
 
 const ModalMFA = () => {
-
   const { isOpen, closeModal } = useModalMFA();
   const navigate = useNavigate();
 
@@ -13,10 +12,18 @@ const ModalMFA = () => {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
-      <div className="backdrop-blur-sm bg-black/30 absolute inset-0" onClick={closeModal}></div>
+      <div
+        className="backdrop-blur-sm bg-black/30 absolute inset-0"
+        onClick={closeModal}
+      ></div>
       <div className="bg-white p-6 rounded-lg shadow-lg z-10 max-w-96">
-        <h2 className="text-2xl font-bold mb-4 text-center">Confirme seu celular</h2>
-        <p className="mb-4 text-center text-md">Enviamos um código de 6 dígitos via SMS para o número <span className="text-blue-600 font-bold"> (XX) 9 XXXX-XXXX</span></p>
+        <h2 className="text-2xl font-bold mb-4 text-center">
+          Confirme seu celular
+        </h2>
+        <p className="mb-4 text-center text-md">
+          Enviamos um código de 6 dígitos via SMS para o número{" "}
+          <span className="text-blue-600 font-bold"> (XX) 9 XXXX-XXXX</span>
+        </p>
         <PinInput />
         <Button
           title="Enviar código por e-mail"

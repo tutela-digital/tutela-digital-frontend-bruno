@@ -1,15 +1,14 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Home from "../../features/Home";
-import Listagem from "../../features/Home/Listagem";
-import Login from "../../features/Login";
-import Layout from "../../shared/layout/Layout";
-import { Paths } from "../paths";
-import { ProtectedRoute } from "./ProtectedRoute";
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Home from '../../features/Home';
+import Login from '../../features/Login';
+import Layout from '../../shared/layout/Layout';
+import { Paths } from '../paths';
+import { ProtectedRoute } from './ProtectedRoute';
 
 function Routes() {
   const routes = createBrowserRouter([
     {
-      path: "/",
+      path: '/',
       element: <Login />,
     },
     {
@@ -30,14 +29,6 @@ function Routes() {
           element: (
             <ProtectedRoute>
               <Home />
-            </ProtectedRoute>
-          ),
-        },
-        {
-          path: Paths.TMP,
-          element: (
-            <ProtectedRoute>
-              <Listagem />
             </ProtectedRoute>
           ),
         },

@@ -1,5 +1,5 @@
-import { twMerge } from "tailwind-merge";
-import React, { forwardRef } from "react";
+import { twMerge } from 'tailwind-merge';
+import React, { forwardRef } from 'react';
 import InputMask from 'react-input-mask';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -15,21 +15,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     if (mask) {
       return (
-        <InputMask
-          mask={mask}
-          className={inputClasses}
-          {...rest}
-        />
+        // @ts-expect-error lint
+        <InputMask mask={mask} className={inputClasses} {...rest} />
       );
     }
 
-    return (
-      <input
-        ref={ref}
-        className={inputClasses}
-        {...rest}
-      />
-    );
+    return <input ref={ref} className={inputClasses} {...rest} />;
   }
 );
 
