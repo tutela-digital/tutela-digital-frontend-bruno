@@ -1,92 +1,57 @@
-import { useState } from 'react';
 import Button from '../../Login/components/Button';
 import useGetPlanos from '../hooks/useGetPlanos';
+import useWizard, { Step } from '../hooks/useWizard';
 
-enum Plano {
-  ANUAL = 'ANUAL',
-  SEMESTRAL = 'SEMESTRAL',
-  TRIMESTRAL = 'TRIMESTRAL',
-}
+const formatMoney = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+}).format;
 
 export default function PlanoStep() {
-  useGetPlanos();
+  const { data: planos } = useGetPlanos();
 
-  const [plano, setPlano] = useState<Plano | undefined>();
+  const { gotToNextStep, setPlanoId, planoId } = useWizard();
 
   return (
-    <div className="my-10 flex w-5/6 mx-auto gap-6">
-      <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
-        <h1 className="text-2xl font-bold">Plano anual</h1>
-        <h1 className="text-2xl text-gray-500 font-bold">R$ 250,00</h1>
-
-        <p className="text-lg mt-5">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-        </p>
-
-        <div className="border-y border-gray-100 my-4"></div>
-
-        <Button
-          title="Selecionar plano"
-          onClick={() => {
-            setPlano(Plano.ANUAL);
-          }}
-          className={`
-            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${
-              plano === Plano.ANUAL
-                ? 'bg-primary text-white'
-                : 'bg-white text-primary'
-            }
-          `}
-        />
+    <form
+      id={Step.PLANO}
+      onSubmit={e => {
+        e.preventDefault();
+        gotToNextStep();
+      }}
+    >
+      <div className="my-10 flex w-5/6 mx-auto gap-6">
+        {planos?.map(plano => (
+          <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
+            <label className="cursor-pointer flex flex-col">
+              <input
+                type="radio"
+                name="plano"
+                value={plano.id}
+                checked={planoId === plano.id}
+                onChange={e => {
+                  if (e.target.checked) setPlanoId(plano.id);
+                }}
+                required
+                className="hidden peer"
+              />
+              <div
+                className={`
+              peer-checked:border-primary peer-checked:bg-primary
+              peer-checked:text-white border-2 rounded-lg p-4 flex flex-col
+              transition-colors duration-200 text-primary bg-white
+            `}
+              >
+                <h1 className="text-2xl font-bold">{plano.name}</h1>
+                <h1 className="text-2xl text-gray-500 font-bold">
+                  {formatMoney(plano.amount)}
+                </h1>
+                <div className="border-y border-gray-100 my-4"></div>
+              </div>
+            </label>
+          </div>
+        ))}
       </div>
-      <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
-        <h1 className="text-2xl font-bold">Plano semestral</h1>
-        <h1 className="text-2xl text-gray-500 font-bold">R$ 250,00</h1>
-
-        <p className="text-lg mt-5">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-        </p>
-
-        <div className="border-y border-gray-100 my-4"></div>
-
-        <Button
-          title="Selecionar plano"
-          onClick={() => {
-            setPlano(Plano.SEMESTRAL);
-          }}
-          className={`
-            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${
-              plano === Plano.SEMESTRAL
-                ? 'bg-primary text-white'
-                : 'bg-white text-primary'
-            }
-          `}
-        />
-      </div>
-      <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
-        <h1 className="text-2xl font-bold">Plano trimestral</h1>
-        <h1 className="text-2xl text-gray-500 font-bold">R$ 250,00</h1>
-
-        <p className="text-lg mt-5">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-        </p>
-
-        <div className="border-y border-gray-100 my-4"></div>
-
-        <Button
-          title="Selecionar plano"
-          onClick={() => {
-            setPlano(Plano.TRIMESTRAL);
-          }}
-          className={`
-            w-auto rounded-lg mx-auto uppercas border-primary border-2 ${
-              plano === Plano.TRIMESTRAL
-                ? 'bg-primary text-white'
-                : 'bg-white text-primary'
-            }
-          `}
-        />
-      </div>
-    </div>
+    </form>
   );
 }

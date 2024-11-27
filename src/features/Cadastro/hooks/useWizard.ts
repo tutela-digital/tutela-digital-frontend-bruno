@@ -51,6 +51,9 @@ interface State {
 
   userId?: string;
   setUserId: (userId: string) => void;
+
+  planoId?: string | number;
+  setPlanoId: (planoId: string | number) => void;
 }
 
 const useWizard = create<State>((set, get) => ({
@@ -72,6 +75,8 @@ const useWizard = create<State>((set, get) => ({
   },
 
   setUserId: userId => set({ userId }),
+
+  setPlanoId: planoId => set({ planoId }),
 }));
 
 export default useWizard;
