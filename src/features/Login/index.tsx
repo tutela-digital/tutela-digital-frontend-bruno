@@ -1,12 +1,12 @@
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { AiOutlineSafetyCertificate } from 'react-icons/ai';
-import { CiCloud } from 'react-icons/ci';
 import Button from './components/Button';
 import Input from './components/Input';
-import useModalMFA from './hooks/useModalMFA';
-import ModalMFA from './components/ModalMFA';
+import ModalMFA, { showModalMFA } from './components/ModalMFA';
 import { FaShieldAlt } from 'react-icons/fa';
 import { showModalCadastro } from '../Cadastro/components/ModalCadastro';
+import { useMutation } from '@tanstack/react-query';
+import protectedUserApi from '@/services/protectUserApi';
 
 type Inputs = {
   termos: boolean;
@@ -32,7 +32,18 @@ export default function Login() {
 
   const onSubmit: SubmitHandler<Inputs> = data => console.log(data);
 
-  const { openModal } = useModalMFA();
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      const { data } = await protectedUserApi.get<{
+        token: string;
+      }>('');
+
+      return data;
+    },
+    onSuccess: data => {
+      showModalMFA(data);
+    },
+  });
 
   return (
     <div>
@@ -52,12 +63,8 @@ export default function Login() {
           <Button
             title="Usando certificado digital"
             Icon={AiOutlineSafetyCertificate}
-            onClick={openModal}
-          />
-          <Button
-            title="Usando certificado digital em nuvem"
-            Icon={CiCloud}
-            onClick={openModal}
+            onClick={() => mutate()}
+            disabled={isPending}
           />
 
           <form
@@ -110,7 +117,6 @@ export default function Login() {
           </form>
         </div>
       </div>
-      <ModalMFA />
     </div>
   );
 }
