@@ -92,6 +92,7 @@ function Dropzone() {
 
   return (
     <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm   gap-4">
+
       {isPendingUpload ? (
         <div className="flex flex-col items-center justify-center gap-4 h-72">
           <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
@@ -104,26 +105,32 @@ function Dropzone() {
           <span className="text-2xl font-bold">
             Upload de arquivos digitais
           </span>
-          <span>
+          <span >
             Arraste e solte seus arquivos ou busque no seu computador.
             <br />
-            {data.tags.length === 0 ? (
-              <b>
-                É necessário cadastrar e selecionar ao menos uma tag para enviar
-                o arquivo.
-              </b>
-            ) : (
-              <b>
-                É necessário selecionar ao menos uma tag para enviar o arquivo.
-              </b>
-            )}
           </span>
-
+          {data?.tags.length === 0 ? (
+            <b>
+              É necessário cadastrar e selecionar ao menos uma tag para enviar
+              o arquivo.
+            </b>
+          ) : (
+            <b>
+              É necessário selecionar ao menos uma tag para enviar o arquivo.
+            </b>
+          )}
+          <Tag
+            isLoading={isPending}
+            tags={data?.tags.slice(0, 10) ?? []}
+            selectedTags={selectedTags}
+            setSelectedTags={setSelectedTags}
+          />
+          <div className="border-t border-gray-300 mt-4"></div>
           <div
             {...getRootProps({
-              className: `flex flex-col items-center justify-center px-4 py-12 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${selectedTags.length === 0
-                  ? 'border-gray-400 opacity-50 cursor-not-allowed'
-                  : 'border-gray-400'
+              className: `flex flex-col items-center justify-center px-4 py-12 mb-8 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${selectedTags.length === 0
+                ? 'border-gray-400 opacity-50 cursor-not-allowed'
+                : 'border-gray-400'
                 }`,
             })}
           >
@@ -143,12 +150,7 @@ function Dropzone() {
             </div>
           </div>
 
-          <Tag
-            isLoading={isPending}
-            tags={data?.tags ?? []}
-            selectedTags={selectedTags}
-            setSelectedTags={setSelectedTags}
-          />
+
         </>
       )}
     </div>

@@ -118,7 +118,7 @@ const MultiSelectSearch = () => {
               </span>
             ))}
             <input
-              disabled={isLoading}
+              disabled={isLoading || tags?.tags.length === 0}
               type="text"
               value={searchText}
               onChange={e => {

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { useToast } from '@/hooks/use-toast';
 import { Endpoints } from '@/services/endpoints';
+import { Tag } from '@/components/ui/Tag';
 
 interface CreateTagParams {
   name: string;
@@ -9,7 +10,7 @@ interface CreateTagParams {
   user_id: string;
 }
 
-export default function useCreateTag() {
+export default function useCreateTag(afterCreate: (data: Tag) => void) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
@@ -22,12 +23,14 @@ export default function useCreateTag() {
       });
       return data;
     },
-    onSuccess: () => {
+    onSuccess: data => {
+      console.log('data', data);
       queryClient.invalidateQueries({ queryKey: ['tagsByUser', user_id] });
       toast({
         title: 'Tag criada com sucesso',
         variant: 'success',
       });
+      afterCreate(data);
     },
   });
 }
