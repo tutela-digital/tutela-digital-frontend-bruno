@@ -106,7 +106,51 @@ const useFileUpload = (selectedCertificate: any) => {
         `https://staging-files-bry-sign-api.tuteladigital.com.br/initialize/${formData.get('fileId')}`,
         formData
       );
-      return initializeResponse;
+
+      //passo 2 - preparar dados para funcao sign da extensao
+      console.log('initializeResponse', initializeResponse);
+      const payloadSign = {
+        formaDadosEntrada: "BASE64",
+        formatoDadosSaida: "Base64",
+        algoritmoHash: "SHA256",
+        assinaturas: initializeResponse?.data.signedAttributes.map((attribute: any) => ([
+          {
+            hashes: [attribute.content]
+          }
+        ]
+        )),
+      }
+      const certificadoId = selectedCertificate.certId;
+      console.log('payloadSign', payloadSign, 'certId', certificadoId);
+
+      // passo 3 - chamada da assinatura pela extensao
+      const signature = await (window as any).BryWebExtension.sign(
+        certificadoId,
+        JSON.stringify(payloadSign)
+      )
+      const responseSignature = JSON.parse(signature);
+      //passo 4 - criando payload para finalize
+      const data = new FormData();
+      data.append("certificate", selectedCertificate.certificateData);
+      data.append("finalizationSignedAttributes", initializeResponse.data.signedAttributes[0].content);
+      data.append("finalizationSignatureValue", responseSignature.assinaturas[0].hashes[0]);
+      data.append('nonce', formData.get('nonce')!);
+      data.append('attached', 'true');
+      data.append('profile', 'BASIC');
+      data.append('hashAlgorithm', 'SHA256');
+      data.append('certificate', selectedCertificate.certificateData);
+      data.append('operationType', 'SIGNATURE');
+      data.append('finalizationNonce', formData.get('documentNonce')!);
+      data.append('file', formData.get('file')!);
+
+      const finalizeResponse = await axios.post(
+        `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${formData.get('fileId')}`,
+        data,
+      );
+
+      console.log('finalizeResponse', finalizeResponse);
+
+      return finalizeResponse;
     },
   });
 
@@ -127,13 +171,13 @@ const useFileUpload = (selectedCertificate: any) => {
           const fileId = response.id;
 
           const formData = new FormData();
-          formData.append('nonce', "555444466");
+          formData.append('nonce', Math.floor(Math.random() * 100000).toString());
           formData.append('attached', 'true');
           formData.append('profile', 'BASIC');
           formData.append('hashAlgorithm', 'SHA256');
           formData.append('certificate', selectedCertificate.certificateData);
           formData.append('operationType', 'SIGNATURE');
-          formData.append('documentNonce', "9876");
+          formData.append('documentNonce', Math.floor(Math.random() * 100000).toString());
           formData.append("file", file);
           formData.append("fileId", fileId);
 
