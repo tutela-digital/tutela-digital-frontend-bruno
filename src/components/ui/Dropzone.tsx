@@ -30,12 +30,15 @@ const detectBrowser = () => {
 
   if (userAgent.includes('firefox')) {
     return 'firefox';
-  } else if (userAgent.includes('chrome') && userAgent.includes('edg') === false) {
+  } else if (
+    userAgent.includes('chrome') &&
+    userAgent.includes('edg') === false
+  ) {
     return 'chrome';
   } else {
     return 'other';
   }
-}
+};
 
 const USER_ID = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
 
@@ -45,9 +48,13 @@ const useCertificates = () => {
 
   const checkExtensionInstalled = useCallback(async () => {
     try {
-      const isInstalled = await (window as any).BryWebExtension?.isExtensionInstalled();
-      await (window as any).BryWebExtension?.installComponents();
-      setExtensionInstalled(!!isInstalled);
+      const isInstalled = await (
+        window as any
+      ).BryWebExtension?.isExtensionInstalled();
+      const isNativeModule = await (
+        window as any
+      ).BryWebExtension?.isNativeModuleInstalled();
+      setExtensionInstalled(isInstalled && isNativeModule);
     } catch (error) {
       console.error('Erro ao verificar instalação da extensão:', error);
       setExtensionInstalled(false);
@@ -71,23 +78,17 @@ const useCertificates = () => {
   }, [extensionInstalled]);
 
   useEffect(() => {
-    let isMounted = true;
-    const runChecks = async () => {
-      await checkExtensionInstalled();
-      if (isMounted) {
-        await fetchCertificates();
-      }
-    };
-    runChecks();
-    return () => {
-      isMounted = false;
-    };
+    checkExtensionInstalled();
+    fetchCertificates();
   }, [checkExtensionInstalled, fetchCertificates]);
 
-  return useMemo(() => ({
-    certificates,
-    extensionInstalled
-  }), [certificates, extensionInstalled]);
+  return useMemo(
+    () => ({
+      certificates,
+      extensionInstalled,
+    }),
+    [certificates, extensionInstalled]
+  );
 };
 
 const useFileUpload = (selectedCertificate: any) => {
@@ -103,7 +104,6 @@ const useFileUpload = (selectedCertificate: any) => {
 
   const initialize = useMutation({
     mutationFn: async (formData: FormData) => {
-
       const fileId = formData.get('fileId')!;
       formData.delete('fileId');
       const initializeResponse = await axios.post(
@@ -114,29 +114,36 @@ const useFileUpload = (selectedCertificate: any) => {
       //passo 2 - preparar dados para funcao sign da extensao
       console.log('initializeResponse', initializeResponse);
       const payloadSign = {
-        formaDadosEntrada: "BASE64",
-        formatoDadosSaida: "Base64",
-        algoritmoHash: "SHA256",
-        assinaturas: initializeResponse?.data.signedAttributes.map((attribute: any) => ([
-          {
-            hashes: [attribute.content]
-          }
-        ]
-        )),
-      }
+        formaDadosEntrada: 'BASE64',
+        formatoDadosSaida: 'Base64',
+        algoritmoHash: 'SHA256',
+        assinaturas: initializeResponse?.data.signedAttributes.map(
+          (attribute: any) => [
+            {
+              hashes: [attribute.content],
+            },
+          ]
+        ),
+      };
+
       const certificadoId = selectedCertificate.certId;
-      console.log('payloadSign', payloadSign, 'certId', certificadoId);
+
       // passo 3 - chamada da assinatura pela extensao
       await (window as any).BryWebExtension.sign(
         certificadoId,
         JSON.stringify(payloadSign)
       ).then(async (responseSignature: any) => {
-
         //passo 4 - criando payload para finalize
         const data = new FormData();
-        data.append("certificate", selectedCertificate.certificateData);
-        data.append("finalizationSignedAttributes", initializeResponse.data.signedAttributes[0].content);
-        data.append("finalizationSignatureValue", responseSignature.assinaturas[0].hashes[0]);
+        data.append('certificate', selectedCertificate.certificateData);
+        data.append(
+          'finalizationSignedAttributes',
+          initializeResponse.data.signedAttributes[0].content
+        );
+        data.append(
+          'finalizationSignatureValue',
+          responseSignature.assinaturas[0].hashes[0]
+        );
         data.append('nonce', formData.get('nonce')!);
         data.append('attached', 'true');
         data.append('profile', 'BASIC');
@@ -148,7 +155,7 @@ const useFileUpload = (selectedCertificate: any) => {
 
         const finalizeResponse = await axios.post(
           `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${fileId}`,
-          data,
+          data
         );
 
         console.log('finalizeResponse', finalizeResponse);
@@ -156,7 +163,7 @@ const useFileUpload = (selectedCertificate: any) => {
         // return finalizeResponse;
       });
     },
-    onError: (error) => {
+    onError: error => {
       console.error('Erro ao finalizar o arquivo:', error);
       toast({
         title: 'Erro ao finalizar o arquivo',
@@ -165,62 +172,77 @@ const useFileUpload = (selectedCertificate: any) => {
     },
   });
 
-  const uploadFiles = useCallback((acceptedFiles: File[], userId: string) => {
-    if (selectedTags.length === 0) return;
+  const uploadFiles = useCallback(
+    (acceptedFiles: File[], userId: string) => {
+      if (selectedTags.length === 0) return;
 
-    acceptedFiles.forEach(file => {
-      const fileData: FileUploadData = {
-        name: file.name,
-        size: file.size,
-        extension: file.type.split('/').pop() ?? '',
-        user_id: userId,
-        tag_ids: selectedTags,
-      };
+      acceptedFiles.forEach(file => {
+        const fileData: FileUploadData = {
+          name: file.name,
+          size: file.size,
+          extension: file.type.split('/').pop() ?? '',
+          user_id: userId,
+          tag_ids: selectedTags,
+        };
 
-      getPreSignedUrlMutation(fileData, {
-        onSuccess: (response: PreSignedUrlResponse) => {
-          const fileId = response.id;
+        getPreSignedUrlMutation(fileData, {
+          onSuccess: (response: PreSignedUrlResponse) => {
+            const fileId = response.id;
 
-          const formData = new FormData();
-          formData.append('nonce', Math.floor(Math.random() * 100000).toString());
-          formData.append('attached', 'true');
-          formData.append('profile', 'BASIC');
-          formData.append('hashAlgorithm', 'SHA256');
-          formData.append('certificate', selectedCertificate.certificateData);
-          formData.append('operationType', 'SIGNATURE');
-          formData.append('documentNonce', Math.floor(Math.random() * 100000).toString());
-          formData.append("file", file);
-          formData.append("fileId", fileId);
+            const formData = new FormData();
+            formData.append(
+              'nonce',
+              Math.floor(Math.random() * 100000).toString()
+            );
+            formData.append('attached', 'true');
+            formData.append('profile', 'BASIC');
+            formData.append('hashAlgorithm', 'SHA256');
+            formData.append('certificate', selectedCertificate.certificateData);
+            formData.append('operationType', 'SIGNATURE');
+            formData.append(
+              'documentNonce',
+              Math.floor(Math.random() * 100000).toString()
+            );
+            formData.append('file', file);
+            formData.append('fileId', fileId);
 
-          initialize.mutate(formData);
+            initialize.mutate(formData);
 
-          queryClient.invalidateQueries({
-            queryKey: [
-              'filesByUser',
-              userId,
-              sortBy,
-              tagIds,
-              pageNumber,
-            ],
-          });
-        },
-        onError: (error) => {
-          console.error('Erro ao obter URL pré-assinada:', error);
-          toast({
-            title: 'Erro ao obter URL pré-assinada',
-            variant: 'destructive',
-          });
-        },
+            queryClient.invalidateQueries({
+              queryKey: ['filesByUser', userId, sortBy, tagIds, pageNumber],
+            });
+          },
+          onError: error => {
+            console.error('Erro ao obter URL pré-assinada:', error);
+            toast({
+              title: 'Erro ao obter URL pré-assinada',
+              variant: 'destructive',
+            });
+          },
+        });
       });
-    });
-  }, [selectedTags, getPreSignedUrlMutation, selectedCertificate, initialize, sortBy, tagIds, pageNumber, toast]);
+    },
+    [
+      selectedTags,
+      getPreSignedUrlMutation,
+      selectedCertificate,
+      initialize,
+      sortBy,
+      tagIds,
+      pageNumber,
+      toast,
+    ]
+  );
 
-  return useMemo(() => ({
-    uploadFiles,
-    selectedTags,
-    setSelectedTags,
-    isPendingUpload,
-  }), [uploadFiles, selectedTags, isPendingUpload]);
+  return useMemo(
+    () => ({
+      uploadFiles,
+      selectedTags,
+      setSelectedTags,
+      isPendingUpload,
+    }),
+    [uploadFiles, selectedTags, isPendingUpload]
+  );
 };
 
 const CertificateSelect = React.memo<{
@@ -228,18 +250,21 @@ const CertificateSelect = React.memo<{
   onSelectCertificate?: (certificado: any) => void;
   selectedCertificate: any;
 }>(({ certificates, onSelectCertificate, selectedCertificate }) => {
-
-
-  const handleCertificateChange = useCallback((event: React.ChangeEvent<HTMLSelectElement>) => {
-    const certificateId = event.target.value;
-    onSelectCertificate?.(certificates.find((cert: any) => cert.certId === certificateId));
-  }, [certificates, onSelectCertificate]);
+  const handleCertificateChange = useCallback(
+    (event: React.ChangeEvent<HTMLSelectElement>) => {
+      const certificateId = event.target.value;
+      onSelectCertificate?.(
+        certificates.find((cert: any) => cert.certId === certificateId)
+      );
+    },
+    [certificates, onSelectCertificate]
+  );
 
   return (
     <div className="w-full space-y-2">
-
       <b className="block text-center mx-auto">
-        1° Passo - Selecione um certificado para realizar a assinatura digital do seu arquivo
+        1° Passo - Selecione um certificado para realizar a assinatura digital
+        do seu arquivo
       </b>
 
       <select
@@ -277,7 +302,7 @@ const CertificateSelect = React.memo<{
 export const DropzoneContent = React.memo<{
   selectedTags: string[];
   onDrop: (files: File[]) => void;
-}>((props) => {
+}>(props => {
   const { getRootProps, getInputProps } = useDropzone({
     onDrop: props.onDrop,
     disabled: props.selectedTags.length === 0,
@@ -288,10 +313,11 @@ export const DropzoneContent = React.memo<{
   return (
     <div
       {...getRootProps({
-        className: `flex flex-col items-center justify-center px-4 py-12 mb-8 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${isDisabled
-          ? 'border-gray-400 opacity-50 cursor-not-allowed'
-          : 'border-gray-400'
-          }`,
+        className: `flex flex-col items-center justify-center px-4 py-12 mb-8 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${
+          isDisabled
+            ? 'border-gray-400 opacity-50 cursor-not-allowed'
+            : 'border-gray-400'
+        }`,
       })}
     >
       <input {...getInputProps()} disabled={isDisabled} />
@@ -317,21 +343,19 @@ const Dropzone: React.FC = React.memo(() => {
   const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
   const { certificates, extensionInstalled } = useCertificates();
 
-  const {
-    uploadFiles,
-    selectedTags,
-    setSelectedTags,
-    isPendingUpload
-  } = useFileUpload(selectedCertificate);
+  const { uploadFiles, selectedTags, setSelectedTags, isPendingUpload } =
+    useFileUpload(selectedCertificate);
 
-  const handleDrop = useCallback((acceptedFiles: File[]) => {
-    uploadFiles(acceptedFiles, USER_ID);
-  }, [uploadFiles]);
+  const handleDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      uploadFiles(acceptedFiles, USER_ID);
+    },
+    [uploadFiles]
+  );
 
   const handleSelectCertificate = useCallback((certificate: any) => {
     setSelectedCertificate(certificate);
   }, []);
-
 
   if (!extensionInstalled) {
     return (
@@ -340,9 +364,11 @@ const Dropzone: React.FC = React.memo(() => {
           Extensão para Assinatura Digital não instalada
         </h3>
 
-        {detectBrowser() === "chrome" && (
+        {detectBrowser() === 'chrome' && (
           <div className="space-y-4 w-full max-w-md">
-            <p className="text-lg">Siga os passos para instalar a extensão da BRy no Chrome:</p>
+            <p className="text-lg">
+              Siga os passos para instalar a extensão da BRy no Chrome:
+            </p>
 
             <ol className="list-decimal list-inside text-left space-y-2 bg-gray-50 p-4 rounded-lg">
               <li>
@@ -355,15 +381,19 @@ const Dropzone: React.FC = React.memo(() => {
                   Clique aqui para acessar a Extensão no Chrome WebStore
                 </a>
               </li>
-              <li>Clique no botão <strong>USAR NO CHROME</strong></li>
+              <li>
+                Clique no botão <strong>USAR NO CHROME</strong>
+              </li>
               <li>Volte para esta página e atualize a página</li>
             </ol>
           </div>
         )}
 
-        {detectBrowser() === "firefox" && (
+        {detectBrowser() === 'firefox' && (
           <div className="space-y-4 w-full max-w-md">
-            <p className="text-lg">Siga os passos para instalar a extensão da BRy para Firefox:</p>
+            <p className="text-lg">
+              Siga os passos para instalar a extensão da BRy para Firefox:
+            </p>
             <ol className="list-decimal list-inside text-left space-y-2 bg-gray-50 p-4 rounded-lg">
               <a
                 href="https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador"
@@ -375,7 +405,6 @@ const Dropzone: React.FC = React.memo(() => {
               </a>
               <li>Volte para esta página e atualize a página</li>
             </ol>
-
           </div>
         )}
       </div>
@@ -386,18 +415,14 @@ const Dropzone: React.FC = React.memo(() => {
     return (
       <div className="flex flex-col items-center justify-center gap-4 h-72">
         <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-        <span className="text-lg font-semibold">
-          Fazendo upload do arquivo
-        </span>
+        <span className="text-lg font-semibold">Fazendo upload do arquivo</span>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm  gap-4">
-      <span className="text-2xl font-bold">
-        Upload de arquivos digitais
-      </span>
+      <span className="text-2xl font-bold">Upload de arquivos digitais</span>
 
       {certificates.length > 0 && (
         <div className="w-full ">
@@ -417,16 +442,15 @@ const Dropzone: React.FC = React.memo(() => {
             setSelectedTags={setSelectedTags}
           />
           <span>
-            <b>3° Passo - Arraste e solte seus arquivos ou busque no seu computador.</b>
+            <b>
+              3° Passo - Arraste e solte seus arquivos ou busque no seu
+              computador.
+            </b>
             <br />
           </span>
 
-          <DropzoneContent
-            selectedTags={selectedTags}
-            onDrop={handleDrop}
-          />
+          <DropzoneContent selectedTags={selectedTags} onDrop={handleDrop} />
         </>
-
       )}
     </div>
   );
