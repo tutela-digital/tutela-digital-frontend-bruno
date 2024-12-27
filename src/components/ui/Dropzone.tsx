@@ -48,12 +48,16 @@ const useCertificates = () => {
 
   const checkExtensionInstalled = useCallback(async () => {
     try {
+      //Verifica se a extensão está instalada
       const isInstalled = await (
         window as any
       ).BryWebExtension?.isExtensionInstalled();
+      //Verifica se o módulo nativo da extensão está instalado
       const isNativeModule = await (
         window as any
       ).BryWebExtension?.isNativeModuleInstalled();
+
+      //Seta true se ambas as verificações forem verdadeiras
       setExtensionInstalled(isInstalled && isNativeModule);
     } catch (error) {
       console.error('Erro ao verificar instalação da extensão:', error);
@@ -62,9 +66,10 @@ const useCertificates = () => {
   }, []);
 
   const fetchCertificates = useCallback(async () => {
+    //Verifica se o estado derivado das verificações anteriores é verdadeiro
     if (extensionInstalled) {
       try {
-        const certs = await (window as any).BryWebExtension.listCertificates();
+        const certs = await (window as any).BryWebExtension?.listCertificates();
         const formattedCertificates = certs.map((cert: any) => ({
           ...cert,
           label: cert.name,
@@ -113,55 +118,60 @@ const useFileUpload = (selectedCertificate: any) => {
 
       //passo 2 - preparar dados para funcao sign da extensao
       console.log('initializeResponse', initializeResponse);
+
       const payloadSign = {
-        formaDadosEntrada: 'BASE64',
-        formatoDadosSaida: 'Base64',
         algoritmoHash: 'SHA256',
-        assinaturas: initializeResponse?.data.signedAttributes.map(
-          (attribute: any) => [
-            {
-              hashes: [attribute.content],
-            },
-          ]
-        ),
+        formatoDadosEntrada: 'Base64',
+        formatoDadosSaida: 'Base64',
+        assinaturas: [
+          { hashes: [initializeResponse.data.signedAttributes[0].content] },
+        ],
       };
 
       const certificadoId = selectedCertificate.certId;
 
+      console.log('vai chamar sign');
+      console.log('extensao', (window as any).BryWebExtension);
+      console.log('certId', certificadoId);
+      console.log('payload stringfy', JSON.stringify(payloadSign));
+
       // passo 3 - chamada da assinatura pela extensao
-      await (window as any).BryWebExtension.sign(
-        certificadoId,
-        JSON.stringify(payloadSign)
-      ).then(async (responseSignature: any) => {
-        //passo 4 - criando payload para finalize
-        const data = new FormData();
-        data.append('certificate', selectedCertificate.certificateData);
-        data.append(
-          'finalizationSignedAttributes',
-          initializeResponse.data.signedAttributes[0].content
-        );
-        data.append(
-          'finalizationSignatureValue',
-          responseSignature.assinaturas[0].hashes[0]
-        );
-        data.append('nonce', formData.get('nonce')!);
-        data.append('attached', 'true');
-        data.append('profile', 'BASIC');
-        data.append('hashAlgorithm', 'SHA256');
-        data.append('certificate', selectedCertificate.certificateData);
-        data.append('operationType', 'SIGNATURE');
-        data.append('finalizationNonce', formData.get('documentNonce')!);
-        data.append('file', formData.get('file')!);
+      await (window as any).BryWebExtension?.sign(certificadoId, payloadSign)
+        .then(async (responseSignature: any) => {
+          console.log('responseSignature chegou', responseSignature);
 
-        const finalizeResponse = await axios.post(
-          `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${fileId}`,
-          data
-        );
+          //passo 4 - criando payload para finalize
+          const data = new FormData();
+          data.append('certificate', selectedCertificate.certificateData);
+          data.append(
+            'finalizationSignedAttributes',
+            initializeResponse.data.signedAttributes[0].content
+          );
+          data.append(
+            'finalizationSignatureValue',
+            responseSignature.assinaturas[0].hashes[0]
+          );
+          data.append('nonce', formData.get('nonce')!);
+          data.append('attached', 'true');
+          data.append('profile', 'BASIC');
+          data.append('hashAlgorithm', 'SHA256');
+          data.append('certificate', selectedCertificate.certificateData);
+          data.append('operationType', 'SIGNATURE');
+          data.append('finalizationNonce', formData.get('documentNonce')!);
+          data.append('file', formData.get('file')!);
+          console.log('data', data);
+          const finalizeResponse = await axios.post(
+            `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${fileId}`,
+            data
+          );
 
-        console.log('finalizeResponse', finalizeResponse);
+          console.log('finalizeResponse', finalizeResponse);
 
-        // return finalizeResponse;
-      });
+          // return finalizeResponse;
+        })
+        .catch((error: any) => {
+          console.error('Erro ao assinar o arquivo:', error);
+        });
     },
     onError: error => {
       console.error('Erro ao finalizar o arquivo:', error);
