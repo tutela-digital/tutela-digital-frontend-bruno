@@ -54,6 +54,19 @@ const Tag: React.FC<TagProps> = ({
   const filteredTags = tags.filter(tag => tag.name.toLowerCase().includes(newTag.toLowerCase()));
   return (
     <div className="w-full mt-1">
+      <div className="block text-center mx-auto">
+
+        {tags.length === 0 ? (
+          <b>
+            2° Passo - É necessário cadastrar e selecionar ao menos uma tag para enviar
+            o arquivo.
+          </b>
+        ) : (
+          <b>
+            2° Passo - É necessário selecionar ao menos uma tag para enviar o arquivo.
+          </b>
+        )}
+      </div>
       <h2 className="text-lg font-bold mb-4">TAGS*</h2>
 
       <div className="flex items-center gap-2 mb-4">
