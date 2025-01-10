@@ -171,6 +171,10 @@ const useFileUpload = (selectedCertificate: any) => {
         })
         .catch((error: any) => {
           console.error('Erro ao assinar o arquivo:', error);
+          toast({
+            title: 'Erro ao assinar o arquivo',
+            variant: 'destructive',
+          });
         });
     },
     onError: error => {
@@ -221,11 +225,16 @@ const useFileUpload = (selectedCertificate: any) => {
             queryClient.invalidateQueries({
               queryKey: ['filesByUser', userId, sortBy, tagIds, pageNumber],
             });
+
+            toast({
+              title: 'Arquivo assinado e enviado com sucesso',
+              variant: 'success',
+            });
           },
           onError: error => {
             console.error('Erro ao obter URL pré-assinada:', error);
             toast({
-              title: 'Erro ao obter URL pré-assinada',
+              title: 'Erro ao fazer upload do arquivo',
               variant: 'destructive',
             });
           },
