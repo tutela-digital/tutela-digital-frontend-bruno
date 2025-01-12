@@ -2,6 +2,7 @@ import { FaPlus } from 'react-icons/fa';
 import { Dispatch, SetStateAction, useState } from 'react';
 import useCreateTag from '../../features/Home/hooks/useCreateTag';
 import { Skeleton } from '@/components/ui/skeleton';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 export interface Tag {
   id: string;
@@ -26,11 +27,11 @@ const Tag: React.FC<TagProps> = ({
   const [newTag, setNewTag] = useState('');
   const { mutate: createTag, isPending } = useCreateTag(afterCreate);
 
-
   function afterCreate(data: Tag) {
     setSelectedTags([...selectedTags, data.id]);
   }
 
+  const user_id = useAuth(state => state.user_id) as string;
   const isLoadingTags = isLoading || isPending;
 
   const handleAddTag = async () => {
@@ -38,7 +39,7 @@ const Tag: React.FC<TagProps> = ({
       createTag({
         name: newTag.trim(),
         color: 'green',
-        user_id: 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd',
+        user_id,
       });
       setNewTag('');
     }
@@ -51,23 +52,25 @@ const Tag: React.FC<TagProps> = ({
         : [...prevSelected, tag]
     );
   };
-  const filteredTags = tags.filter(tag => tag.name.toLowerCase().includes(newTag.toLowerCase()));
+  const filteredTags = tags.filter(tag =>
+    tag.name.toLowerCase().includes(newTag.toLowerCase())
+  );
   return (
     <div className="w-full mt-1">
       <div className="block text-center mx-auto">
-
         {tags.length === 0 ? (
           <b>
-            2° Passo - É necessário cadastrar e selecionar ao menos uma tag para enviar
-            o arquivo.
+            2° Passo - É necessário cadastrar e selecionar ao menos uma tag para
+            enviar o arquivo.
           </b>
         ) : (
           <b>
-            2° Passo - É necessário selecionar ao menos uma tag para enviar o arquivo.
+            2° Passo - É necessário selecionar ao menos uma tag para enviar o
+            arquivo.
           </b>
         )}
       </div>
-      <h2 className="text-lg font-bold mb-4">TAGS*</h2>
+      <h2 className="text-md mt-4 font-bold mb-4">TAGS*</h2>
 
       <div className="flex items-center gap-2 mb-4">
         <input
@@ -93,23 +96,24 @@ const Tag: React.FC<TagProps> = ({
       <div className="flex flex-wrap gap-2">
         {isLoadingTags
           ? Array.from({ length: 8 }).map((_, index) => (
-            <Skeleton
-              key={index}
-              className="w-20 h-8 rounded-sm bg-gray-300"
-            />
-          ))
+              <Skeleton
+                key={index}
+                className="w-20 h-8 rounded-sm bg-gray-300"
+              />
+            ))
           : filteredTags?.map(tag => (
-            <div
-              key={tag.id}
-              className={`px-2 py-2 rounded-sm cursor-pointer ${selectedTags.includes(tag.id)
-                ? 'bg-primary text-white'
-                : 'bg-gray-200 text-gray-700'
+              <div
+                key={tag.id}
+                className={`px-2 py-2 rounded-sm cursor-pointer ${
+                  selectedTags.includes(tag.id)
+                    ? 'bg-primary text-white'
+                    : 'bg-gray-200 text-gray-700'
                 }`}
-              onClick={() => handleSelectTag(tag.id)}
-            >
-              {tag.name}
-            </div>
-          ))}
+                onClick={() => handleSelectTag(tag.id)}
+              >
+                {tag.name}
+              </div>
+            ))}
       </div>
     </div>
   );

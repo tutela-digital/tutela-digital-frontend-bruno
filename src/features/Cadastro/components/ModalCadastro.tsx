@@ -8,6 +8,7 @@ export interface ModalCadastroProps {
   email: string;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ModalCadastro = NiceModal.create((_: ModalCadastroProps) => {
   const { step } = useWizard();
 

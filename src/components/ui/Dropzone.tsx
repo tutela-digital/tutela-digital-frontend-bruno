@@ -11,6 +11,7 @@ import { useDropzone } from 'react-dropzone';
 import Tag from './Tag';
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
+import { useModal } from '@ebay/nice-modal-react';
 
 export interface FileUploadData {
   name: string;
@@ -41,8 +42,6 @@ const detectBrowser = () => {
   }
 };
 
-const USER_ID = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
-
 const useCertificates = () => {
   const [certificates, setCertificates] = useState<any[]>([]);
   const [extensionInstalled, setExtensionInstalled] = useState(false);
@@ -53,13 +52,8 @@ const useCertificates = () => {
       const isInstalled = await (
         window as any
       ).BryWebExtension?.isExtensionInstalled();
-      //Verifica se o módulo nativo da extensão está instalado
-      const isNativeModule = await (
-        window as any
-      ).BryWebExtension?.isNativeModuleInstalled();
-
       //Seta true se ambas as verificações forem verdadeiras
-      setExtensionInstalled(isInstalled && isNativeModule);
+      setExtensionInstalled(isInstalled);
     } catch (error) {
       console.error('Erro ao verificar instalação da extensão:', error);
       setExtensionInstalled(false);
@@ -106,9 +100,8 @@ const useFileUpload = (selectedCertificate: any) => {
     isPending: isPendingGetPreSignedUrl,
   } = useGetPreSignedUrl();
 
-  const isPendingUpload = isPendingGetPreSignedUrl;
   const token = useAuth(state => state.token);
-
+  const modal = useModal();
   const initialize = useMutation({
     mutationFn: async (formData: FormData) => {
       const fileId = formData.get('fileId')!;
@@ -179,7 +172,7 @@ const useFileUpload = (selectedCertificate: any) => {
 
           console.log('finalizeResponse', finalizeResponse);
 
-          // return finalizeResponse;
+          return finalizeResponse;
         })
         .catch((error: any) => {
           console.error('Erro ao assinar o arquivo:', error);
@@ -188,6 +181,14 @@ const useFileUpload = (selectedCertificate: any) => {
             variant: 'destructive',
           });
         });
+    },
+    onSuccess: () => {
+      toast({
+        title:
+          'O upload e a assinatura digital do arquivo realizados com sucesso',
+        variant: 'success',
+      });
+      modal.hide();
     },
     onError: error => {
       console.error('Erro ao finalizar o arquivo:', error);
@@ -237,11 +238,6 @@ const useFileUpload = (selectedCertificate: any) => {
             queryClient.invalidateQueries({
               queryKey: ['filesByUser', userId, sortBy, tagIds, pageNumber],
             });
-
-            toast({
-              title: 'Arquivo assinado e enviado com sucesso',
-              variant: 'success',
-            });
           },
           onError: error => {
             console.error('Erro ao obter URL pré-assinada:', error);
@@ -264,6 +260,7 @@ const useFileUpload = (selectedCertificate: any) => {
       toast,
     ]
   );
+  const isPendingUpload = isPendingGetPreSignedUrl || initialize.isPending;
 
   return useMemo(
     () => ({
@@ -373,7 +370,7 @@ const Dropzone: React.FC = React.memo(() => {
   const { data, isPending: isTagsPending } = useGetTagsByUser();
   const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
   const { certificates, extensionInstalled } = useCertificates();
-
+  const USER_ID = useAuth(state => state.user_id) as string;
   const { uploadFiles, selectedTags, setSelectedTags, isPendingUpload } =
     useFileUpload(selectedCertificate);
 
@@ -381,7 +378,7 @@ const Dropzone: React.FC = React.memo(() => {
     (acceptedFiles: File[]) => {
       uploadFiles(acceptedFiles, USER_ID);
     },
-    [uploadFiles]
+    [uploadFiles, USER_ID]
   );
 
   const handleSelectCertificate = useCallback((certificate: any) => {
