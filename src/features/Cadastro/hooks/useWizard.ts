@@ -1,40 +1,65 @@
 import { create } from 'zustand';
 
 export enum Step {
-  DADOS_PESSOAIS = "dados_pessoais",
-  PLANO = "plano",
-  PAGAMENTO = "pagamento",
-  AGENDAMENTO = "agendamento",
-  CERTIFICADO = "certificado",
+  DADOS_PESSOAIS = 'dados_pessoais',
+  PLANO = 'plano',
+  PAGAMENTO = 'pagamento',
+  AGENDAMENTO = 'agendamento',
+  CERTIFICADO = 'certificado',
 }
 
 type Steps = {
-  id: number,
-  label: string,
-  description: string,
-  value: Step
-}
+  id: number;
+  label: string;
+  description: string;
+  value: Step;
+};
 
 export const steps: Steps[] = [
-  { id: 1, label: "Dados", description: "Dados básicos", value: Step.DADOS_PESSOAIS },
-  { id: 2, label: "Plano", description: "Escolha um plano", value: Step.PLANO },
-  { id: 3, label: "Pagamento", description: "Valor do plano", value: Step.PAGAMENTO },
-  { id: 4, label: "Login", description: "Configurar certificado", value: Step.CERTIFICADO },
-  { id: 5, label: "Agendamento", description: "Agendar verificação de identidade", value: Step.AGENDAMENTO },
+  {
+    id: 1,
+    label: 'Dados',
+    description: 'Dados básicos',
+    value: Step.DADOS_PESSOAIS,
+  },
+  { id: 2, label: 'Plano', description: 'Escolha um plano', value: Step.PLANO },
+  {
+    id: 3,
+    label: 'Pagamento',
+    description: 'Valor do plano',
+    value: Step.PAGAMENTO,
+  },
+  {
+    id: 4,
+    label: 'Login',
+    description: 'Configurar certificado',
+    value: Step.CERTIFICADO,
+  },
+  {
+    id: 5,
+    label: 'Agendamento',
+    description: 'Agendar verificação de identidade',
+    value: Step.AGENDAMENTO,
+  },
 ];
 
 interface State {
-  step: Step,
+  step: Step;
   setStep: (step: Step) => void;
   gotToNextStep: () => void;
   gotToPrevStep: () => void;
+
+  userId?: string;
+  setUserId: (userId: string) => void;
+
+  planoId?: string | number;
+  setPlanoId: (planoId: string | number) => void;
 }
 
 const useWizard = create<State>((set, get) => ({
   step: Step.DADOS_PESSOAIS,
-  setStep: (step) => set(state => ({ ...state, step })),
+  setStep: step => set(state => ({ ...state, step })),
   gotToNextStep: () => {
-
     const currentStepIndex = steps.findIndex(s => s.value === get().step);
 
     if (currentStepIndex < steps.length - 1) {
@@ -42,13 +67,16 @@ const useWizard = create<State>((set, get) => ({
     }
   },
   gotToPrevStep: () => {
-
     const currentStepIndex = steps.findIndex(s => s.value === get().step);
 
     if (currentStepIndex > 0) {
       set(state => ({ ...state, step: steps[currentStepIndex - 1].value }));
     }
   },
+
+  setUserId: userId => set({ userId }),
+
+  setPlanoId: planoId => set({ planoId }),
 }));
 
 export default useWizard;

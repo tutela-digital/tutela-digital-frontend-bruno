@@ -5,6 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import queryClient from '@/infra/reactQueryConfig';
 import useGetPreSignedUrl from '../../features/Home/hooks/useGetPreSignedUrl';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 import { FaCloudUploadAlt } from 'react-icons/fa';
 import { useDropzone } from 'react-dropzone';
 import Tag from './Tag';
@@ -106,6 +107,7 @@ const useFileUpload = (selectedCertificate: any) => {
   } = useGetPreSignedUrl();
 
   const isPendingUpload = isPendingGetPreSignedUrl;
+  const token = useAuth(state => state.token);
 
   const initialize = useMutation({
     mutationFn: async (formData: FormData) => {
@@ -113,7 +115,12 @@ const useFileUpload = (selectedCertificate: any) => {
       formData.delete('fileId');
       const initializeResponse = await axios.post(
         `https://staging-files-bry-sign-api.tuteladigital.com.br/initialize/${fileId}`,
-        formData
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
       //passo 2 - preparar dados para funcao sign da extensao
@@ -162,7 +169,12 @@ const useFileUpload = (selectedCertificate: any) => {
           console.log('data', data);
           const finalizeResponse = await axios.post(
             `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${fileId}`,
-            data
+            data,
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            }
           );
 
           console.log('finalizeResponse', finalizeResponse);
