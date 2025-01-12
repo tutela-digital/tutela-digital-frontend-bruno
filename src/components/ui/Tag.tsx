@@ -24,7 +24,12 @@ const Tag: React.FC<TagProps> = ({
   isLoading = false,
 }) => {
   const [newTag, setNewTag] = useState('');
-  const { mutate: createTag, isPending } = useCreateTag();
+  const { mutate: createTag, isPending } = useCreateTag(afterCreate);
+
+
+  function afterCreate(data: Tag) {
+    setSelectedTags([...selectedTags, data.id]);
+  }
 
   const isLoadingTags = isLoading || isPending;
 
@@ -46,15 +51,28 @@ const Tag: React.FC<TagProps> = ({
         : [...prevSelected, tag]
     );
   };
-
+  const filteredTags = tags.filter(tag => tag.name.toLowerCase().includes(newTag.toLowerCase()));
   return (
     <div className="w-full mt-1">
+      <div className="block text-center mx-auto">
+
+        {tags.length === 0 ? (
+          <b>
+            2° Passo - É necessário cadastrar e selecionar ao menos uma tag para enviar
+            o arquivo.
+          </b>
+        ) : (
+          <b>
+            2° Passo - É necessário selecionar ao menos uma tag para enviar o arquivo.
+          </b>
+        )}
+      </div>
       <h2 className="text-lg font-bold mb-4">TAGS*</h2>
 
       <div className="flex items-center gap-2 mb-4">
         <input
           type="text"
-          placeholder="Digite uma nova tag"
+          placeholder="Digite uma nova tag OU busque por uma tag"
           className="flex-grow px-4 py-2 border border-gray-300 rounded-md"
           value={newTag}
           onChange={e => setNewTag(e.target.value)}
@@ -74,25 +92,24 @@ const Tag: React.FC<TagProps> = ({
 
       <div className="flex flex-wrap gap-2">
         {isLoadingTags
-          ? Array.from({ length: 5 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="w-20 h-8 rounded-full bg-gray-300"
-              />
-            ))
-          : tags?.map(tag => (
-              <div
-                key={tag.id}
-                className={`px-2 py-2 rounded-sm cursor-pointer ${
-                  selectedTags.includes(tag.id)
-                    ? 'bg-primary text-white'
-                    : 'bg-gray-200 text-gray-700'
+          ? Array.from({ length: 8 }).map((_, index) => (
+            <Skeleton
+              key={index}
+              className="w-20 h-8 rounded-sm bg-gray-300"
+            />
+          ))
+          : filteredTags?.map(tag => (
+            <div
+              key={tag.id}
+              className={`px-2 py-2 rounded-sm cursor-pointer ${selectedTags.includes(tag.id)
+                ? 'bg-primary text-white'
+                : 'bg-gray-200 text-gray-700'
                 }`}
-                onClick={() => handleSelectTag(tag.id)}
-              >
-                {tag.name}
-              </div>
-            ))}
+              onClick={() => handleSelectTag(tag.id)}
+            >
+              {tag.name}
+            </div>
+          ))}
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { Tag } from '@/components/ui/Tag';
 import useFilesFilters from './useFilesFilters';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 export interface FileResponse {
   created_at: string;
@@ -16,7 +17,7 @@ export interface FileResponse {
   user_id: string;
 }
 export default function useGetFilesByUser() {
-  const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const user_id = useAuth(state => state.user_id);
   const { sortBy, tagIds, pageNumber } = useFilesFilters();
 
   return useQuery({

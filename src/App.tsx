@@ -1,12 +1,8 @@
-import GlobalContext from "./contexts/GlobalContext";
-import Routes from "./infra/routes";
+import { RouterProvider } from 'react-router-dom';
+import Routes from './infra/routes';
 
 function App() {
-  return (
-    <GlobalContext>
-      <Routes />
-    </GlobalContext>
-  )
+  return <RouterProvider router={Routes} />;
 }
 
-export default App
+export default App;

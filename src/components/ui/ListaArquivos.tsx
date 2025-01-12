@@ -11,6 +11,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
+import { Skeleton } from './skeleton';
 
 function ListaArquivos({
   files,
@@ -24,9 +25,20 @@ function ListaArquivos({
       <span>Meus arquivos</span>
       <ArquivoFilter />
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center gap-4 h-72">
-          <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-          <span className="text-lg font-semibold">Carregando arquivos</span>
+        <div className="relative">
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <Skeleton
+                key={i}
+                className="flex flex-col gap-2 rounded-sm shadow-sm basis-[calc(25%-0.5rem)] h-72"
+              />
+            ))}
+          </div>
+
+          <div className="absolute inset-0 bg-white/70 z-10 flex flex-col items-center justify-center">
+            <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
+            <span className="text-lg font-semibold mt-4">Carregando arquivos</span>
+          </div>
         </div>
       ) : (
         <ArquivoList files={files} />

@@ -10,46 +10,21 @@ import {
 } from '../../../shared/components/Form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
-import userApi from '../../../services/userApi';
-import { useModal } from '@ebay/nice-modal-react';
+import { Step } from '../hooks/useWizard';
+import { dadosPessoaisFormSchema } from '../hooks/useCadastrarDadosPessoais';
 
-const formSchema = z.object({
-  name: z.string({ required_error: 'Nome é obrigatório' }),
-  cpf_cnpj: z.string({ required_error: 'CPF é obrigatório' }),
-  phone: z.string({ required_error: 'Celular é obrigatório' }),
-  birth_date: z.string({ required_error: 'Data de nascimento é obrigatória' }),
-});
-
-function DadosPessoais() {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-  });
-
-  const modal = useModal();
-  const { mutate: onSubmit } = useMutation({
-    mutationFn: async (values: z.infer<typeof formSchema>) => {
-      const formattedDate = values.birth_date.split('/').reverse().join('-');
-
-      const response = await userApi.post<{
-        id: string;
-      }>('/users/register', {
-        ...values,
-        birth_date: formattedDate,
-        email: modal.args?.email,
-      });
-
-      return response.data;
-    },
-    onSuccess: data => {
-      // TODO: guardar id temporario
-      console.log(data);
-    },
+export interface DadosPessoaisProps {
+  onSubmit: (data: z.infer<typeof dadosPessoaisFormSchema>) => void;
+}
+function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
+  const form = useForm<z.infer<typeof dadosPessoaisFormSchema>>({
+    resolver: zodResolver(dadosPessoaisFormSchema),
   });
 
   return (
     <Form {...form}>
       <form
+        id={Step.DADOS_PESSOAIS}
         className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
         onSubmit={form.handleSubmit(val => onSubmit(val))}
       >

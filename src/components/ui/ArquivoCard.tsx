@@ -35,13 +35,11 @@ function ArquivoCard({ arquivo }: ArquivoCardProps) {
       <div className="px-4 grow">
         <div className="border-b border-slate-300 flex flex-col items-center justify-center h-full gap-2">
           <FaFilePdf className="text-gray-500 text-5xl" />
-          <span className="text-primary font-bold">{arquivo.name}</span>
+          <span className="text-primary font-bold break-words w-64 line-clamp-2 h-12">
+            {arquivo.name}
+          </span>
           <div className="border-b-2 w-52"></div>
           <div className="flex justify-between flex-col w-full mt-2">
-            {/* <span className="text-blue-950 font-bold">
-              <span className="font-semibold">Tamanho: </span>
-              {arquivo.size / 1000} MB
-            </span> */}
             <span className="font-bold text-gray-600">
               <span className="font-semibold">Criado em: </span> {formattedDate}
             </span>
@@ -61,7 +59,13 @@ export default ArquivoCard;
 interface PopoverDetalhesProps {
   arquivo: FileResponse;
 }
-
+const formatFileSize = (sizeInBytes: number) => {
+  const sizeInKB = sizeInBytes / 1000;
+  if (sizeInKB > 1000) {
+    return `${(sizeInKB / 1000).toFixed(2)} MB`; // Exibe com duas casas decimais
+  }
+  return `${sizeInKB.toFixed(2)} KB`; // Exibe com duas casas decimais
+};
 const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
   const { mutate: solicitarDownload, isPending } = useRequestDownload();
   const isProcessado = getStatusText(arquivo.status) === 'Arquivo processado';
@@ -86,12 +90,12 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
               <div className="border-b border-gray-300 mb-4"></div>{' '}
               <div className="space-y-2 font-bold text-gray-600">
                 <div>
-                  <span className="font-bold">Nome: </span>
+                  <span >Nome: </span>
                   <span>{arquivo.name}</span>
                 </div>
                 <div>
                   <span className="font-bold">Tamanho: </span>
-                  <span>{arquivo.size / 1000} MB</span>
+                  <span>{formatFileSize(arquivo.size)}</span>
                 </div>
                 <div>
                   <span className="font-bold">Status: </span>
@@ -105,12 +109,7 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
                     {format(parseISO(arquivo.created_at), 'dd/MM/yyyy')}
                   </span>
                 </div>
-                <div>
-                  <span className="font-bold">Atualizado em: </span>
-                  <span>
-                    {format(parseISO(arquivo.updated_at), 'dd/MM/yyyy')}
-                  </span>
-                </div>
+
               </div>
               <div className="border-t border-gray-300 mt-4"></div>{' '}
             </div>
