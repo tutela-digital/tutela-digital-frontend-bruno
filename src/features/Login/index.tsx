@@ -2,7 +2,7 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { AiOutlineSafetyCertificate } from 'react-icons/ai';
 import Button from './components/Button';
 import Input from './components/Input';
-import ModalMFA, { showModalMFA } from './components/ModalMFA';
+import { showModalMFA } from './components/ModalMFA';
 import { FaShieldAlt } from 'react-icons/fa';
 import { showModalCadastro } from '../Cadastro/components/ModalCadastro';
 import { useMutation } from '@tanstack/react-query';

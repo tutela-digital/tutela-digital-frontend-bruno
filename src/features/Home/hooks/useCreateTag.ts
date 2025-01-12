@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { useToast } from '@/hooks/use-toast';
 import { Endpoints } from '@/services/endpoints';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 interface CreateTagParams {
   name: string;
@@ -12,7 +13,7 @@ interface CreateTagParams {
 export default function useCreateTag() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const user_id = useAuth(state => state.user_id);
   return useMutation({
     mutationFn: async (tag: CreateTagParams) => {
       const { data } = await filesApi.post(Endpoints.TAGS, {

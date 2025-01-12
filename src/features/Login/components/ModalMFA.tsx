@@ -18,6 +18,8 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from '@/components/ui/input-otp';
+import { useNavigate } from 'react-router-dom';
+import { Paths } from '@/infra/paths';
 
 const formSchema = z.object({
   code: z.string().length(6),
@@ -29,7 +31,7 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const { mutate, isPending: isSendingCode } = useSendCode(token);
   useEffect(() => {
     mutate('SMS');
-  }, []);
+  }, [token]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -38,18 +40,26 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
     },
   });
 
+  const navigate = useNavigate();
   const { mutate: validateMFACode, isPending } = useValidateMFACode(
+    token,
     (error: string) => {
       form.setError('code', {
         type: 'manual',
         message: error,
       });
+    },
+    () => {
+      navigate(Paths.HOME);
+      modal.hide();
     }
   );
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     validateMFACode(values.code);
   }
+
+  if (!modal.visible) return null;
 
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">

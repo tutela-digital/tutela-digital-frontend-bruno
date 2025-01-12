@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import queryClient from '@/infra/reactQueryConfig';
 import { hideModalDropzone } from '@/features/Home/components/ModalDropzone';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 function Dropzone() {
   const { toast } = useToast();
@@ -27,6 +28,7 @@ function Dropzone() {
   const isPendingUpload =
     isPendingGetPreSignedUrl || isPendingUploadToPreSignedUrl;
 
+  const token = useAuth(state => state.token!);
   const onDrop = (acceptedFiles: File[]) => {
     if (selectedTags.length === 0) return;
 
@@ -35,7 +37,7 @@ function Dropzone() {
         name: file.name,
         size: file.size,
         extension: file.type.split('/').pop() ?? '',
-        user_id: 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd', //TODO - remover mock
+        user_id: token,
         tag_ids: selectedTags,
       };
 
