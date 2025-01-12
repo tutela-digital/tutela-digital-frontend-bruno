@@ -7,6 +7,7 @@ function useValidateMFACode(
   setError?: (error: string) => void,
   onSuccess?: () => void
 ) {
+  const setToken = useAuth(state => state.setToken);
   return useMutation({
     mutationFn: async (code: string) => {
       const res = await userApi.get<{ token: string }>('/users/secret-code', {
@@ -24,7 +25,7 @@ function useValidateMFACode(
       setError?.('Código de confirmação inválido');
     },
     onSuccess(data) {
-      useAuth.setState({ token: data.token! });
+      setToken(data.token!);
       onSuccess?.();
     },
   });
