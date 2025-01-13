@@ -1,5 +1,5 @@
 import { FaDownload, FaEye, FaFilePdf, FaSpinner } from 'react-icons/fa';
-import Button from '../../features/Login/components/Button';
+import Button from '../../Login/components/Button';
 import { FileResponse } from '@/features/Home/hooks/useGetFilesByUser';
 import { parseISO, format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/popover';
@@ -90,7 +90,7 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
               <div className="border-b border-gray-300 mb-4"></div>{' '}
               <div className="space-y-2 font-bold text-gray-600">
                 <div>
-                  <span >Nome: </span>
+                  <span>Nome: </span>
                   <span>{arquivo.name}</span>
                 </div>
                 <div>
@@ -109,7 +109,6 @@ const PopoverDetalhes = ({ arquivo }: PopoverDetalhesProps) => {
                     {format(parseISO(arquivo.created_at), 'dd/MM/yyyy')}
                   </span>
                 </div>
-
               </div>
               <div className="border-t border-gray-300 mt-4"></div>{' '}
             </div>

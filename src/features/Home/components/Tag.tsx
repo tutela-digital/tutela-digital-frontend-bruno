@@ -1,6 +1,6 @@
 import { FaPlus } from 'react-icons/fa';
 import { Dispatch, SetStateAction, useState } from 'react';
-import useCreateTag from '../../features/Home/hooks/useCreateTag';
+import useCreateTag from '../hooks/useCreateTag';
 import { Skeleton } from '@/components/ui/skeleton';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
 

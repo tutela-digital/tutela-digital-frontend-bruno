@@ -1,11 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import Dropzone from "@/components/ui/Dropzone";
-import Portal from "@/shared/components/Portal";
-import NiceModal, { useModal } from "@ebay/nice-modal-react";
-
+import Dropzone from '@/features/Home/components/Dropzone';
+import Portal from '@/shared/components/Portal';
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
 const ModalDropzone = NiceModal.create(() => {
-
   const modal = useModal();
 
   if (!modal.visible) return null;
@@ -18,18 +16,15 @@ const ModalDropzone = NiceModal.create(() => {
           onClick={modal.hide}
         ></div>
         <div className="relative min-h-72 bg-white rounded-lg w-1/2 shadow-xl">
-          
-        <Dropzone />
+          <Dropzone />
         </div>
       </div>
     </Portal>
   );
 });
 
-export const showModalDropzone = () =>
-  NiceModal.show(ModalDropzone);
+export const showModalDropzone = () => NiceModal.show(ModalDropzone);
 
-export const hideModalDropzone = () =>
-  NiceModal.hide(ModalDropzone);
+export const hideModalDropzone = () => NiceModal.hide(ModalDropzone);
 
 export default ModalDropzone;

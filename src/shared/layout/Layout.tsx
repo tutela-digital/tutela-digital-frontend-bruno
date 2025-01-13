@@ -6,7 +6,7 @@ import { Paths } from '../../infra/paths';
 import { Toaster } from '@/components/ui/toaster';
 import { useEffect, useRef, useState } from 'react';
 import useGetTagsByUser from '@/features/Home/hooks/useGetTagsByUser';
-import { Tag } from '@/components/ui/Tag';
+import { Tag } from '@/features/Home/components/Tag';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
 
 export default function Layout() {

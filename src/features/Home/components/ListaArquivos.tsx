@@ -11,7 +11,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
-import { Skeleton } from './skeleton';
+import { Skeleton } from '../../../components/ui/skeleton';
 
 function ListaArquivos({
   files,
@@ -37,13 +37,15 @@ function ListaArquivos({
 
           <div className="absolute inset-0 bg-white/70 z-10 flex flex-col items-center justify-center">
             <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-            <span className="text-lg font-semibold mt-4">Carregando arquivos</span>
+            <span className="text-lg font-semibold mt-4">
+              Carregando arquivos
+            </span>
           </div>
         </div>
       ) : (
         <ArquivoList files={files} />
       )}
-      <Paginacao />
+      {!isLoading && <Paginacao />}
     </div>
   );
 }
@@ -94,6 +96,9 @@ function Paginacao() {
       setPageNumberFilter(pageNumber + 1);
     }
   };
+
+  if (!totalPages) return null;
+
   return (
     <Pagination className="cursor-pointer">
       <PaginationContent>
