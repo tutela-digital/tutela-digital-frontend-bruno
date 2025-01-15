@@ -27,7 +27,7 @@ export default function Agendamento() {
   const token = useAuth(state => state.token);
   const step = useWizard(state => state.step);
   const userId = useWizard(state => state.userId);
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['agendamento'],
     queryFn: async () => {
       const res = await schedulingApi.get<
@@ -109,7 +109,7 @@ export default function Agendamento() {
     },
   });
 
-  if (isAgendando)
+  if (isAgendando || isLoading)
     return (
       <div className="flex justify-center items-center">
         <LoadingSpinner size="large" color="accent" />

@@ -4,6 +4,7 @@ import userCertApi from '@/services/userCertApi';
 import useWizard from '../hooks/useWizard';
 import userApi from '@/services/userApi';
 import useAuth from '../hooks/useAuth';
+import { LoadingSpinner } from '@/components/spinner';
 
 export default function Certificado() {
   const userId = useWizard(state => state.userId);
@@ -34,7 +35,12 @@ export default function Certificado() {
     },
   });
 
-  if (isLoading) return <div className="text-center">Carregando...</div>;
+  if (isLoading)
+    return (
+      <div className="flex justify-center items-center">
+        <LoadingSpinner size="large" color="accent" />
+      </div>
+    );
 
   return (
     <div className="my-10 flex items-center flex-col justify-center min-h-72">
