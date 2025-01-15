@@ -3,7 +3,6 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import { FaPowerOff, FaShieldAlt, FaSearch } from 'react-icons/fa';
 import Notificacoes from '../notificacoes';
 import { Paths } from '../../infra/paths';
-import { Toaster } from '@/components/ui/toaster';
 import { useEffect, useRef, useState } from 'react';
 import useGetTagsByUser from '@/features/Home/hooks/useGetTagsByUser';
 import { Tag } from '@/features/Home/components/Tag';
@@ -47,7 +46,6 @@ export default function Layout() {
 
         <main>
           <Outlet />
-          <Toaster />
         </main>
       </section>
     </div>
