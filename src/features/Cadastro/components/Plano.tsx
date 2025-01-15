@@ -1,4 +1,3 @@
-import Button from '../../Login/components/Button';
 import useGetPlanos from '../hooks/useGetPlanos';
 import useWizard, { Step } from '../hooks/useWizard';
 
@@ -10,7 +9,7 @@ const formatMoney = new Intl.NumberFormat('pt-BR', {
 export default function PlanoStep() {
   const { data: planos } = useGetPlanos();
 
-  const { gotToNextStep, setPlanoId, planoId } = useWizard();
+  const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
 
   return (
     <form
@@ -30,7 +29,10 @@ export default function PlanoStep() {
                 value={plano.id}
                 checked={planoId === plano.id}
                 onChange={e => {
-                  if (e.target.checked) setPlanoId(plano.id);
+                  if (e.target.checked) {
+                    setPlanoId(plano.id);
+                    setPlano(plano);
+                  }
                 }}
                 required
                 className="hidden peer"

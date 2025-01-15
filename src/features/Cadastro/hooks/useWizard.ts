@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { Plan } from './useGetPlanos';
 
 export enum Step {
   DADOS_PESSOAIS = 'dados_pessoais',
@@ -54,6 +55,18 @@ interface State {
 
   planoId?: string | number;
   setPlanoId: (planoId: string | number) => void;
+
+  plano?: Plan;
+  setPlano: (plano: Plan) => void;
+
+  loginTemporario?: {
+    cpf_cnpj: string;
+    birth_date: string;
+  };
+  setLoginTemporario: (loginTemporario: {
+    cpf_cnpj: string;
+    birth_date: string;
+  }) => void;
 }
 
 const useWizard = create<State>((set, get) => ({
@@ -77,6 +90,10 @@ const useWizard = create<State>((set, get) => ({
   setUserId: userId => set({ userId }),
 
   setPlanoId: planoId => set({ planoId }),
+
+  setPlano: plano => set({ plano }),
+
+  setLoginTemporario: loginTemporario => set({ loginTemporario }),
 }));
 
 export default useWizard;

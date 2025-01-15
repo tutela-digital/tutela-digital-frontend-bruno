@@ -13,7 +13,7 @@ export const dadosPessoaisFormSchema = z.object({
 
 function useCadastrarDadosPessoais() {
   const modal = useModal();
-  const { gotToNextStep, setUserId } = useWizard();
+  const { gotToNextStep, setUserId, setLoginTemporario } = useWizard();
 
   const {
     mutate: cadastrarDadosPessoais,
@@ -29,6 +29,11 @@ function useCadastrarDadosPessoais() {
         ...values,
         birth_date: formattedDate,
         email: modal.args?.email,
+      });
+
+      setLoginTemporario({
+        birth_date: formattedDate,
+        cpf_cnpj: values.cpf_cnpj,
       });
 
       return response.data;

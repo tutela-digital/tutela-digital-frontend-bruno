@@ -1,7 +1,11 @@
-import { ptBR } from "date-fns/locale";
-import { useState } from "react";
-import { DayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
+import schedulingApi from '@/services/schedulingApi';
+import { useQuery } from '@tanstack/react-query';
+import { ptBR } from 'date-fns/locale';
+import { useState } from 'react';
+import { DayPicker } from 'react-day-picker';
+import 'react-day-picker/style.css';
+import useWizard, { Step } from '../hooks/useWizard';
+import useAuth from '../hooks/useAuth';
 
 const generateTimeOptions = () => {
   const options = [];
@@ -20,6 +24,22 @@ const generateTimeOptions = () => {
 const timeOptions = generateTimeOptions();
 
 export default function Agendamento() {
+  const token = useAuth(state => state.token);
+  const step = useWizard(state => state.step);
+  const userId = useWizard(state => state.userId);
+  const {} = useQuery({
+    queryKey: ['agendamento'],
+    queryFn: async () => {
+      const res = await schedulingApi.get('/availability', {
+        headers: {
+          'user-id': userId,
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return res.data;
+    },
+    enabled: step === Step.AGENDAMENTO,
+  });
 
   const [selected, setSelected] = useState<Date>();
   const [time, setTime] = useState<string>();
@@ -31,8 +51,8 @@ export default function Agendamento() {
           <label className="text-gray-600 font-bold">Selecione uma data</label>
           <DayPicker
             classNames={{
-              selected: "text-white bg-primary rounded-md font-bold",
-              today: "text-primary font-bold"
+              selected: 'text-white bg-primary rounded-md font-bold',
+              today: 'text-primary font-bold',
             }}
             className="shadow-md p-4 border-2 my-2"
             mode="single"
@@ -41,21 +61,27 @@ export default function Agendamento() {
             locale={ptBR}
             styles={{
               selected: {
-                backgroundColor: "#825b3b",
-                color: "#fff"
-              }
+                backgroundColor: '#825b3b',
+                color: '#fff',
+              },
             }}
           />
         </div>
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Selecione o horário</label>
           <div className="relative w-full">
-            <div className="shadow-md p-4 border-2 my-2 overflow-y-auto" style={{
-              height: 343
-            }}>
+            <div
+              className="shadow-md p-4 border-2 my-2 overflow-y-auto"
+              style={{
+                height: 343,
+              }}
+            >
               <ul className="space-y-2">
                 {timeOptions.map((t, index) => (
-                  <li key={index} className={`py-1 px-2 ${t.value === time ? "bg-gray-200" : "bg-gray-50"}`}>
+                  <li
+                    key={index}
+                    className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
+                  >
                     <label className="flex items-center cursor-pointer">
                       <input
                         type="radio"
@@ -63,10 +89,12 @@ export default function Agendamento() {
                         value={t.value}
                         className="form-radio text-blue-600"
                         onChange={e => {
-                          setTime(e.target.value)
+                          setTime(e.target.value);
                         }}
                       />
-                      <span className="ml-2 text-gray-700 font-semibold select-none">{t.label}</span>
+                      <span className="ml-2 text-gray-700 font-semibold select-none">
+                        {t.label}
+                      </span>
                     </label>
                   </li>
                 ))}
@@ -76,5 +104,5 @@ export default function Agendamento() {
         </div>
       </div>
     </div>
-  )
+  );
 }

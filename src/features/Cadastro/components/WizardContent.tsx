@@ -7,6 +7,7 @@ import Certificado from './Certificado';
 import Pagamento from './Pagamento';
 import WizardFooter from './WizardFooter';
 import useCadastrarDadosPessoais from '../hooks/useCadastrarDadosPessoais';
+import { usePagamento } from '../hooks/usePagamento';
 
 export default function WizardContent({ step }: { step: Step }) {
   const [fadeStep, setFadeStep] = useState(step);
@@ -27,7 +28,9 @@ export default function WizardContent({ step }: { step: Step }) {
   const { cadastrarDadosPessoais, cadastrandoDadosPessoais } =
     useCadastrarDadosPessoais();
 
-  const isLoading = cadastrandoDadosPessoais;
+  const { isPagando, pagar } = usePagamento();
+
+  const isLoading = cadastrandoDadosPessoais || isPagando;
 
   return (
     <div>
@@ -48,19 +51,19 @@ export default function WizardContent({ step }: { step: Step }) {
             {fadeStep === Step.PLANO && <Plano />}
           </div>
           <div
-            className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'} min-h-72`}
+            className={`${fadeStep === Step.PAGAMENTO ? '' : 'hidden'} min-h-72`}
           >
-            <Agendamento />
+            <Pagamento onSubmit={pagar} />
           </div>
           <div
             className={`${fadeStep === Step.CERTIFICADO ? '' : 'hidden'} min-h-72`}
           >
-            <Certificado />
+            {fadeStep === Step.CERTIFICADO ? <Certificado /> : null}
           </div>
           <div
-            className={`${fadeStep === Step.PAGAMENTO ? '' : 'hidden'} min-h-72`}
+            className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'} min-h-72`}
           >
-            <Pagamento />
+            <Agendamento />
           </div>
         </div>
       </div>
