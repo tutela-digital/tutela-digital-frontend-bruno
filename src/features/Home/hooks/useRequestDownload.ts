@@ -2,10 +2,11 @@ import { useMutation } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { useToast } from '@/hooks/use-toast';
 import { Endpoints } from '@/services/endpoints';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 export default function useRequestDownload() {
   const { toast } = useToast();
-  const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const user_id = useAuth(state => state.user_id) as string;
   return useMutation({
     mutationFn: async (fileId: string) => {
       const { data } = await filesApi.post(

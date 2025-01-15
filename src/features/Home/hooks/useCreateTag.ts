@@ -3,7 +3,7 @@ import filesApi from '../../../services/filesApi';
 import { useToast } from '@/hooks/use-toast';
 import { Endpoints } from '@/services/endpoints';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
-import { Tag } from '@/components/ui/Tag';
+import { Tag } from '@/features/Home/components/Tag';
 
 interface CreateTagParams {
   name: string;
@@ -25,7 +25,6 @@ export default function useCreateTag(afterCreate: (data: Tag) => void) {
       return data;
     },
     onSuccess: data => {
-      console.log('data', data);
       queryClient.invalidateQueries({ queryKey: ['tagsByUser', user_id] });
       toast({
         title: 'Tag criada com sucesso',

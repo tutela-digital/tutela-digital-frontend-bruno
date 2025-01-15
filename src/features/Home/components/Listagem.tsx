@@ -1,9 +1,14 @@
+import DropzonePage from '@/features/Home/components/DropzonePage';
+import { FileResponse } from '../hooks/useGetFilesByUser';
+import ListaArquivos from '@/features/Home/components/ListaArquivos';
 
-import DropzonePage from "@/components/ui/DropzonePage";
-import { FileResponse } from "../hooks/useGetFilesByUser";
-import ListaArquivos from "@/components/ui/ListaArquivos";
-
-function Listagem({ files, isLoading }: { files: FileResponse[], isLoading: boolean }) {
+function Listagem({
+  files,
+  isLoading,
+}: {
+  files: FileResponse[];
+  isLoading: boolean;
+}) {
   return (
     <DropzonePage>
       <ListaArquivos files={files} isLoading={isLoading} />

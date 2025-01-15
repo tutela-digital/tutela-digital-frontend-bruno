@@ -1,4 +1,4 @@
-import Dropzone from '@/components/ui/Dropzone';
+import Dropzone from '@/features/Home/components/Dropzone';
 import useGetFilesByUser from './hooks/useGetFilesByUser';
 import Listagem from './components/Listagem';
 
