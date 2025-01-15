@@ -1,3 +1,4 @@
+import { LoadingSpinner } from '@/components/spinner';
 import useGetPlanos from '../hooks/useGetPlanos';
 import useWizard, { Step } from '../hooks/useWizard';
 
@@ -7,9 +8,16 @@ const formatMoney = new Intl.NumberFormat('pt-BR', {
 }).format;
 
 export default function PlanoStep() {
-  const { data: planos } = useGetPlanos();
+  const { data: planos, isLoading } = useGetPlanos();
 
   const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
+
+  if (isLoading)
+    return (
+      <div className="flex justify-center items-center">
+        <LoadingSpinner size="large" color="accent" />
+      </div>
+    );
 
   return (
     <form

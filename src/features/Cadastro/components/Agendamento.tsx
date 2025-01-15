@@ -17,6 +17,7 @@ import {
   FormMessage,
 } from '@/shared/components/Form';
 import { useModal } from '@ebay/nice-modal-react';
+import { LoadingSpinner } from '@/components/spinner';
 
 const agendamentoSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),
@@ -107,6 +108,13 @@ export default function Agendamento() {
       modal.hide();
     },
   });
+
+  if (isAgendando)
+    return (
+      <div className="flex justify-center items-center">
+        <LoadingSpinner size="large" color="accent" />
+      </div>
+    );
 
   return (
     <Form {...form}>
