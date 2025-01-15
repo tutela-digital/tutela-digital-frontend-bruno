@@ -1,5 +1,5 @@
 import schedulingApi from '@/services/schedulingApi';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { ptBR } from 'date-fns/locale';
 import { useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
@@ -7,6 +7,20 @@ import 'react-day-picker/style.css';
 import useWizard, { Step } from '../hooks/useWizard';
 import useAuth from '../hooks/useAuth';
 import { format } from 'date-fns';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormMessage,
+} from '@/shared/components/Form';
+import { useModal } from '@ebay/nice-modal-react';
+
+const agendamentoSchema = z.object({
+  id: z.string({ message: 'Campo obrigatório' }),
+});
 
 export default function Agendamento() {
   const token = useAuth(state => state.token);
@@ -67,78 +81,131 @@ export default function Agendamento() {
     [selected]
   );
 
+  const form = useForm<z.infer<typeof agendamentoSchema>>({
+    resolver: zodResolver(agendamentoSchema),
+  });
+
+  const modal = useModal();
+  const { mutate: agendar, isPending: isAgendando } = useMutation({
+    mutationFn: async ({ id }: z.infer<typeof agendamentoSchema>) => {
+      const selectedItem = data?.find(item => item.id === id)!;
+      return schedulingApi.post(
+        '/scheduler',
+        {
+          user_id: userId,
+          available_dates_id: selectedItem,
+        },
+        {
+          headers: {
+            'user-id': userId,
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+    },
+    onSuccess: () => {
+      modal.hide();
+    },
+  });
+
   return (
-    <div className="my-2 justify-center flex">
-      <div className="flex gap-4 mt-0 w-3/6">
-        <div className="flex-1">
-          <label className="text-gray-600 font-bold">Selecione uma data</label>
-          <DayPicker
-            modifiers={{
-              available: availableDates,
-              selected,
-            }}
-            modifiersStyles={{
-              available: {
-                fontWeight: 'bold',
-                opacity: 1,
-              },
-            }}
-            onDayClick={(date, motifier) => {
-              if (motifier.available) {
-                setSelected(date);
-                setTime(undefined);
-              }
-            }}
-            classNames={{
-              day: 'opacity-50',
-              selected: 'text-white bg-primary rounded-md font-bold text-white',
-            }}
-            className="shadow-md p-4 border-2 my-2"
-            locale={ptBR}
-            styles={{
-              selected: {
-                backgroundColor: '#825b3b',
-                color: '#fff',
-              },
+    <Form {...form}>
+      <form
+        className="w-full"
+        id={Step.AGENDAMENTO}
+        onSubmit={form.handleSubmit(val => {
+          agendar(val);
+        })}
+      >
+        <div className="flex gap-4 mt-0 justify-center w-full">
+          <FormField
+            control={form.control}
+            name="id"
+            render={({ field }) => {
+              return (
+                <FormControl>
+                  <div className="my-2 justify-center flex gap-4">
+                    <div className="flex-1">
+                      <label className="text-gray-600 font-bold">
+                        Selecione uma data
+                      </label>
+                      <DayPicker
+                        modifiers={{
+                          available: availableDates,
+                          selected,
+                        }}
+                        modifiersStyles={{
+                          available: {
+                            fontWeight: 'bold',
+                            opacity: 1,
+                          },
+                        }}
+                        onDayClick={(date, motifier) => {
+                          if (motifier.available) {
+                            setSelected(date);
+                            setTime(undefined);
+                          }
+                        }}
+                        classNames={{
+                          day: 'opacity-50',
+                          selected:
+                            'text-white bg-primary rounded-md font-bold text-white',
+                        }}
+                        className="shadow-md p-4 border-2 my-2"
+                        locale={ptBR}
+                        styles={{
+                          selected: {
+                            backgroundColor: '#825b3b',
+                            color: '#fff',
+                          },
+                        }}
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <label className="text-gray-600 font-bold">
+                        Selecione o horário
+                      </label>
+                      <div className="relative w-full">
+                        <div
+                          className="shadow-md p-4 border-2 my-2 overflow-y-auto"
+                          style={{
+                            height: 343,
+                          }}
+                        >
+                          <ul className="space-y-2">
+                            {filteredTimes?.map((t, index) => (
+                              <li
+                                key={index}
+                                className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
+                              >
+                                <label className="flex items-center cursor-pointer">
+                                  <input
+                                    type="radio"
+                                    name="time"
+                                    value={t.value}
+                                    className="form-radio text-blue-600"
+                                    onChange={e => {
+                                      field.onChange(e.target.value);
+                                    }}
+                                  />
+                                  <span className="ml-2 text-gray-700 font-semibold select-none">
+                                    {t.label}
+                                  </span>
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                      <FormMessage />
+                    </div>
+                  </div>
+                </FormControl>
+              );
             }}
           />
         </div>
-        <div className="flex-1">
-          <label className="text-gray-600 font-bold">Selecione o horário</label>
-          <div className="relative w-full">
-            <div
-              className="shadow-md p-4 border-2 my-2 overflow-y-auto"
-              style={{
-                height: 343,
-              }}
-            >
-              <ul className="space-y-2">
-                {filteredTimes?.map((t, index) => (
-                  <li
-                    key={index}
-                    className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
-                  >
-                    <label className="flex items-center cursor-pointer">
-                      <input
-                        type="radio"
-                        name="time"
-                        value={t.value}
-                        className="form-radio text-blue-600"
-                        onChange={e => {
-                          setTime(e.target.value);
-                        }}
-                      />
-                      <span className="ml-2 text-gray-700 font-semibold select-none">
-                        {t.label}
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      </form>
+    </Form>
   );
 }
