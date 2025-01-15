@@ -1,36 +1,32 @@
 import schedulingApi from '@/services/schedulingApi';
 import { useQuery } from '@tanstack/react-query';
 import { ptBR } from 'date-fns/locale';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import useWizard, { Step } from '../hooks/useWizard';
 import useAuth from '../hooks/useAuth';
-
-const generateTimeOptions = () => {
-  const options = [];
-  for (let h = 0; h < 24; h++) {
-    for (let m = 0; m < 60; m += 15) {
-      const hour = h.toString().padStart(2, '0');
-      const minute = m.toString().padStart(2, '0');
-      const timeLabel = `${hour}:${minute}`;
-      options.push({ value: timeLabel, label: timeLabel });
-    }
-  }
-
-  return options;
-};
-
-const timeOptions = generateTimeOptions();
+import { format } from 'date-fns';
 
 export default function Agendamento() {
   const token = useAuth(state => state.token);
   const step = useWizard(state => state.step);
   const userId = useWizard(state => state.userId);
-  const {} = useQuery({
+  const { data } = useQuery({
     queryKey: ['agendamento'],
     queryFn: async () => {
-      const res = await schedulingApi.get('/availability', {
+      const res = await schedulingApi.get<
+        {
+          date_time_end: string;
+          date_time_init: string;
+          id: string;
+          meeting_duration_minutes: number;
+          status: string;
+        }[]
+      >('/availability', {
+        params: {
+          start_date: format(new Date(), 'dd/MM/yyyy'),
+        },
         headers: {
           'user-id': userId,
           Authorization: `Bearer ${token}`,
@@ -42,7 +38,34 @@ export default function Agendamento() {
   });
 
   const [selected, setSelected] = useState<Date>();
+
   const [time, setTime] = useState<string>();
+
+  const availableDates = data
+    ?.filter(item => item.status === 'AVAILABLE')
+    .map(item => new Date(item.date_time_init));
+
+  const filteredTimes = useMemo(
+    () =>
+      data
+        ?.filter(item => {
+          const initDate = new Date(item.date_time_init);
+          return (
+            item.status === 'AVAILABLE' &&
+            selected &&
+            initDate.toDateString() === selected.toDateString()
+          );
+        })
+        .map(item => ({
+          label: new Date(item.date_time_init).toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+          value: item.id,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [selected]
+  );
 
   return (
     <div className="my-2 justify-center flex">
@@ -50,14 +73,27 @@ export default function Agendamento() {
         <div className="flex-1">
           <label className="text-gray-600 font-bold">Selecione uma data</label>
           <DayPicker
+            modifiers={{
+              available: availableDates,
+              selected,
+            }}
+            modifiersStyles={{
+              available: {
+                fontWeight: 'bold',
+                opacity: 1,
+              },
+            }}
+            onDayClick={(date, motifier) => {
+              if (motifier.available) {
+                setSelected(date);
+                setTime(undefined);
+              }
+            }}
             classNames={{
-              selected: 'text-white bg-primary rounded-md font-bold',
-              today: 'text-primary font-bold',
+              day: 'opacity-50',
+              selected: 'text-white bg-primary rounded-md font-bold text-white',
             }}
             className="shadow-md p-4 border-2 my-2"
-            mode="single"
-            selected={selected}
-            onSelect={setSelected}
             locale={ptBR}
             styles={{
               selected: {
@@ -77,7 +113,7 @@ export default function Agendamento() {
               }}
             >
               <ul className="space-y-2">
-                {timeOptions.map((t, index) => (
+                {filteredTimes?.map((t, index) => (
                   <li
                     key={index}
                     className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
