@@ -1,11 +1,35 @@
 import { LoadingSpinner } from '@/components/spinner';
 import useGetPlanos from '../hooks/useGetPlanos';
 import useWizard, { Step } from '../hooks/useWizard';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
-const formatMoney = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-}).format;
+const formatarPreco = (valor: number) => {
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  }).format(valor);
+};
+
+const formatarPeriodo = (intervalo: string) => {
+  switch (intervalo) {
+    case 'month':
+      return 'mês';
+    case 'year':
+      return 'ano';
+    case 'Monthly':
+      return 'mês';
+    default:
+      return intervalo;
+  }
+};
 
 export default function PlanoStep() {
   const { data: planos, isLoading } = useGetPlanos();
@@ -27,39 +51,39 @@ export default function PlanoStep() {
         gotToNextStep();
       }}
     >
-      <div className="my-10 flex w-5/6 mx-auto gap-6">
+      <div className="my-10 flex w-full px-2 items-center justify-center mx-auto gap-6">
         {planos?.map(plano => (
-          <div className="rounded-2xl shadow-xl border-2 p-4 flex-1">
-            <label className="cursor-pointer flex flex-col">
-              <input
-                type="radio"
-                name="plano"
-                value={plano.id}
-                checked={planoId === plano.id}
-                onChange={e => {
-                  if (e.target.checked) {
-                    setPlanoId(plano.id);
-                    setPlano(plano);
-                  }
+          <Card
+            className={`w-[300px] flex flex-col ${
+              plano.id === planoId ? 'border-primary scale-110' : ''
+            }`}
+          >
+            <CardHeader>
+              <CardTitle>{plano.name}</CardTitle>
+              <CardDescription>
+                {formatarPreco(plano.amount)} por{' '}
+                {formatarPeriodo(plano.interval)}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <ul className="list-disc list-inside space-y-2">
+                <li>{plano.installments} parcelas</li>
+                <li>{plano.trialPeriod} dias de teste grátis</li>
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button
+                type="button"
+                className="w-full bg-[#825B3B] hover:bg-[#6A4A30] focus:ring-[#825B3B]/50"
+                onClick={() => {
+                  setPlano(plano);
+                  setPlanoId(plano.id);
                 }}
-                required
-                className="hidden peer"
-              />
-              <div
-                className={`
-              peer-checked:border-primary peer-checked:bg-primary
-              peer-checked:text-white border-2 rounded-lg p-4 flex flex-col
-              transition-colors duration-200 text-primary bg-white
-            `}
               >
-                <h1 className="text-2xl font-bold">{plano.name}</h1>
-                <h1 className="text-2xl text-gray-500 font-bold">
-                  {formatMoney(plano.amount)}
-                </h1>
-                <div className="border-y border-gray-100 my-4"></div>
-              </div>
-            </label>
-          </div>
+                Escolher Plano
+              </Button>
+            </CardFooter>
+          </Card>
         ))}
       </div>
     </form>
