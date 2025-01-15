@@ -2,6 +2,7 @@ import { z } from 'zod';
 import useWizard from './useWizard';
 import { useMutation } from '@tanstack/react-query';
 import paymentApi from '@/services/paymentApi';
+import { useToast } from '@/hooks/use-toast';
 
 export interface Pagamento {
   customer: {
@@ -57,6 +58,7 @@ export const pagamentoSchema = z.object({
 });
 
 export function usePagamento() {
+  const { toast } = useToast();
   const { gotToNextStep, userId, plano } = useWizard();
 
   const {
@@ -95,6 +97,13 @@ export function usePagamento() {
     },
     onSuccess: () => {
       gotToNextStep();
+    },
+    onError: () => {
+      toast({
+        title: 'Erro ao pagar',
+        description: 'Tente novamente mais tarde',
+        variant: 'destructive',
+      });
     },
   });
 

@@ -1,7 +1,7 @@
 import schedulingApi from '@/services/schedulingApi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ptBR } from 'date-fns/locale';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import useWizard, { Step } from '../hooks/useWizard';
@@ -18,16 +18,18 @@ import {
 } from '@/shared/components/Form';
 import { useModal } from '@ebay/nice-modal-react';
 import { LoadingSpinner } from '@/components/spinner';
+import { useToast } from '@/hooks/use-toast';
 
 const agendamentoSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),
 });
 
 export default function Agendamento() {
+  const { toast } = useToast();
   const token = useAuth(state => state.token);
   const step = useWizard(state => state.step);
   const userId = useWizard(state => state.userId);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['agendamento'],
     queryFn: async () => {
       const res = await schedulingApi.get<
@@ -107,7 +109,24 @@ export default function Agendamento() {
     onSuccess: () => {
       modal.hide();
     },
+    onError: () => {
+      toast({
+        title: 'Erro ao agendar',
+        description: 'Tente novamente mais tarde',
+        variant: 'destructive',
+      });
+    },
   });
+
+  useEffect(() => {
+    if (isError) {
+      toast({
+        title: 'Erro ao caregar datas de agendamento',
+        description: 'Tente novamente mais tarde',
+        variant: 'destructive',
+      });
+    }
+  }, [isError]);
 
   if (isAgendando || isLoading)
     return (

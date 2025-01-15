@@ -10,6 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { useEffect } from 'react';
 
 const formatarPreco = (valor: number) => {
   return new Intl.NumberFormat('pt-BR', {
@@ -32,7 +34,18 @@ const formatarPeriodo = (intervalo: string) => {
 };
 
 export default function PlanoStep() {
-  const { data: planos, isLoading } = useGetPlanos();
+  const { toast } = useToast();
+  const { data: planos, isLoading, isError } = useGetPlanos();
+
+  useEffect(() => {
+    if (isError) {
+      toast({
+        title: 'Erro ao carregar planos',
+        description: 'Tente novamente mais tarde',
+        variant: 'destructive',
+      });
+    }
+  }, [isError]);
 
   const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
 

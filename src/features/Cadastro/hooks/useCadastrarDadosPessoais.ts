@@ -3,6 +3,7 @@ import { useModal } from '@ebay/nice-modal-react';
 import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import useWizard from './useWizard';
+import { useToast } from '@/hooks/use-toast';
 
 export const dadosPessoaisFormSchema = z.object({
   name: z.string({ required_error: 'Nome é obrigatório' }),
@@ -13,6 +14,7 @@ export const dadosPessoaisFormSchema = z.object({
 
 function useCadastrarDadosPessoais() {
   const modal = useModal();
+  const { toast } = useToast();
   const { gotToNextStep, setUserId, setLoginTemporario } = useWizard();
 
   const {
@@ -41,6 +43,13 @@ function useCadastrarDadosPessoais() {
     onSuccess: data => {
       setUserId(data.id);
       gotToNextStep();
+    },
+    onError: () => {
+      toast({
+        title: 'Erro ao cadastrar dados pessoais',
+        description: 'Verifique os dados e tente novamente',
+        variant: 'destructive',
+      });
     },
   });
 
