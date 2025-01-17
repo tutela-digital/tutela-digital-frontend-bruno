@@ -2,11 +2,11 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { AiOutlineSafetyCertificate } from 'react-icons/ai';
 import Button from './components/Button';
 import Input from './components/Input';
-import { showModalMFA } from './components/ModalMFA';
 import { FaShieldAlt } from 'react-icons/fa';
 import { showModalCadastro } from '../Cadastro/components/ModalCadastro';
 import { useMutation } from '@tanstack/react-query';
-import protectedUserApi from '@/services/protectUserApi';
+import { showModalInstalarExtensao } from './components/InstalarExtensaoModal';
+import { showModalSelecionarCert } from './components/SelecionarCert';
 
 type Inputs = {
   termos: boolean;
@@ -34,14 +34,27 @@ export default function Login() {
 
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
-      const { data } = await protectedUserApi.get<{
-        token: string;
-      }>('');
+      const isInstalled = await (
+        window as any
+      ).BryWebExtension?.isExtensionInstalled();
 
-      return data;
+      console.log('isInstalled', isInstalled);
+      if (!isInstalled) {
+        showModalInstalarExtensao();
+        throw new Error('Extensão não instalada');
+      }
+
+      const certs = await (window as any).BryWebExtension?.listCertificates();
+      const formattedCertificates = certs.map((cert: any) => ({
+        ...cert,
+        label: cert.name,
+      }));
+
+      return formattedCertificates.filter((cert: any) => cert.label.length > 0);
     },
     onSuccess: data => {
-      showModalMFA(data);
+      console.log('data', data);
+      showModalSelecionarCert({ certificates: data });
     },
   });
 
