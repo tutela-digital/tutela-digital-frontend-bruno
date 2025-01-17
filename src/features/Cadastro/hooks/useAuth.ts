@@ -6,6 +6,7 @@ interface State {
   token?: string;
   user_id?: string;
   setToken: (token: string) => void;
+  logout: () => void;
 }
 
 const useAuth = create(
@@ -18,6 +19,9 @@ const useAuth = create(
         }>(token);
 
         set({ token, user_id: decoded.user_id });
+      },
+      logout: () => {
+        set({ token: undefined, user_id: undefined });
       },
     }),
     {

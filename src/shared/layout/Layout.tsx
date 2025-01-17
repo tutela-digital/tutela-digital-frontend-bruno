@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import useGetTagsByUser from '@/features/Home/hooks/useGetTagsByUser';
 import { Tag } from '@/features/Home/components/Tag';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
+import useAuth from '@/features/Cadastro/hooks/useAuth';
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -22,10 +23,12 @@ export default function Layout() {
         <MultiSelectSearch />
 
         <div className="flex items-center text-white">
-          <span className="mr-5 font-bold">Olá, Rodolfo Ramos</span>
           <button
             className="flex items-center text-primary hover:opacity-90 bg-white px-2 py-1 rounded-md"
-            onClick={() => navigate(Paths.LOGIN)}
+            onClick={() => {
+              useAuth.getState().logout();
+              navigate(Paths.LOGIN);
+            }}
           >
             <FaPowerOff fontSize={16} color="#825b3b" />
             <span className="ml-1 font-bold">Sair</span>

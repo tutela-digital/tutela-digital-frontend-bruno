@@ -4,7 +4,6 @@ import useFilesFilters from './useFilesFilters';
 import { useCallback, useMemo, useState } from 'react';
 import useGetPreSignedUrl from './useGetPreSignedUrl';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
-import { useModal } from '@ebay/nice-modal-react';
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 import {
@@ -13,6 +12,7 @@ import {
 } from '@/features/Home/components/Dropzone';
 import queryClient from '@/infra/reactQueryConfig';
 import { DigitalCertificate } from '../components/CertificateSelect';
+import { hideModalDropzone } from '../components/ModalDropzone';
 
 export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
   const { toast } = useToast();
@@ -24,7 +24,6 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
   } = useGetPreSignedUrl();
 
   const token = useAuth(state => state.token);
-  const modal = useModal();
   const initializeDigitalSign = useMutation({
     mutationFn: async (formData: FormData) => {
       const fileId = formData.get('fileId')!;
@@ -83,7 +82,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
           'O upload e a assinatura digital do arquivo foram realizados com sucesso',
         variant: 'success',
       });
-      modal.hide();
+      hideModalDropzone();
     },
     onError: error => {
       console.error('Erro ao finalizar o arquivo:', error);

@@ -3,7 +3,7 @@ import Dropzone from '@/features/Home/components/Dropzone';
 import Portal from '@/shared/components/Portal';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
-const ModalDropzone = NiceModal.create(() => {
+const Modal = () => {
   const modal = useModal();
 
   if (!modal.visible) return null;
@@ -21,10 +21,12 @@ const ModalDropzone = NiceModal.create(() => {
       </div>
     </Portal>
   );
-});
+};
 
-export const showModalDropzone = () => NiceModal.show(ModalDropzone);
+const ModalDropzone = NiceModal.register('modal-dropzone', Modal);
 
-export const hideModalDropzone = () => NiceModal.hide(ModalDropzone);
+export const showModalDropzone = () => NiceModal.show('modal-dropzone');
+
+export const hideModalDropzone = () => NiceModal.hide('modal-dropzone');
 
 export default ModalDropzone;
