@@ -41,7 +41,7 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
                   <Input
                     placeholder="Nome completo"
                     type="text"
-                    className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
+                    className="mb-0 shadow-none w-full rounded-xl mt-0"
                     {...field}
                   />
                 </FormControl>
