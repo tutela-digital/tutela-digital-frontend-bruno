@@ -22,7 +22,6 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
     mutate: getPreSignedUrlMutation,
     isPending: isPendingGetPreSignedUrl,
   } = useGetPreSignedUrl();
-
   const token = useAuth(state => state.token);
   const initializeDigitalSign = useMutation({
     mutationFn: async (formData: FormData) => {

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { AiOutlineSafetyCertificate } from 'react-icons/ai';
 import Button from './components/Button';
