@@ -1,12 +1,13 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Button from '../../Login/components/Button';
-import userCertApi from '@/services/userCertApi';
 import useWizard, { Step } from '../hooks/useWizard';
 import userApi from '@/services/userApi';
 import useAuth from '../hooks/useAuth';
 import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
+import { showModalInstalarExtensao } from '@/features/Login/components/InstalarExtensaoModal';
+import { showModalSelecionarCertParaCadastro } from './SelecionarCert';
 
 export default function Certificado() {
   const userId = useWizard(state => state.userId);
@@ -28,13 +29,30 @@ export default function Certificado() {
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (token?: string) => {
-      return userCertApi.post('', null, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'user-id': userId,
-        },
+    mutationFn: async () => {
+      const isInstalled = await (
+        window as any
+      ).BryWebExtension?.isExtensionInstalled();
+
+      if (!isInstalled) {
+        showModalInstalarExtensao();
+        throw new Error('Extensão não instalada');
+      }
+
+      const certs = await (window as any).BryWebExtension?.listCertificates();
+      const formattedCertificates = certs.map((cert: any) => ({
+        ...cert,
+        label: cert.name,
+      }));
+
+      return formattedCertificates.filter((cert: any) => cert.label.length > 0);
+    },
+    onSuccess: res => {
+      showModalSelecionarCertParaCadastro({
+        certificates: res,
+        id: userId!,
+        onSuccess: () => nextStep(),
+        token: data?.token,
       });
     },
     onError: () => {
@@ -68,7 +86,6 @@ export default function Certificado() {
       id={Step.CERTIFICADO}
       onSubmit={e => {
         e.preventDefault();
-        nextStep();
       }}
     >
       <div className="my-10 flex items-center flex-col justify-center min-h-72">
@@ -76,8 +93,9 @@ export default function Certificado() {
           Víncular o certificado digital com a conta para autenticação
         </h1>
         <Button
+          type="submit"
           disabled={isPending}
-          onClick={() => mutate(data?.token)}
+          onClick={() => mutate()}
           className="mt-5 mb-0 w-auto"
           title={
             isPending ? 'carregando...' : 'Acessar meu certificado digital'

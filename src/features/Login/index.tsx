@@ -39,7 +39,6 @@ export default function Login() {
         window as any
       ).BryWebExtension?.isExtensionInstalled();
 
-      console.log('isInstalled', isInstalled);
       if (!isInstalled) {
         showModalInstalarExtensao();
         throw new Error('Extensão não instalada');
@@ -54,7 +53,6 @@ export default function Login() {
       return formattedCertificates.filter((cert: any) => cert.label.length > 0);
     },
     onSuccess: data => {
-      console.log('data', data);
       showModalSelecionarCert({ certificates: data });
     },
   });

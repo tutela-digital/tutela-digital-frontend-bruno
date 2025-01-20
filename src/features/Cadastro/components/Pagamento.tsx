@@ -24,7 +24,7 @@ export default function Pagamento({ onSubmit }: PagamentoProps) {
   });
 
   return (
-    <ScrollArea className="max-h-[70vh] h-full overflow-scroll">
+    <ScrollArea className="max-h-[70vh] h-full overflow-y-scroll">
       <Form {...form}>
         <form
           id={Step.PAGAMENTO}
