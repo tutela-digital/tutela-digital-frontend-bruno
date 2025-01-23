@@ -1,7 +1,6 @@
 import { ShieldIcon, X } from 'lucide-react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { FaPowerOff, FaShieldAlt, FaSearch } from 'react-icons/fa';
-import Notificacoes from '../notificacoes';
 import { Paths } from '../../infra/paths';
 import { useEffect, useRef, useState } from 'react';
 import useGetTagsByUser from '@/features/Home/hooks/useGetTagsByUser';
