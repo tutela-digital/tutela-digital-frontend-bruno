@@ -2,12 +2,14 @@
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { AiOutlineSafetyCertificate } from 'react-icons/ai';
 import Button from './components/Button';
+import { Button as Btn } from '@/components/ui/button';
 import Input from './components/Input';
 import { FaShieldAlt } from 'react-icons/fa';
 import { showModalCadastro } from '../Cadastro/components/ModalCadastro';
 import { useMutation } from '@tanstack/react-query';
 import { showModalInstalarExtensao } from './components/InstalarExtensaoModal';
 import { showModalSelecionarCert } from './components/SelecionarCert';
+import { showModalLoginTemporario } from './components/ModalLoginTemporario';
 
 type Inputs = {
   termos: boolean;
@@ -126,6 +128,13 @@ export default function Login() {
               disabled={!termos || !email.length || !!errors.email?.message}
               onClick={() => showModalCadastro({ email })}
             />
+            <Btn
+              variant="link"
+              type="button"
+              onClick={() => showModalLoginTemporario()}
+            >
+              Já começou sua conta? Finalize aqui!
+            </Btn>
           </form>
         </div>
       </div>

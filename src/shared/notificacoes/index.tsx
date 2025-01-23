@@ -1,6 +1,6 @@
-import { IoNotificationsOutline } from "react-icons/io5";
-import { Popover, PopoverContent, PopoverTrigger } from "../popover";
-import { ScrollArea } from "../scrollarea";
+import { IoNotificationsOutline } from 'react-icons/io5';
+import { Popover, PopoverContent, PopoverTrigger } from '../popover';
+import { ScrollArea } from '../scrollarea';
 import {
   MailOpen,
   ThumbsUp,
@@ -9,41 +9,41 @@ import {
   Mail,
   FileText,
   AlertCircle,
-} from "lucide-react";
+} from 'lucide-react';
 
 const notifications = [
   {
     id: 1,
-    message: "Seu documento foi enviado para assinatura",
-    time: "2 minutos atrás",
+    message: 'Seu documento foi enviado para assinatura',
+    time: '2 minutos atrás',
     icon: MailOpen,
     read: false,
   },
   {
     id: 2,
     message: "Assinatura do documento 'Contrato 123' foi concluída",
-    time: "1 hora atrás",
+    time: '1 hora atrás',
     icon: ThumbsUp,
     read: false,
   },
   {
     id: 3,
     message: "O documento 'Relatório Financeiro' foi certificado digitalmente",
-    time: "2 horas atrás",
+    time: '2 horas atrás',
     icon: File,
     read: false,
   },
   {
     id: 4,
     message: "Novo comentário na revisão do documento 'Proposta Comercial'",
-    time: "3 horas atrás",
+    time: '3 horas atrás',
     icon: Mail,
     read: true,
   },
   {
     id: 5,
-    message: "Você tem um novo documento para revisar",
-    time: "4 horas atrás",
+    message: 'Você tem um novo documento para revisar',
+    time: '4 horas atrás',
     icon: FileText,
     read: true,
   },
@@ -51,14 +51,14 @@ const notifications = [
     id: 6,
     message:
       "O prazo para assinatura do documento 'Acordo de Confidencialidade' está expirando",
-    time: "1 dia atrás",
+    time: '1 dia atrás',
     icon: AlertCircle,
     read: true,
   },
   {
     id: 7,
-    message: "Atualização disponível para o seu certificado digital",
-    time: "2 dias atrás",
+    message: 'Atualização disponível para o seu certificado digital',
+    time: '2 dias atrás',
     icon: RefreshCw,
     read: true,
   },
@@ -80,27 +80,30 @@ function Index() {
       <PopoverContent side="right" className="bg-white w-96">
         <ScrollArea className="bg-white h-96">
           <div className="px-4 py-2">
-            {notifications.map((notification) => {
+            {notifications.map(notification => {
               const Icon = notification.icon;
               return (
                 <div
                   key={notification.id}
-                  className={`mb-4 last:mb-0 p-3 rounded-lg transition-colors ${notification.read
-                    ? "bg-gray-50 hover:bg-gray-100"
-                    : "bg-blue-50 hover:bg-blue-100"
-                    }`}
+                  className={`mb-4 last:mb-0 p-3 rounded-lg transition-colors ${
+                    notification.read
+                      ? 'bg-gray-50 hover:bg-gray-100'
+                      : 'bg-blue-50 hover:bg-blue-100'
+                  }`}
                 >
                   <div className="flex items-center">
                     <Icon
-                      className={`h-5 w-5 mr-2 ${notification.read ? "text-gray-400" : "text-blue-500"
-                        }`}
+                      className={`h-5 w-5 mr-2 ${
+                        notification.read ? 'text-gray-400' : 'text-blue-500'
+                      }`}
                     />
                     <div>
                       <p
-                        className={`text-sm ${notification.read
-                          ? "text-gray-600"
-                          : "text-gray-900 font-medium"
-                          }`}
+                        className={`text-sm ${
+                          notification.read
+                            ? 'text-gray-600'
+                            : 'text-gray-900 font-medium'
+                        }`}
                       >
                         {notification.message}
                       </p>

@@ -43,7 +43,7 @@ export default function Layout() {
               <ShieldIcon className="w-6 h-6" />
               <span className="text-[9px] text-center">Meus arquivos</span>
             </li>
-            <Notificacoes />
+            {/* <Notificacoes /> */}
           </ul>
         </nav>
 
