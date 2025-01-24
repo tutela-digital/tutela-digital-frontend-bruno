@@ -8,7 +8,10 @@ import { FaShieldAlt } from 'react-icons/fa';
 import { showModalCadastro } from '../Cadastro/components/ModalCadastro';
 import { useMutation } from '@tanstack/react-query';
 import { showModalInstalarExtensao } from './components/InstalarExtensaoModal';
-import { showModalSelecionarCert } from './components/SelecionarCert';
+import {
+  Certificate,
+  showModalSelecionarCert,
+} from './components/SelecionarCert';
 import { showModalLoginTemporario } from './components/ModalLoginTemporario';
 
 type Inputs = {
@@ -47,12 +50,9 @@ export default function Login() {
       }
 
       const certs = await (window as any).BryWebExtension?.listCertificates();
-      const formattedCertificates = certs.map((cert: any) => ({
-        ...cert,
-        label: cert.name,
-      }));
 
-      return formattedCertificates.filter((cert: any) => cert.label.length > 0);
+      // Alguns certificados vem com nome vazio, então filtraremos apenas os que tem nome
+      return certs.filter((cert: Certificate) => cert.name.length > 0);
     },
     onSuccess: data => {
       showModalSelecionarCert({ certificates: data });
