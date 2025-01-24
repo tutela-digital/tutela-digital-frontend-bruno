@@ -17,7 +17,7 @@ const formatarPreco = (valor: number) => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
-  }).format(valor);
+  }).format(valor / 100); // valor de reais para centavos
 };
 
 const formatarPeriodo = (intervalo: string) => {
@@ -36,6 +36,20 @@ const formatarPeriodo = (intervalo: string) => {
 export default function PlanoStep() {
   const { toast } = useToast();
   const { data: planos, isLoading, isError } = useGetPlanos();
+  const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!planoId) {
+      toast({
+        title: 'Selecione um plano',
+        description: 'Por favor, selecione um plano para continuar',
+        variant: 'destructive',
+      });
+      return;
+    }
+    gotToNextStep();
+  };
 
   useEffect(() => {
     if (isError) {
@@ -47,8 +61,6 @@ export default function PlanoStep() {
     }
   }, [isError]);
 
-  const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
-
   if (isLoading)
     return (
       <div className="flex justify-center items-center">
@@ -57,13 +69,7 @@ export default function PlanoStep() {
     );
 
   return (
-    <form
-      id={Step.PLANO}
-      onSubmit={e => {
-        e.preventDefault();
-        gotToNextStep();
-      }}
-    >
+    <form id={Step.PLANO} onSubmit={handleSubmit}>
       <div className="my-10 flex w-full px-2 items-center justify-center mx-auto gap-6">
         {planos?.map(plano => (
           <Card
