@@ -28,6 +28,21 @@ export const FileValidationDropzone: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-4 w-full max-w-2xl mx-auto p-4">
+      <div className="text-center mb-6">
+        <h1 className="text-2xl font-bold text-primary mb-2">
+          Validação de Assinatura Digital
+        </h1>
+        <p className="text-gray-600 mb-2">
+          Esta ferramenta permite verificar a autenticidade de documentos
+          exportados da plataforma Tutela Digital.
+        </p>
+        <p className="text-gray-600">
+          Para realizar a validação, você precisa enviar dois arquivos: o
+          documento original e o arquivo de assinatura digital gerado pela
+          plataforma.
+        </p>
+      </div>
+
       <div className="text-center mb-2">
         <h2 className="text-lg font-semibold">
           Selecione os 2 arquivos para validação
