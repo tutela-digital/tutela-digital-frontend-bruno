@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import axios from 'axios';
+import { formatFileSize } from '../utils/fileUtils';
+
+interface ValidationResponse {
+  valid: boolean;
+}
 
 interface FileUploadState {
   isUploading: boolean;
   files: File[];
-  response: any | null; // Temporariamente any até conhecermos o formato
+  response: ValidationResponse | null;
 }
 
 const REQUIRED_FILES = 2;
@@ -146,5 +151,6 @@ export const useFileValidationUpload = () => {
     removeFile,
     uploadFiles,
     isComplete: uploadState.files.length === REQUIRED_FILES,
+    formatFileSize,
   };
 };
