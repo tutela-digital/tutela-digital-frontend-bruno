@@ -19,6 +19,8 @@ export interface DadosPessoaisProps {
 function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
   const form = useForm<z.infer<typeof dadosPessoaisFormSchema>>({
     resolver: zodResolver(dadosPessoaisFormSchema),
+    mode: 'onBlur', // Validação ao perder foco
+    criteriaMode: 'all', // Valida todos os campos ao perder foco
   });
 
   return (

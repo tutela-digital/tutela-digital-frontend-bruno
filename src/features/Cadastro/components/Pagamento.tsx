@@ -21,6 +21,8 @@ export interface PagamentoProps {
 export default function Pagamento({ onSubmit }: PagamentoProps) {
   const form = useForm<z.infer<typeof pagamentoSchema>>({
     resolver: zodResolver(pagamentoSchema),
+    mode: 'onBlur',
+    criteriaMode: 'all',
   });
 
   return (
@@ -162,7 +164,7 @@ export default function Pagamento({ onSubmit }: PagamentoProps) {
                 return (
                   <FormItem className="flex-1">
                     <FormLabel className="text-gray-600 font-bold text-base">
-                      Telefone
+                      Celular (WhatsApp)
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -289,7 +291,7 @@ export default function Pagamento({ onSubmit }: PagamentoProps) {
                     <FormControl>
                       <Input
                         mask="99999-999"
-                        placeholder="1234567"
+                        placeholder="12345-678"
                         type="text"
                         className="mb-0 shadow-none w-full rounded-xl mt-0"
                         {...field}
