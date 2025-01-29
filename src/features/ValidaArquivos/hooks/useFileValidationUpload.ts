@@ -5,6 +5,7 @@ import axios from 'axios';
 interface FileUploadState {
   isUploading: boolean;
   files: File[];
+  response: any | null; // Temporariamente any até conhecermos o formato
 }
 
 const REQUIRED_FILES = 2;
@@ -14,6 +15,7 @@ export const useFileValidationUpload = () => {
   const [uploadState, setUploadState] = useState<FileUploadState>({
     isUploading: false,
     files: [],
+    response: null,
   });
   const { toast } = useToast();
 
@@ -22,7 +24,8 @@ export const useFileValidationUpload = () => {
     if (uploadState.files.length + newFiles.length > REQUIRED_FILES) {
       toast({
         title: 'Limite de arquivos excedido',
-        description: 'É necessário enviar exatamente 2 arquivos',
+        description:
+          'É necessário enviar exatamente 2 arquivos: o documento original e o arquivo de assinatura (.sign)',
         variant: 'destructive',
       });
       return false;
@@ -41,6 +44,19 @@ export const useFileValidationUpload = () => {
         toast({
           title: 'Arquivos duplicados',
           description: 'Os dois arquivos não podem ser iguais',
+          variant: 'destructive',
+        });
+        return false;
+      }
+
+      // Verifica se um dos arquivos tem extensão .sign
+      const hasSignFile = allFiles.some(file =>
+        file.name.toLowerCase().endsWith('.sign')
+      );
+      if (!hasSignFile) {
+        toast({
+          title: 'Arquivo de assinatura não encontrado',
+          description: 'Um dos arquivos deve ter a extensão .sign',
           variant: 'destructive',
         });
         return false;
@@ -95,18 +111,22 @@ export const useFileValidationUpload = () => {
         formData.append('files', file);
       });
 
-      await axios.post(url, formData, {
+      const response = await axios.post(url, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
       });
 
+      setUploadState(prev => ({
+        ...prev,
+        isUploading: false,
+        response: response.data,
+      }));
+
       toast({
-        title: 'Upload realizado com sucesso',
+        title: 'Validação realizada com sucesso',
         variant: 'success',
       });
-
-      setUploadState({ files: [], isUploading: false });
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast({
@@ -121,6 +141,7 @@ export const useFileValidationUpload = () => {
   return {
     files: uploadState.files,
     isUploading: uploadState.isUploading,
+    response: uploadState.response,
     handleDrop,
     removeFile,
     uploadFiles,

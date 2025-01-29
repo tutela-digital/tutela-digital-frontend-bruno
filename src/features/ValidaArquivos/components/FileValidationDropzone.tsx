@@ -2,6 +2,7 @@ import React from 'react';
 import { useDropzone } from 'react-dropzone';
 import { FaCloudUploadAlt, FaTrash } from 'react-icons/fa';
 import { useFileValidationUpload } from '../hooks/useFileValidationUpload';
+import { API_PATHS } from '@/infra/paths';
 
 export const FileValidationDropzone: React.FC = () => {
   const {
@@ -11,6 +12,7 @@ export const FileValidationDropzone: React.FC = () => {
     removeFile,
     uploadFiles,
     isComplete,
+    response,
   } = useFileValidationUpload();
 
   const { getRootProps, getInputProps } = useDropzone({
@@ -38,8 +40,8 @@ export const FileValidationDropzone: React.FC = () => {
         </p>
         <p className="text-gray-600">
           Para realizar a validação, você precisa enviar dois arquivos: o
-          documento original e o arquivo de assinatura digital gerado pela
-          plataforma.
+          documento original e o arquivo de assinatura digital (.sign) gerado
+          pela plataforma.
         </p>
       </div>
 
@@ -48,7 +50,7 @@ export const FileValidationDropzone: React.FC = () => {
           Selecione os 2 arquivos para validação
         </h2>
         <p className="text-sm text-gray-500">
-          {files.length}/2 arquivos selecionados
+          {files.length}/2 arquivos selecionados (um deve ter extensão .sign)
         </p>
       </div>
 
@@ -107,7 +109,7 @@ export const FileValidationDropzone: React.FC = () => {
           ))}
 
           <button
-            onClick={() => uploadFiles('URL_TO_BE_CONFIGURED')} // TODO: Change to the correct URL
+            onClick={() => uploadFiles(API_PATHS.VALIDATE_FILES)}
             disabled={isUploading || !isComplete}
             className="bg-primary text-white px-8 py-2 rounded-full mt-4 disabled:opacity-50"
           >
@@ -115,8 +117,19 @@ export const FileValidationDropzone: React.FC = () => {
               ? 'Enviando...'
               : !isComplete
                 ? 'Selecione os 2 arquivos'
-                : 'Enviar arquivos'}
+                : 'Validar arquivos'}
           </button>
+        </div>
+      )}
+
+      {response && (
+        <div className="mt-8">
+          <h3 className="font-semibold mb-4">Resposta da Validação:</h3>
+          <div className="bg-gray-100 p-4 rounded-lg">
+            <pre className="whitespace-pre-wrap overflow-x-auto">
+              {JSON.stringify(response, null, 2)}
+            </pre>
+          </div>
         </div>
       )}
     </div>
