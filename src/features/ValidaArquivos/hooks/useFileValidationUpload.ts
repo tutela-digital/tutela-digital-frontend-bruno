@@ -11,6 +11,7 @@ interface FileUploadState {
   isUploading: boolean;
   files: File[];
   response: ValidationResponse | null;
+  isCaptchaVerified: boolean;
 }
 
 const REQUIRED_FILES = 2;
@@ -21,6 +22,7 @@ export const useFileValidationUpload = () => {
     isUploading: false,
     files: [],
     response: null,
+    isCaptchaVerified: false,
   });
   const { toast } = useToast();
 
@@ -98,7 +100,23 @@ export const useFileValidationUpload = () => {
     }));
   };
 
+  const handleCaptchaChange = (token: string | null) => {
+    setUploadState(prev => ({
+      ...prev,
+      isCaptchaVerified: !!token,
+    }));
+  };
+
   const uploadFiles = async (url: string) => {
+    if (!uploadState.isCaptchaVerified) {
+      toast({
+        title: 'Verificação necessária',
+        description: 'Por favor, complete a verificação do reCAPTCHA',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     if (uploadState.files.length !== REQUIRED_FILES) {
       toast({
         title: 'Número de arquivos inválido',
@@ -152,5 +170,7 @@ export const useFileValidationUpload = () => {
     uploadFiles,
     isComplete: uploadState.files.length === REQUIRED_FILES,
     formatFileSize,
+    isCaptchaVerified: uploadState.isCaptchaVerified,
+    handleCaptchaChange,
   };
 };
