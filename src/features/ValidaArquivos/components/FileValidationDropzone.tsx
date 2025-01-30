@@ -6,6 +6,7 @@ import { API_PATHS } from '@/infra/paths';
 import { Header } from './Header';
 import { FileList } from './FileList';
 import { ValidationResponse } from './ValidationResponse';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 export const FileValidationDropzone: React.FC = () => {
   const {
@@ -17,6 +18,8 @@ export const FileValidationDropzone: React.FC = () => {
     isComplete,
     response,
     formatFileSize,
+    isCaptchaVerified,
+    handleCaptchaChange,
   } = useFileValidationUpload();
 
   const { getRootProps, getInputProps } = useDropzone({
@@ -80,17 +83,26 @@ export const FileValidationDropzone: React.FC = () => {
             formatFileSize={formatFileSize}
           />
 
-          <button
-            onClick={() => uploadFiles(API_PATHS.VALIDATE_FILES)}
-            disabled={isUploading || !isComplete}
-            className="bg-primary text-white px-8 py-2 rounded-full mt-4 disabled:opacity-50"
-          >
-            {isUploading
-              ? 'Enviando...'
-              : !isComplete
-                ? 'Selecione os 2 arquivos'
-                : 'Validar arquivos'}
-          </button>
+          <div className="flex flex-col items-center gap-4">
+            <ReCAPTCHA
+              sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+              onChange={handleCaptchaChange}
+            />
+
+            <button
+              onClick={() => uploadFiles(API_PATHS.VALIDATE_FILES)}
+              disabled={isUploading || !isComplete || !isCaptchaVerified}
+              className="bg-primary text-white px-8 py-2 rounded-full mt-4 disabled:opacity-50"
+            >
+              {isUploading
+                ? 'Enviando...'
+                : !isComplete
+                  ? 'Selecione os 2 arquivos'
+                  : !isCaptchaVerified
+                    ? 'Complete a verificação'
+                    : 'Validar arquivos'}
+            </button>
+          </div>
         </>
       )}
 
