@@ -12,7 +12,7 @@ export interface FileResponse {
   name: string;
   pre_signed_url: string;
   size: number;
-  status: string;
+  status: FileStatus;
   tags: Tag[];
   updated_at: string;
   user_id: string;
