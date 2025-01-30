@@ -1,15 +1,7 @@
 import paymentApi from '@/services/paymentApi';
 import { useQuery } from '@tanstack/react-query';
 import useWizard from './useWizard';
-
-export interface Plan {
-  id: string | number;
-  name: string;
-  amount: number;
-  interval: string;
-  installments: number;
-  trialPeriod: number;
-}
+import { Plan } from '../types';
 
 function useGetPlanos() {
   const userId = useWizard(state => state.userId);

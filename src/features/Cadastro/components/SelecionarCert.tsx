@@ -14,16 +14,9 @@ import userApi from '@/services/userApi';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { RadioGroup, RadioGroupItem } from '@radix-ui/react-radio-group';
 import { useMutation } from '@tanstack/react-query';
-import { useState, useMemo } from 'react';
-import { format, isBefore, parseISO } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-
-export interface Certificate {
-  label: string;
-  certificateData: string;
-  expirationDate: string;
-  validity: string;
-}
+import { useState } from 'react';
+import { Certificate } from '../types';
+import { useSelecionarCertificado } from '../hooks/useSelecionarCertificado';
 
 export interface SelecionarCertProps {
   id: string;
@@ -38,30 +31,8 @@ const SelecionarCert = NiceModal.create(
     const { toast } = useToast();
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
-
-    // Ordena certificados e memoriza o resultado para evitar recálculos desnecessários
-    const sortedCertificates = useMemo(() => {
-      const today = new Date();
-
-      // Função auxiliar para verificar validade do certificado
-      const isValidCertificate = (cert: Certificate) => {
-        // Converte data do formato DD/MM/YYYY para ISO
-        const expirationDate = parseISO(
-          cert.expirationDate.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$3-$2-$1')
-        );
-        return !isBefore(expirationDate, today) && cert.validity === 'VALID';
-      };
-
-      // Ordena colocando certificados válidos primeiro
-      return [...certificates].sort((a, b) => {
-        const isValidA = isValidCertificate(a);
-        const isValidB = isValidCertificate(b);
-
-        if (isValidA && !isValidB) return -1;
-        if (!isValidA && isValidB) return 1;
-        return 0;
-      });
-    }, [certificates]);
+    const { formatExpirationDate, isCertificateValid, sortCertificates } =
+      useSelecionarCertificado();
 
     const { mutate, isPending } = useMutation({
       mutationFn: async (certificate: Certificate) => {
@@ -91,22 +62,7 @@ const SelecionarCert = NiceModal.create(
       },
     });
 
-    // Formata data de DD/MM/YYYY HH:mm:ss para formato legível em pt-BR
-    const formatExpirationDate = (dateString: string) => {
-      const [date] = dateString.split(' ');
-      const [day, month, year] = date.split('/');
-      const parsedDate = new Date(Number(year), Number(month) - 1, Number(day));
-      return format(parsedDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
-    };
-
-    // Verifica se um certificado específico é válido
-    const isCertificateValid = (cert: Certificate) => {
-      const today = new Date();
-      const expirationDate = parseISO(
-        cert.expirationDate.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$3-$2-$1')
-      );
-      return !isBefore(expirationDate, today) && cert.validity === 'VALID';
-    };
+    const sortedCertificates = sortCertificates(certificates);
 
     function handleSelect() {
       mutate(selectedCertificate!);
@@ -190,3 +146,5 @@ export const showModalSelecionarCertParaCadastro = (
 ) => {
   NiceModal.show(SelecionarCert, props);
 };
+
+export default SelecionarCert;

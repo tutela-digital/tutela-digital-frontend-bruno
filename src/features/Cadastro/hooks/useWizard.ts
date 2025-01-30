@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Plan } from './useGetPlanos';
+import { Plan } from '../types';
 
 export enum Step {
   DADOS_PESSOAIS = 'dados_pessoais',

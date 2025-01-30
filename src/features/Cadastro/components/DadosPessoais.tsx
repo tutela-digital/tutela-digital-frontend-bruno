@@ -11,14 +11,15 @@ import {
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Step } from '../hooks/useWizard';
-import { dadosPessoaisFormSchema } from '../hooks/useCadastrarDadosPessoais';
+import { dadosPessoaisSchema } from '../schemas';
 
 export interface DadosPessoaisProps {
-  onSubmit: (data: z.infer<typeof dadosPessoaisFormSchema>) => void;
+  onSubmit: (data: z.infer<typeof dadosPessoaisSchema>) => void;
 }
+
 function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
-  const form = useForm<z.infer<typeof dadosPessoaisFormSchema>>({
-    resolver: zodResolver(dadosPessoaisFormSchema),
+  const form = useForm<z.infer<typeof dadosPessoaisSchema>>({
+    resolver: zodResolver(dadosPessoaisSchema),
     mode: 'onBlur', // Validação ao perder foco
     criteriaMode: 'all', // Valida todos os campos ao perder foco
   });

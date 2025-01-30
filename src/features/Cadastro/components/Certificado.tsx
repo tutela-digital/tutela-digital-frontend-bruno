@@ -1,68 +1,14 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
 import Button from '../../Login/components/Button';
-import useWizard, { Step } from '../hooks/useWizard';
-import userApi from '@/services/userApi';
-import useAuth from '../hooks/useAuth';
+import { Step } from '../hooks/useWizard';
 import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
-import { showModalInstalarExtensao } from '@/features/Login/components/InstalarExtensaoModal';
-import { showModalSelecionarCertParaCadastro } from './SelecionarCert';
+import { useCertificado } from '../hooks/useCertificado';
 
 export default function Certificado() {
-  const userId = useWizard(state => state.userId);
-  const loginTemporario = useWizard(state => state.loginTemporario);
-  const setToken = useAuth(state => state.setToken);
-  const nextStep = useWizard(state => state.gotToNextStep);
-
   const { toast } = useToast();
-  const { isLoading, data, isError } = useQuery({
-    queryKey: ['jwt-from-the-temporary-login', userId],
-    queryFn: async () => {
-      const response = await userApi.post<{
-        token: string;
-      }>('/users/temporary-login', loginTemporario);
-
-      setToken(response.data.token);
-      return response.data;
-    },
-  });
-
-  const { mutate, isPending } = useMutation({
-    mutationFn: async () => {
-      const isInstalled = await (
-        window as any
-      ).BryWebExtension?.isExtensionInstalled();
-
-      if (!isInstalled) {
-        showModalInstalarExtensao();
-        throw new Error('Extensão não instalada');
-      }
-
-      const certs = await (window as any).BryWebExtension?.listCertificates();
-      const formattedCertificates = certs.map((cert: any) => ({
-        ...cert,
-        label: cert.name,
-      }));
-
-      return formattedCertificates.filter((cert: any) => cert.label.length > 0);
-    },
-    onSuccess: res => {
-      showModalSelecionarCertParaCadastro({
-        certificates: res,
-        id: userId!,
-        onSuccess: () => nextStep(),
-        token: data?.token,
-      });
-    },
-    onError: () => {
-      toast({
-        title: 'Erro ao carregar certificado',
-        description: 'Tente novamente mais tarde',
-        variant: 'destructive',
-      });
-    },
-  });
+  const { isLoading, isError, selecionarCertificado, isPending } =
+    useCertificado();
 
   useEffect(() => {
     if (isError) {
@@ -72,7 +18,7 @@ export default function Certificado() {
         variant: 'destructive',
       });
     }
-  }, [isError]);
+  }, [isError, toast]);
 
   if (isLoading)
     return (
@@ -95,7 +41,7 @@ export default function Certificado() {
         <Button
           type="submit"
           disabled={isPending}
-          onClick={() => mutate()}
+          onClick={() => selecionarCertificado()}
           className="mt-5 mb-0 w-auto"
           title={
             isPending ? 'carregando...' : 'Acessar meu certificado digital'
