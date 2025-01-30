@@ -1,12 +1,8 @@
-import schedulingApi from '@/services/schedulingApi';
-import { useMutation, useQuery } from '@tanstack/react-query';
 import { ptBR } from 'date-fns/locale';
 import { useEffect, useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
-import useWizard, { Step } from '../hooks/useWizard';
-import useAuth from '../hooks/useAuth';
-import { format } from 'date-fns';
+import { Step } from '../hooks/useWizard';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,9 +12,9 @@ import {
   FormField,
   FormMessage,
 } from '@/shared/components/Form';
-import { useModal } from '@ebay/nice-modal-react';
 import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/hooks/use-toast';
+import { useAgendamento } from '../hooks/useAgendamento';
 
 const agendamentoSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),
@@ -26,36 +22,8 @@ const agendamentoSchema = z.object({
 
 export default function Agendamento() {
   const { toast } = useToast();
-  const token = useAuth(state => state.token);
-  const step = useWizard(state => state.step);
-  const userId = useWizard(state => state.userId);
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['agendamento'],
-    queryFn: async () => {
-      const res = await schedulingApi.get<
-        {
-          date_time_end: string;
-          date_time_init: string;
-          id: string;
-          meeting_duration_minutes: number;
-          status: string;
-        }[]
-      >('/availability', {
-        params: {
-          start_date: format(new Date(), 'dd/MM/yyyy'),
-        },
-        headers: {
-          'user-id': userId,
-          Authorization: `Bearer ${token}`,
-        },
-      });
-      return res.data;
-    },
-    enabled: step === Step.AGENDAMENTO,
-  });
-
+  const { data, isLoading, isError, agendar, isAgendando } = useAgendamento();
   const [selected, setSelected] = useState<Date>();
-
   const [time, setTime] = useState<string>();
 
   const availableDates = data
@@ -81,41 +49,11 @@ export default function Agendamento() {
           value: item.id,
         }))
         .sort((a, b) => a.label.localeCompare(b.label)),
-    [selected]
+    [selected, data]
   );
 
   const form = useForm<z.infer<typeof agendamentoSchema>>({
     resolver: zodResolver(agendamentoSchema),
-  });
-
-  const modal = useModal();
-  const { mutate: agendar, isPending: isAgendando } = useMutation({
-    mutationFn: async ({ id }: z.infer<typeof agendamentoSchema>) => {
-      const selectedItem = data?.find(item => item.id === id)!;
-      return schedulingApi.post(
-        '/scheduler',
-        {
-          user_id: userId,
-          available_dates_id: selectedItem,
-        },
-        {
-          headers: {
-            'user-id': userId,
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-    },
-    onSuccess: () => {
-      modal.hide();
-    },
-    onError: () => {
-      toast({
-        title: 'Erro ao agendar',
-        description: 'Tente novamente mais tarde',
-        variant: 'destructive',
-      });
-    },
   });
 
   useEffect(() => {
@@ -126,7 +64,7 @@ export default function Agendamento() {
         variant: 'destructive',
       });
     }
-  }, [isError]);
+  }, [isError, toast]);
 
   if (isAgendando || isLoading)
     return (

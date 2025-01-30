@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form';
 import Input from '../../Login/components/Input';
 import { z } from 'zod';
-import { pagamentoSchema } from '../hooks/usePagamento';
+import { pagamentoSchema } from '../schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Form,

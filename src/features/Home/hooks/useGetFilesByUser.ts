@@ -3,6 +3,7 @@ import filesApi from '../../../services/filesApi';
 import { Tag } from '@/features/Home/components/Tag';
 import useFilesFilters from './useFilesFilters';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
+import { FileStatus } from '../types';
 
 export interface FileResponse {
   created_at: string;
@@ -43,7 +44,13 @@ export default function useGetFilesByUser() {
         `/files/users/${user_id}?${searchParams.toString()}`
       );
 
-      return { files: data.data as FileResponse[], ...data };
+      // Garantir que os dados estão corretamente tipados
+      const files = data.data.map((file: any) => ({
+        ...file,
+        status: file.status as FileStatus,
+      }));
+
+      return { files, ...data };
     },
     staleTime: Infinity,
     enabled: !!user_id,
