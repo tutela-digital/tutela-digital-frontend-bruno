@@ -5,6 +5,7 @@ import { z } from 'zod';
 import useWizard from './useWizard';
 import { useToast } from '@/hooks/use-toast';
 import { dadosPessoaisSchema } from '../schemas';
+import { AxiosError } from 'axios';
 
 function useCadastrarDadosPessoais() {
   const modal = useModal();
@@ -38,7 +39,16 @@ function useCadastrarDadosPessoais() {
       setUserId(data.id);
       gotToNextStep();
     },
-    onError: () => {
+    onError: (error: AxiosError) => {
+      if (error instanceof AxiosError && error.response?.status === 409) {
+        toast({
+          title: 'Usuário já cadastrado',
+          description: 'Um usuário com este CPF/CNPJ já existe no sistema',
+          variant: 'destructive',
+        });
+        return;
+      }
+
       toast({
         title: 'Erro ao cadastrar dados pessoais',
         description: 'Verifique os dados e tente novamente',
