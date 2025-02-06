@@ -47,3 +47,13 @@ export interface Certificate {
   expirationDate: string;
   validity: string;
 }
+
+export interface UseTerm {
+  accepteds: Accepted[];
+  term_url: string;
+}
+
+export interface Accepted {
+  accepted_label: string;
+  accepted_type: string;
+}
