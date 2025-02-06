@@ -7,18 +7,17 @@ import {
   FormLabel,
   FormMessage,
 } from '../../../shared/components/Form';
-
 import { Button } from '@/components/ui/button';
-
+import { useState, useRef } from 'react';
 import { pdfjs } from 'react-pdf';
-import { useState, useEffect, useRef } from 'react';
-import { Document, Page } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 
 import { useTermosStore } from '../stores/useTermosStore';
 import useTermos from '../hooks/useTermos';
 import useBrowser from '../hooks/useBrowser';
+import { useScrollDetection } from '../hooks/useScrollDetection';
+import { PDFViewer } from './PDFViewer';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -29,63 +28,32 @@ interface Termo {
   name: string;
   value: boolean;
 }
+
 interface TermosProps {
   termos: Termo[];
 }
+
 export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
   const { data: termos } = useTermos();
   const { browserInfo } = useBrowser();
   const [numPages, setNumPages] = useState<number>(0);
-  const [pageNumber, setPageNumber] = useState<number>(1);
-  const [isFullyScrolled, setIsFullyScrolled] = useState(false);
   const pdfContainerRef = useRef<HTMLDivElement>(null);
+  const isFullyScrolled = useScrollDetection(pdfContainerRef);
 
   const form = useForm<TermosProps>({
     mode: 'onBlur',
     criteriaMode: 'all',
   });
 
-  const isAllChecked = () => {
-    return termos?.accepteds.every((_, index) => {
-      return form.watch(`termos.${index}.value`);
-    });
-  };
-
-  useEffect(() => {
-    const container = pdfContainerRef.current?.querySelector(
-      '.react-pdf__Document'
-    );
-    if (!container) return;
-
-    const handleScroll = (event: Event) => {
-      const element = event.target as HTMLDivElement;
-      const scrollPosition = element.scrollTop + element.clientHeight;
-      const scrollHeight = element.scrollHeight;
-
-      // Considera como rolado completamente quando chegar a 90% do documento
-      const scrollPercentage = (scrollPosition / scrollHeight) * 100;
-
-      if (scrollPercentage >= 90) {
-        setIsFullyScrolled(true);
-      }
-    };
-
-    container.addEventListener('scroll', handleScroll);
-    return () => container.removeEventListener('scroll', handleScroll);
-  }, [numPages]); // Adiciona numPages como dependência para garantir que o PDF foi carregado
-
-  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
-    setNumPages(numPages);
-  }
+  const isAllChecked = () =>
+    termos?.accepteds.every((_, index) => form.watch(`termos.${index}.value`));
 
   const { aceitarTermos } = useTermosStore();
 
   const onSubmit = () => {
-    if (!isAllChecked()) {
-      return;
-    }
+    if (!isAllChecked()) return;
 
-    const termosData = termos?.accepteds.map((term, index) => ({
+    const termosData = termos?.accepteds.map(term => ({
       browser: browserInfo?.browser || '',
       so: browserInfo?.os || '',
       latitude: browserInfo?.latitude || 0,
@@ -93,7 +61,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       checkbox_type: term.accepted_type,
     }));
 
-    aceitarTermos(termosData);
+    aceitarTermos(termosData!);
     onAccept?.();
   };
 
@@ -102,21 +70,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       <h1 className="text-2xl font-bold mb-4 text-center">Termos de Uso</h1>
 
       <div className="flex-1 mb-6 min-h-0" ref={pdfContainerRef}>
-        <Document
-          file={termos?.term_url}
-          onLoadSuccess={onDocumentLoadSuccess}
-          className="h-full overflow-y-auto w-full flex flex-col items-center"
-        >
-          {Array.from(new Array(numPages), (_, index) => (
-            <Page
-              key={`page_${index + 1}`}
-              pageNumber={index + 1}
-              width={undefined}
-              scale={1.5}
-              className="max-w-full"
-            />
-          ))}
-        </Document>
+        <PDFViewer url={termos?.term_url} onLoadSuccess={setNumPages} />
       </div>
 
       {!isFullyScrolled && (
