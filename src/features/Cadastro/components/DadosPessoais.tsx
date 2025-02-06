@@ -32,6 +32,11 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
   });
 
   const handleSubmit = (data: z.infer<typeof dadosPessoaisSchema>) => {
+    if (!termosAceitos) {
+      // Se os termos não forem aceitos, não submeta o formulário
+      return;
+    }
+
     onSubmit({ ...data, accept_use_terms: termosData });
   };
 
@@ -146,7 +151,7 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
         >
           {termosAceitos ? 'Termos aceitos ✓' : 'Ler e aceitar Termos de Uso'}
         </Button>
-        {!termosAceitos && (
+        {!termosAceitos && form.formState.isSubmitted && (
           <span className="text-sm text-red-500">
             É necessário aceitar os termos para continuar
           </span>
