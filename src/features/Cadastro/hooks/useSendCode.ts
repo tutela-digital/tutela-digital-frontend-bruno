@@ -1,7 +1,10 @@
 import userApi from '@/services/userApi';
 import { useMutation } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 
 function useSendCode(token: string) {
+  const { toast } = useToast();
+
   return useMutation({
     mutationFn: async (sendType: 'SMS' | 'EMAIL' | 'BOTH') => {
       const { data } = await userApi.post(
@@ -16,6 +19,13 @@ function useSendCode(token: string) {
       );
 
       return data;
+    },
+    onError: () => {
+      toast({
+        title: 'Erro ao enviar código',
+        description: 'Não foi possível enviar o código. Tente novamente.',
+        variant: 'destructive',
+      });
     },
   });
 }

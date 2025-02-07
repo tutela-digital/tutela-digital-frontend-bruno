@@ -9,9 +9,6 @@ import { showModalLoginTemporario } from './ModalLoginTemporario';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido').min(1, 'Email é obrigatório'),
-  termos: z.boolean().refine(val => val === true, {
-    message: 'Você precisa aceitar os termos',
-  }),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -25,14 +22,12 @@ export function LoginForm() {
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      termos: false,
       email: '',
     },
-    mode: 'onBlur', // Validação ao perder foco
-    criteriaMode: 'all', // Valida todos os campos ao perder foco
+    mode: 'onBlur',
+    criteriaMode: 'all',
   });
 
-  const termos = watch('termos');
   const email = watch('email');
 
   const onSubmit = (data: LoginFormData) => {
@@ -60,26 +55,11 @@ export function LoginForm() {
         </p>
       )}
 
-      <div className="flex items-center mb-4 mt-2">
-        <input
-          id="terms-checkbox"
-          type="checkbox"
-          className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
-          {...register('termos')}
-        />
-        <label
-          htmlFor="terms-checkbox"
-          className="ms-2 text-lg font-medium text-black"
-        >
-          Eu aceito os <strong>Termos de uso</strong>
-        </label>
-      </div>
-
       <Button
         title="Criar conta"
         type="submit"
         className="justify-center"
-        disabled={!termos || !email.length || !!errors.email?.message}
+        disabled={!email.length || !!errors.email?.message}
       />
 
       <Btn
