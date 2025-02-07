@@ -14,11 +14,13 @@ import { Step } from '../hooks/useWizard';
 import { dadosPessoaisSchema } from '../schemas';
 import { Button } from '@/components/ui/button';
 import { showModalTermos } from './ModalTermos';
-import { useTermosStore } from '../stores/useTermosStore';
+import { TermoData, useTermosStore } from '../stores/useTermosStore';
 
 export interface DadosPessoaisProps {
   onSubmit: (
-    data: z.infer<typeof dadosPessoaisSchema> & { accept_use_terms: any }
+    data: z.infer<typeof dadosPessoaisSchema> & {
+      accept_use_terms: TermoData[];
+    }
   ) => void;
 }
 
@@ -37,7 +39,7 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
       return;
     }
 
-    onSubmit({ ...data, accept_use_terms: termosData });
+    onSubmit({ ...data, accept_use_terms: termosData! });
   };
 
   return (

@@ -39,20 +39,13 @@ export function useAgendamento() {
   });
 
   const { mutate: agendar, isPending: isAgendando } = useMutation({
-    mutationFn: async ({
-      id,
-      accept_use_terms,
-    }: {
-      id: string;
-      accept_use_terms: any;
-    }) => {
+    mutationFn: async ({ id }: { id: string }) => {
       const selectedItem = data?.find(item => item.id === id);
       return schedulingApi.post(
         '/scheduler',
         {
           user_id: userId,
           available_dates_id: selectedItem,
-          accept_use_terms,
         },
         {
           headers: {

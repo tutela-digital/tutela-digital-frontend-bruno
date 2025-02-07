@@ -8,7 +8,7 @@ import {
   FormMessage,
 } from '../../../shared/components/Form';
 import { Button } from '@/components/ui/button';
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
@@ -36,7 +36,6 @@ interface TermosProps {
 export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
   const { data: termos } = useTermos();
   const { browserInfo } = useBrowser();
-  const [numPages, setNumPages] = useState<number>(0);
   const pdfContainerRef = useRef<HTMLDivElement>(null);
   const isFullyScrolled = useScrollDetection(pdfContainerRef);
 
@@ -70,7 +69,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       <h1 className="text-2xl font-bold mb-4 text-center">Termos de Uso</h1>
 
       <div className="flex-1 mb-6 min-h-0" ref={pdfContainerRef}>
-        <PDFViewer url={termos?.term_url} onLoadSuccess={setNumPages} />
+        <PDFViewer url={termos?.term_url} />
       </div>
 
       {!isFullyScrolled && (

@@ -6,6 +6,7 @@ import useWizard from './useWizard';
 import { useToast } from '@/hooks/use-toast';
 import { dadosPessoaisSchema } from '../schemas';
 import { AxiosError } from 'axios';
+import { TermoData } from '../stores/useTermosStore';
 
 function useCadastrarDadosPessoais() {
   const modal = useModal();
@@ -17,7 +18,11 @@ function useCadastrarDadosPessoais() {
     isPending: cadastrandoDadosPessoais,
     ...rest
   } = useMutation({
-    mutationFn: async (values: z.infer<typeof dadosPessoaisSchema>) => {
+    mutationFn: async (
+      values: z.infer<typeof dadosPessoaisSchema> & {
+        accept_use_terms: TermoData[];
+      }
+    ) => {
       const formattedDate = values.birth_date.split('/').reverse().join('-');
 
       const response = await userApi.post<{

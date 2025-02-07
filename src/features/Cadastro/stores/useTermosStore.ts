@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-interface TermoData {
+export interface TermoData {
   browser: string;
   so: string;
   latitude: number;

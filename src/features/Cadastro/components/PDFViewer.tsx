@@ -3,15 +3,13 @@ import { useState } from 'react';
 
 interface PDFViewerProps {
   url: string | undefined;
-  onLoadSuccess: (numPages: number) => void;
 }
 
-export const PDFViewer: React.FC<PDFViewerProps> = ({ url, onLoadSuccess }) => {
+export const PDFViewer: React.FC<PDFViewerProps> = ({ url }) => {
   const [numPages, setNumPages] = useState<number>(0);
 
   const handleLoadSuccess = ({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
-    onLoadSuccess(numPages);
   };
 
   return (
