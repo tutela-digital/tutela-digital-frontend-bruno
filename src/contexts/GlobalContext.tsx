@@ -6,6 +6,9 @@ import queryClient from '../infra/reactQueryConfig';
 import NiceModal from '@ebay/nice-modal-react';
 import { Toaster } from '@/components/ui/toaster';
 
+import 'primereact/resources/themes/lara-light-cyan/theme.css';
+import 'primeicons/primeicons.css';
+
 export default function GlobalContext(props: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
