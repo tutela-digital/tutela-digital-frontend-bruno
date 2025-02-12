@@ -1,7 +1,7 @@
 import Button from '../../Login/components/Button';
 import { Step } from '../hooks/useWizard';
 import { LoadingSpinner } from '@/components/spinner';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { useEffect } from 'react';
 import { useCertificado } from '../hooks/useCertificado';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import axios from 'axios';
 import { formatFileSize } from '../utils/fileUtils';
 

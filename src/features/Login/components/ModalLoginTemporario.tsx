@@ -22,7 +22,7 @@ import { useMutation } from '@tanstack/react-query';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
 import useWizard from '@/features/Cadastro/hooks/useWizard';
 import userApi from '@/services/userApi';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { Paths } from '@/infra/paths';
 

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import useWizard from './useWizard';
 import { useMutation } from '@tanstack/react-query';
 import paymentApi from '@/services/paymentApi';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { pagamentoSchema } from '../schemas';
 import { Pagamento } from '../types';
 

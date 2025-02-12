@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import useFilesFilters from './useFilesFilters';
 import { useCallback, useMemo, useState } from 'react';
 import useGetPreSignedUrl from './useGetPreSignedUrl';

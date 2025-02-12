@@ -3,7 +3,7 @@ import { useModal } from '@ebay/nice-modal-react';
 import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import useWizard from './useWizard';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { dadosPessoaisSchema } from '../schemas';
 import { AxiosError } from 'axios';
 import { TermoData } from '../stores/useTermosStore';

@@ -1,6 +1,6 @@
 import userApi from '@/services/userApi';
 import { useMutation } from '@tanstack/react-query';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 
 function useSendCode(token: string) {
   const { toast } = useToast();

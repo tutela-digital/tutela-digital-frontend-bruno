@@ -1,5 +1,5 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { useModal } from '@ebay/nice-modal-react';
 import schedulingApi from '@/services/schedulingApi';
 import useWizard, { Step } from './useWizard';

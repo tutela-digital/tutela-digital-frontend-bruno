@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import userApi from '@/services/userApi';
 import useAuth from './useAuth';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import useWizard from './useWizard';
 import { showModalInstalarExtensao } from '@/features/Login/components/InstalarExtensaoModal';
 import { showModalSelecionarCertParaCadastro } from '../components/SelecionarCert';

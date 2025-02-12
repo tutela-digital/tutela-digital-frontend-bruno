@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import userApi from '@/services/userApi';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { RadioGroup, RadioGroupItem } from '@radix-ui/react-radio-group';

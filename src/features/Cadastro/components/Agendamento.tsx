@@ -13,7 +13,7 @@ import {
   FormMessage,
 } from '@/shared/components/Form';
 import { LoadingSpinner } from '@/components/spinner';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { useAgendamento } from '../hooks/useAgendamento';
 
 const agendamentoSchema = z.object({
