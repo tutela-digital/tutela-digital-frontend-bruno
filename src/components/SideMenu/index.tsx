@@ -26,7 +26,7 @@ export const SideMenu = () => {
   );
 
   const menuItems = [
-    { template: () => userTemplate },
+    { template: userTemplate },
     {
       label: 'Meus arquivos',
       icon: 'pi pi-shield',
@@ -69,15 +69,14 @@ export const SideMenu = () => {
     {
       label: 'Capacidade',
       icon: 'pi pi-cloud',
-      items: [{ template: () => storageTemplate }],
+      items: [{ template: storageTemplate }],
     },
     {
-      template: () => (
+      template: (
         <div className="p-3">
           <Button
             label="Comprar mais armazenamento"
-            text
-            raised
+            outlined
             className="p-3 rounded-xl text-xs border-primary border-2 text-primary"
           />
         </div>
