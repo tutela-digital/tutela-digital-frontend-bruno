@@ -1,4 +1,6 @@
-import { FaTrash } from 'react-icons/fa';
+import { Card } from 'primereact/card';
+import { Button } from 'primereact/button';
+import { Tag } from 'primereact/tag';
 
 interface FileListProps {
   files: File[];
@@ -14,26 +16,22 @@ export const FileList: React.FC<FileListProps> = ({
   formatFileSize,
 }) => (
   <div className="flex flex-col gap-2">
-    <h3 className="font-semibold">Arquivos selecionados:</h3>
     {files.map((file, index) => (
-      <div
-        key={index}
-        className="flex items-center justify-between p-3 bg-white rounded-lg shadow"
-      >
-        <div className="flex flex-col">
-          <span className="font-medium">{file.name}</span>
-          <span className="text-sm text-gray-500">
-            {formatFileSize(file.size)}
-          </span>
+      <Card key={index}>
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-2">
+            <span className="font-medium text-gray-900">{file.name}</span>
+            <Tag severity="info" value={formatFileSize(file.size)}></Tag>
+          </div>
+          <Button
+            type="button"
+            icon="pi pi-trash"
+            className="text-red-500 hover:text-red-700"
+            disabled={isUploading}
+            onClick={() => onRemove(index)}
+          />
         </div>
-        <button
-          onClick={() => onRemove(index)}
-          className="text-red-500 hover:text-red-700"
-          disabled={isUploading}
-        >
-          <FaTrash />
-        </button>
-      </div>
+      </Card>
     ))}
   </div>
 );

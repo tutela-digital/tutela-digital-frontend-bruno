@@ -1,17 +1,14 @@
-interface HeaderProps {
-  title: string;
-  description: string;
-  subDescription?: string;
-}
-
-export const Header: React.FC<HeaderProps> = ({
-  title,
-  description,
-  subDescription,
-}) => (
-  <div className="text-center mb-6">
-    <h1 className="text-2xl font-bold text-primary mb-2">{title}</h1>
-    <p className="text-gray-600 mb-2">{description}</p>
-    {subDescription && <p className="text-gray-600">{subDescription}</p>}
+export const Header: React.FC = () => (
+  <div className="flex flex-col gap-3 p-4 text-center text-primary">
+    <h1 className="text-3xl font-semibold">Validação de Assinatura Digital</h1>
+    <p className="text-gray-600 mb-2">
+      Esta ferramenta permite verificar a autenticidade de documentos exportados
+      da plataforma Tutela Digital.
+    </p>
+    <p className="text-gray-600">
+      Para realizar a validação, você precisa enviar <b>dois arquivos</b>: o
+      documento original e o arquivo de assinatura digital (.sign) gerado pela
+      plataforma.
+    </p>
   </div>
 );
