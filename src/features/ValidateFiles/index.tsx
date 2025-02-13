@@ -1,7 +1,7 @@
 import { FileValidationDropzone } from './components/FileValidationDropzone';
 
-const ValidaArquivos = () => {
+const ValidateFiles = () => {
   return <FileValidationDropzone />;
 };
 
-export default ValidaArquivos;
+export default ValidateFiles;

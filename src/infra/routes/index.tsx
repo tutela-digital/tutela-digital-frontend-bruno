@@ -1,7 +1,7 @@
 import { createBrowserRouter, Outlet, RouteObject } from 'react-router-dom';
 import Home from '../../features/Home';
 import Login from '../../features/Login';
-import ValidaArquivos from '../../features/ValidaArquivos';
+import ValidateFiles from '../../features/ValidateFiles';
 import Layout from '../../shared/layout/Layout';
 import { PublicLayout } from '@/shared/layout/PublicLayout';
 import { Paths } from '../paths';
@@ -19,7 +19,7 @@ const publicRoutes: RouteObject[] = [
     children: [
       { index: true, element: <Login /> },
       { path: Paths.LOGIN, element: <Login /> },
-      { path: Paths.FILES_VALIDATION, element: <ValidaArquivos /> },
+      { path: Paths.FILES_VALIDATION, element: <ValidateFiles /> },
       { path: Paths.USER_MANAGEMENT, element: <GestaoUsuario /> },
     ],
   },
@@ -27,7 +27,7 @@ const publicRoutes: RouteObject[] = [
 
 const protectedRoutes: RouteObject[] = [
   {
-    path: Paths.PREFFIX,
+    path: Paths.PREFIX,
     element: createProtectedRoute(<Layout />),
     children: [
       {

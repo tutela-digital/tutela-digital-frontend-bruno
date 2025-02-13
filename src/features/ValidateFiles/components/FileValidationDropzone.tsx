@@ -40,7 +40,7 @@ export const FileValidationDropzone: React.FC = () => {
       {files.length < 2 && (
         <div
           {...getRootProps({
-            className: `flex flex-col items-center justify-center px-4 py-12 border rounded-xl w-full gap-4 border-dashed cursor-pointer 
+            className: `flex flex-col items-center justify-center px-4 py-12 border rounded w-full gap-4 border-dashed cursor-pointer 
           ${
             isUploading || isComplete
               ? 'border-gray-400 opacity-50 cursor-not-allowed'
