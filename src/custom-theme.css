@@ -1,0 +1,22 @@
+/* Branco e preto são os extremos da cor 'slate' do tailwind */
+:root {
+  --primary-color: #825b3b;
+  --white: #f8fafc;
+  --black: #020618;
+}
+
+.primary-button {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+}
+.secondary-button {
+  background-color: none;
+  color: var(--primary-color);
+  border: var(--primary-color) 2px solid;
+}
+
+input:focus,
+input:hover {
+  border: 1px solid var(--primary-color);
+}
