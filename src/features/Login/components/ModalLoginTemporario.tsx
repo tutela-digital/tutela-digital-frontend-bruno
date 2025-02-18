@@ -1,23 +1,10 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog } from 'primereact/dialog';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Form, FormField } from '@/shared/components/Form';
-import {
-  FormControl,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import Input from './Input';
-import { Button } from '@/components/ui/button';
+import { Button } from 'primereact/button';
+import { InputMask } from 'primereact/inputmask';
 import { useMutation } from '@tanstack/react-query';
 import useAuth from '@/features/Cadastro/hooks/useAuth';
 import useWizard from '@/features/Cadastro/hooks/useWizard';
@@ -25,25 +12,28 @@ import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { Paths } from '@/infra/paths';
+import { dadosPessoaisSchema } from '../../Cadastro/schemas';
 
-const formSchema = z.object({
-  cpf_cnpj: z.string({ message: 'Campo obrigatorio' }),
-  birth_date: z.string({ message: 'Campo obrigatorio' }),
+const temporaryLoginSchema = dadosPessoaisSchema.pick({
+  cpf_cnpj: true,
+  birth_date: true,
 });
 
 const ModalLoginTemporario = NiceModal.create(() => {
   const modal = useModal();
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-  });
-
   const navigate = useNavigate();
   const { toast } = useToast();
   const setLoginTemporario = useWizard(state => state.setLoginTemporario);
   const setToken = useAuth(state => state.setToken);
+
+  const form = useForm<z.infer<typeof temporaryLoginSchema>>({
+    resolver: zodResolver(temporaryLoginSchema),
+    mode: 'onBlur',
+    criteriaMode: 'all',
+  });
+
   const { mutate: createTemporaryUser, isPending } = useMutation({
-    mutationFn: async (data: z.infer<typeof formSchema>) => {
+    mutationFn: async (data: z.infer<typeof temporaryLoginSchema>) => {
       const response = await userApi.post<{
         token: string;
       }>('/users/temporary-login', data);
@@ -64,88 +54,74 @@ const ModalLoginTemporario = NiceModal.create(() => {
     },
   });
 
-  const onSubmit = (data: z.infer<typeof formSchema>) => {
+  const onSubmit = (data: z.infer<typeof temporaryLoginSchema>) => {
+    console.log('Dados do formulário:', data); // Adicione esta linha
     const formattedDate = data.birth_date.split('/').reverse().join('-');
     createTemporaryUser({ ...data, birth_date: formattedDate });
   };
 
   return (
-    <Dialog open={modal.visible} onOpenChange={modal.hide}>
-      <DialogContent className="sm:max-w-[600px] w-full">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <DialogHeader>
-              <DialogTitle>Continuar cadastro</DialogTitle>
-            </DialogHeader>
-            <div className="border-b mt-4 mb-2"> </div>
+    <Dialog
+      visible={modal.visible}
+      onHide={modal.hide}
+      header="Continuar cadastro"
+      className="w-full max-w-sm"
+    >
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="w-full flex flex-col gap-4"
+      >
+        <div className="flex flex-col gap-2">
+          <label htmlFor="cpf_cnpj" className="block text-slate-700 font-bold">
+            CPF
+          </label>
+          <InputMask
+            id="cpf_cnpj"
+            placeholder="123.456.789-10"
+            {...form.register('cpf_cnpj')}
+            className="w-full"
+            mask="999.999.999-99"
+          />
+          {form.formState.errors.cpf_cnpj && (
+            <small className="p-error">
+              {form.formState.errors.cpf_cnpj.message}
+            </small>
+          )}
+        </div>
 
-            <FormField
-              control={form.control}
-              name="cpf_cnpj"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      CPF
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="123.456.789-10"
-                        mask="999.999.999-99"
-                        type="text"
-                        className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="birth_date"
+            className="block text-slate-700 font-bold"
+          >
+            Data nascimento
+          </label>
+          <InputMask
+            id="birth_date"
+            placeholder="DD/MM/AAAA"
+            {...form.register('birth_date')}
+            className="w-full"
+            mask="99/99/9999"
+          />
+          {form.formState.errors.birth_date && (
+            <small className="p-error">
+              {form.formState.errors.birth_date.message}
+            </small>
+          )}
+        </div>
 
-            <FormField
-              control={form.control}
-              name="birth_date"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Data nascimento
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="DD/MM/AAAA"
-                        mask="99/99/9999"
-                        type="text"
-                        className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-
-            <DialogFooter>
-              <div className="flex justify-end mt-6">
-                <div>
-                  <Button
-                    type="submit"
-                    className="bg-primary text-white font-bold hover:opacity-95 hover:bg-primary rounded-3xl"
-                    disabled={isPending}
-                  >
-                    {isPending ? 'Aguarde...' : 'Confirmar'}
-                  </Button>
-                </div>
-              </div>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
+        <Button
+          type="submit"
+          label={isPending ? 'Aguarde...' : 'Confirmar'}
+          className="primary-button"
+          disabled={isPending}
+        />
+      </form>
     </Dialog>
   );
 });
-
+// eslint-disable-next-line react-refresh/only-export-components
 export const showModalLoginTemporario = () =>
   NiceModal.show(ModalLoginTemporario);
+
+export default ModalLoginTemporario;

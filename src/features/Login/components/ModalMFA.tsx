@@ -1,34 +1,29 @@
-import useSendCode from '@/features/Cadastro/hooks/useSendCode';
-import Button from './Button';
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { useEffect } from 'react';
-import useValidateMFACode from '@/features/Cadastro/hooks/useValidateMFACode';
+import { useNavigate } from 'react-router-dom';
+import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from '@/components/ui/form';
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from '@/components/ui/input-otp';
-import { useNavigate } from 'react-router-dom';
+import { Dialog } from 'primereact/dialog';
+import { Button } from 'primereact/button';
+import { InputOtp } from 'primereact/inputotp';
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import useSendCode from '@/features/Cadastro/hooks/useSendCode';
+import useValidateMFACode from '@/features/Cadastro/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
 
 const formSchema = z.object({
-  code: z.string().length(6),
+  code: z
+    .string()
+    .length(6, 'O código deve ter 6 dígitos')
+    .regex(/^\d+$/, 'Digite apenas números'),
 });
 
 const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const modal = useModal();
+  const navigate = useNavigate();
 
   const { mutate, isPending: isSendingCode } = useSendCode(token);
+
   useEffect(() => {
     mutate('SMS');
   }, [token]);
@@ -38,9 +33,9 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
     defaultValues: {
       code: '',
     },
+    mode: 'onBlur',
   });
 
-  const navigate = useNavigate();
   const { mutate: validateMFACode, isPending } = useValidateMFACode(
     token,
     (error: string) => {
@@ -59,71 +54,68 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
     validateMFACode(values.code);
   }
 
-  if (!modal.visible) return null;
-
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50">
-      <div
-        className="backdrop-blur-sm bg-black/30 absolute inset-0"
-        onClick={modal.hide}
-      ></div>
-      <div className="bg-white p-6 rounded-lg shadow-lg z-10 max-w-96">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <h2 className="text-2xl font-bold mb-4 text-center">
-              Confirme seu celular
-            </h2>
-            <p className="mb-4 text-center text-md">
-              Enviamos um código de 6 dígitos via SMS para o número{' '}
-              <span className="text-blue-600 font-bold"> (XX) 9 XXXX-XXXX</span>
-            </p>
-            <div className="flex flex-col items-center justify-center">
-              <FormField
-                control={form.control}
-                name="code"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <InputOTP maxLength={6} {...field}>
-                        <InputOTPGroup>
-                          <InputOTPSlot index={0} />
-                          <InputOTPSlot index={1} />
-                          <InputOTPSlot index={2} />
-                          <InputOTPSlot index={3} />
-                          <InputOTPSlot index={4} />
-                          <InputOTPSlot index={5} />
-                        </InputOTPGroup>
-                      </InputOTP>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+    <Dialog
+      visible={modal.visible}
+      onHide={modal.hide}
+      modal
+      className="w-full max-w-md"
+      header="Confirmação de segurança"
+    >
+      <div className="flex flex-col gap-4">
+        <p className="text-center">
+          Enviamos um código de 6 dígitos via SMS para o número{' '}
+          <span className="text-primary font-bold">(XX) 9 XXXX-XXXX</span>
+        </p>
+
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col items-center gap-4"
+        >
+          <Controller
+            name="code"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <div className="flex flex-col gap-4 items-center w-full">
+                <InputOtp
+                  {...field}
+                  length={6}
+                  integerOnly
+                  value={field.value}
+                  onChange={e => field.onChange(e.value)}
+                />
+                {fieldState.error && (
+                  <small className="p-error">{fieldState.error.message}</small>
                 )}
-              />
-            </div>
+              </div>
+            )}
+          />
+          <div className="flex flex-col gap-4">
             <Button
-              disabled={isSendingCode}
               type="button"
-              title={isSendingCode ? 'Enviando...' : 'Enviar código por e-mail'}
-              className="text-center w-auto block mx-auto mt-4 py-1 bg-white text-primary border-primary border-2"
+              label={isSendingCode ? 'Enviando...' : 'Enviar código por e-mail'}
               onClick={() => mutate('EMAIL')}
+              disabled={isSendingCode}
+              outlined
+              className="secondary-button w-80 border-2 h-12 "
             />
+
             <Button
-              disabled={isPending}
               type="submit"
-              title={
+              label={
                 isPending ? 'Validando código...' : 'Validar código de ativação'
               }
-              className="text-center w-auto block mx-auto mt-4 py-1 border-primary border-2"
+              disabled={isPending}
+              className="w-80 h-12 primary-button"
             />
-          </form>
-        </Form>
+          </div>
+        </form>
       </div>
-    </div>
+    </Dialog>
   );
 });
 
 export const showModalMFA = (props: { token: string }) => {
   NiceModal.show(ModalMFA, props);
 };
-
 export default ModalMFA;

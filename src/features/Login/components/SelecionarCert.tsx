@@ -1,22 +1,14 @@
-/* eslint-disable react-refresh/only-export-components */
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
+import { Button } from 'primereact/button';
+import { Dialog } from 'primereact/dialog';
 import userApi from '@/services/userApi';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import { RadioGroup, RadioGroupItem } from '@radix-ui/react-radio-group';
 import { useMutation } from '@tanstack/react-query';
 import { useState, useMemo } from 'react';
 import { format, isBefore, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { showModalMFA } from './ModalMFA';
+import { Fieldset } from 'primereact/fieldset';
+import { RadioButton } from 'primereact/radiobutton';
 
 export interface SelecionarCertProps {
   certificates: Certificate[];
@@ -55,20 +47,16 @@ const SelecionarCert = NiceModal.create(
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
 
-    // Ordena certificados e memoriza o resultado para evitar recálculos desnecessários
     const sortedCertificates = useMemo(() => {
       const today = new Date();
 
-      // Função auxiliar para verificar validade do certificado
       const isValidCertificate = (cert: Certificate) => {
-        // Converte data do formato DD/MM/YYYY para ISO
         const expirationDate = parseISO(
           cert.expirationDate.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$3-$2-$1')
         );
         return !isBefore(expirationDate, today) && cert.validity === 'VALID';
       };
 
-      // Ordena colocando certificados válidos primeiro
       return [...certificates].sort((a, b) => {
         const isValidA = isValidCertificate(a);
         const isValidB = isValidCertificate(b);
@@ -79,7 +67,6 @@ const SelecionarCert = NiceModal.create(
       });
     }, [certificates]);
 
-    // Mutation para validar certificado selecionado
     const { mutate, isPending } = useMutation({
       mutationFn: async (certificate: Certificate) => {
         const { certificateData } = certificate;
@@ -99,7 +86,6 @@ const SelecionarCert = NiceModal.create(
       },
     });
 
-    // Formata data de DD/MM/YYYY HH:mm:ss para formato legível em pt-BR
     const formatExpirationDate = (dateString: string) => {
       const [date] = dateString.split(' ');
       const [day, month, year] = date.split('/');
@@ -107,7 +93,6 @@ const SelecionarCert = NiceModal.create(
       return format(parsedDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
     };
 
-    // Verifica se um certificado específico é válido
     const isCertificateValid = (cert: Certificate) => {
       const today = new Date();
       const expirationDate = parseISO(
@@ -116,30 +101,38 @@ const SelecionarCert = NiceModal.create(
       return !isBefore(expirationDate, today) && cert.validity === 'VALID';
     };
 
+    const handleCertificateSelection = (cert: Certificate) => {
+      if (isCertificateValid(cert)) {
+        setSelectedCertificate(cert);
+      }
+    };
+
+    const getButton = () => (
+      <Button
+        onClick={() => selectedCertificate && mutate(selectedCertificate)}
+        disabled={!selectedCertificate || isPending}
+        label={isPending ? 'Validando certificado...' : 'Confirmar certificado'}
+        className="primary-button hover:opacity-95 disabled:opacity-50"
+      />
+    );
+
     return (
-      <Dialog open={modal.visible} onOpenChange={modal.hide}>
-        <DialogContent className="sm:max-w-[600px] w-full">
-          <DialogHeader>
-            <DialogTitle>Selecione um Certificado</DialogTitle>
-            <DialogDescription>
-              Escolha um certificado válido da lista abaixo e clique em
-              confirmar.
-            </DialogDescription>
-          </DialogHeader>
-          <RadioGroup
-            onValueChange={value =>
-              setSelectedCertificate(
-                certificates.find(cert => cert.name === value) || null
-              )
-            }
+      <Dialog
+        visible={modal.visible}
+        header="Certificados"
+        footer={getButton()}
+        onHide={modal.hide}
+      >
+        <div className="sm:max-w-[600px] w-full">
+          <Fieldset
+            legend="Escolha um certificado válido da lista abaixo e clique em
+              confirmar."
           >
             {sortedCertificates.map(cert => {
               const isValid = isCertificateValid(cert);
-
-              // Aplica classes condicionais baseadas na validade e seleção
               return (
                 <div
-                  className={`flex items-center space-x-2 p-2 rounded-md transition-colors ${
+                  className={`flex items-center h-16 px-2 rounded transition-colors ${
                     selectedCertificate?.name === cert.name
                       ? 'bg-primary/10 border border-primary'
                       : isValid
@@ -147,16 +140,28 @@ const SelecionarCert = NiceModal.create(
                         : 'bg-gray-100 opacity-50 cursor-not-allowed'
                   }`}
                   key={cert.name}
+                  onClick={() => handleCertificateSelection(cert)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyPress={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      handleCertificateSelection(cert);
+                    }
+                  }}
                 >
-                  <RadioGroupItem
-                    value={cert.name}
-                    id={cert.name}
-                    disabled={!isValid}
-                    className="text-primary border-primary cursor-pointer"
-                  />
-                  <Label
+                  <div className="sr-only">
+                    <RadioButton
+                      inputId={cert.name}
+                      name="certificate-selection"
+                      value={cert.name}
+                      disabled={!isValid}
+                      checked={selectedCertificate?.name === cert.name}
+                      onChange={() => handleCertificateSelection(cert)}
+                    />
+                  </div>
+                  <label
                     htmlFor={cert.name}
-                    className={`flex-1 ${
+                    className={`flex-1 cursor-pointer ${
                       selectedCertificate?.name === cert.name
                         ? 'font-medium text-primary'
                         : ''
@@ -167,29 +172,24 @@ const SelecionarCert = NiceModal.create(
                         {cert.name || '[CERTIFICADO SEM NOME]'}
                       </span>
                       <span className="text-sm text-gray-500">
-                        Expira em: {formatExpirationDate(cert.expirationDate)}
+                        Expira em: {formatExpirationDate(cert.expirationDate)}{' '}
                         {!isValid && ' - Certificado Inválido'}
                       </span>
                     </div>
-                  </Label>
+                  </label>
                 </div>
               );
             })}
-          </RadioGroup>
-          <DialogFooter>
-            <Button
-              onClick={() => selectedCertificate && mutate(selectedCertificate)}
-              disabled={!selectedCertificate || isPending}
-            >
-              {isPending ? 'Validando certificado...' : 'Confirmar certificado'}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
+          </Fieldset>
+        </div>
       </Dialog>
     );
   }
 );
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const showModalSelecionarCert = (props: SelecionarCertProps) => {
   NiceModal.show(SelecionarCert, props);
 };
+
+export default SelecionarCert;

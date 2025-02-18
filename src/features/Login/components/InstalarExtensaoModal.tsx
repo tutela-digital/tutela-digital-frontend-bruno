@@ -1,87 +1,121 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { useMemo } from 'react';
+import { Dialog } from 'primereact/dialog';
+import { Button } from 'primereact/button';
+import { Message } from 'primereact/message';
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
+
+const BROWSER_LINKS = {
+  chrome:
+    'https://chrome.google.com/webstore/detail/mbpaklahifpfndjiefdfjhmkefppocfm',
+  firefox:
+    'https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador',
+};
 
 const InstalarExtensaoModal = NiceModal.create(() => {
   const modal = useModal();
 
   const detectBrowser = useMemo(() => {
     const userAgent = window.navigator.userAgent.toLowerCase();
-
-    if (userAgent.includes('firefox')) {
-      return 'firefox';
-    } else if (
-      userAgent.includes('chrome') &&
-      userAgent.includes('edg') === false
-    ) {
+    if (userAgent.includes('firefox')) return 'firefox';
+    if (userAgent.includes('chrome') && !userAgent.includes('edg'))
       return 'chrome';
-    } else {
-      return 'other';
-    }
+    return 'other';
   }, []);
 
+  const renderInstructions = () => {
+    if (detectBrowser === 'other') {
+      return (
+        <Message
+          severity="warn"
+          text="Desculpe, mas seu navegador não é suportado. Por favor, use o Chrome ou o Firefox para instalar a extensão."
+          className="w-full"
+        />
+      );
+    }
+
+    const isChrome = detectBrowser === 'chrome';
+
+    return (
+      <div className="w-full">
+        <div className="space-y-4">
+          <p>
+            Siga os passos para instalar a extensão da BRy no{' '}
+            {isChrome ? 'Chrome' : 'Firefox'}:
+          </p>
+
+          <ol className="list-none flex flex-col gap-4">
+            <li className="flex items-center gap-2">
+              <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
+                1
+              </span>
+              <Button
+                label={`Clique aqui para obter a extensão do ${isChrome ? 'Chrome' : 'Firefox'}`}
+                icon="pi pi-download"
+                onClick={() =>
+                  window.open(BROWSER_LINKS[detectBrowser], '_blank')
+                }
+                link
+                className="text-slate-600 px-0 h-1"
+                iconPos="right"
+              />
+            </li>
+
+            {isChrome && (
+              <li className="flex items-center gap-2">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
+                  2
+                </span>
+                <span>
+                  Clique no botão <strong>USAR NO CHROME</strong>
+                </span>
+              </li>
+            )}
+            {!isChrome && (
+              <li className="flex items-center gap-2">
+                <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
+                  2
+                </span>
+                <span>
+                  Clique no botão <strong>ADICIONAR AO FIREFOX</strong>
+                </span>
+              </li>
+            )}
+            <li className="flex items-center gap-2">
+              <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
+                3
+              </span>
+              <span>Volte para esta página e atualize</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <Dialog open={modal.visible} onOpenChange={modal.hide}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-red-600">
-            Extensão para Assinatura Digital não instalada
-          </DialogTitle>
-          <DialogDescription>
-            {detectBrowser === 'chrome' && (
-              <div className="space-y-4 w-full max-w-md">
-                <p>Siga os passos para instalar a extensão da BRy no Chrome:</p>
-
-                <ol className="list-decimal list-inside text-left space-y-2 bg-gray-50 p-4 rounded-lg">
-                  <li>
-                    <a
-                      href="https://chrome.google.com/webstore/detail/mbpaklahifpfndjiefdfjhmkefppocfm"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline hover:text-blue-800 transition-colors"
-                    >
-                      Clique aqui para acessar a Extensão no Chrome WebStore
-                    </a>
-                  </li>
-                  <li>
-                    Clique no botão <strong>USAR NO CHROME</strong>
-                  </li>
-                  <li>Volte para esta página e atualize a página</li>
-                </ol>
-              </div>
-            )}
-
-            {detectBrowser === 'firefox' && (
-              <div className="space-y-4 w-full max-w-md">
-                <p className="text-lg">
-                  Siga os passos para instalar a extensão da BRy para Firefox:
-                </p>
-                <ol className="list-decimal list-inside text-left space-y-2 bg-gray-50 p-4 rounded-lg">
-                  <a
-                    href="https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
-                  >
-                    Instalar Extensão no Firefox
-                  </a>
-                  <li>Volte para esta página e atualize a página</li>
-                </ol>
-              </div>
-            )}
-          </DialogDescription>
-        </DialogHeader>
-      </DialogContent>
+    <Dialog
+      visible={modal.visible}
+      onHide={modal.hide}
+      header={
+        <div className="flex items-center gap-2">
+          <span className="text-xl font-bold">
+            Instale a extensão de Assinatura Digital
+          </span>
+        </div>
+      }
+      className="w-full max-w-lg"
+      modal
+      closeOnEscape
+      dismissableMask
+    >
+      {renderInstructions()}
     </Dialog>
   );
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const showModalInstalarExtensao = () => {
   NiceModal.show(InstalarExtensaoModal);
 };
+
+export default InstalarExtensaoModal;
