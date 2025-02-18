@@ -19,7 +19,7 @@ const temporaryLoginSchema = dadosPessoaisSchema.pick({
   birth_date: true,
 });
 
-const ModalLoginTemporario = NiceModal.create(() => {
+const TemporaryLoginModal = NiceModal.create(() => {
   const modal = useModal();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -121,7 +121,7 @@ const ModalLoginTemporario = NiceModal.create(() => {
   );
 });
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalLoginTemporario = () =>
-  NiceModal.show(ModalLoginTemporario);
+export const showTemporaryLoginModal = () =>
+  NiceModal.show(TemporaryLoginModal);
 
-export default ModalLoginTemporario;
+export default TemporaryLoginModal;

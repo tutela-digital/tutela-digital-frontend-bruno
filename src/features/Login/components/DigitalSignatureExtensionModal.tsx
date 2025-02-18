@@ -11,7 +11,7 @@ const BROWSER_LINKS = {
     'https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador',
 };
 
-const InstalarExtensaoModal = NiceModal.create(() => {
+const DigitalSignatureExtensionModal = NiceModal.create(() => {
   const modal = useModal();
 
   const detectBrowser = useMemo(() => {
@@ -114,8 +114,8 @@ const InstalarExtensaoModal = NiceModal.create(() => {
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalInstalarExtensao = () => {
-  NiceModal.show(InstalarExtensaoModal);
+export const showDigitalSignatureExtensionModal = () => {
+  NiceModal.show(DigitalSignatureExtensionModal);
 };
 
-export default InstalarExtensaoModal;
+export default DigitalSignatureExtensionModal;

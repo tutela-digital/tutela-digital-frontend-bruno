@@ -3,7 +3,7 @@ import userApi from '@/services/userApi';
 import useAuth from './useAuth';
 import { useToast } from '@/shared/hooks/use-toast';
 import useWizard from './useWizard';
-import { showModalInstalarExtensao } from '@/features/Login/components/InstalarExtensaoModal';
+import { showDigitalSignatureExtensionModal } from '@/features/Login/components/DigitalSignatureExtensionModal';
 import { showModalSelecionarCertParaCadastro } from '../components/SelecionarCert';
 
 export function useCertificado() {
@@ -32,7 +32,7 @@ export function useCertificado() {
       ).BryWebExtension?.isExtensionInstalled();
 
       if (!isInstalled) {
-        showModalInstalarExtensao();
+        showDigitalSignatureExtensionModal();
         throw new Error('Extensão não instalada');
       }
 

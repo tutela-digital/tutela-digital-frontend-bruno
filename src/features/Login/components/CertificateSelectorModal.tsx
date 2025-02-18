@@ -10,7 +10,7 @@ import { showModalMFA } from './ModalMFA';
 import { Fieldset } from 'primereact/fieldset';
 import { RadioButton } from 'primereact/radiobutton';
 
-export interface SelecionarCertProps {
+export interface CertificateSelectorModalProps {
   certificates: Certificate[];
 }
 
@@ -41,8 +41,8 @@ export interface Subject {
   type: string;
 }
 
-const SelecionarCert = NiceModal.create(
-  ({ certificates }: SelecionarCertProps) => {
+const CertificateSelectorModal = NiceModal.create(
+  ({ certificates }: CertificateSelectorModalProps) => {
     const modal = useModal();
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
@@ -188,8 +188,10 @@ const SelecionarCert = NiceModal.create(
 );
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalSelecionarCert = (props: SelecionarCertProps) => {
-  NiceModal.show(SelecionarCert, props);
+export const showCertificateSelectorModal = (
+  props: CertificateSelectorModalProps
+) => {
+  NiceModal.show(CertificateSelectorModal, props);
 };
 
-export default SelecionarCert;
+export default CertificateSelectorModal;

@@ -4,7 +4,7 @@ import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { showModalCadastro } from '@/features/Cadastro/components/ModalCadastro';
-import { showModalLoginTemporario } from './ModalLoginTemporario';
+import { showTemporaryLoginModal } from './TemporaryLoginModal';
 import { Divider } from 'primereact/divider';
 
 const loginSchema = z.object({
@@ -66,7 +66,7 @@ export function LoginForm() {
 
       <Button
         className="h-1 text-slate-950"
-        onClick={() => showModalLoginTemporario()}
+        onClick={() => showTemporaryLoginModal()}
         label="Já começou sua conta? Finalize aqui!"
         link
         type="button"
