@@ -1,13 +1,6 @@
 import { useForm } from 'react-hook-form';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '../../../shared/components/Form';
-import { Button } from '@/components/ui/button';
+import { Button } from 'primereact/button';
+import { Checkbox } from 'primereact/checkbox';
 import { useRef } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
@@ -73,54 +66,54 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       </div>
 
       {!isFullyScrolled && (
-        <div className="text-sm text-gray-500 text-center mb-4">
+        <div className="text-sm text-slate-500 text-center mb-4">
           Role até o final do documento para habilitar os termos
         </div>
       )}
 
-      <Form {...form}>
+      <form
+        onSubmit={e => {
+          e.preventDefault();
+          onSubmit();
+        }}
+      >
         <div className="w-fit mx-auto bg-white shadow-lg rounded-xl p-6 max-h-[30vh] overflow-y-auto">
           <div className="space-y-3">
             {termos?.accepteds.map((term, index) => (
-              <FormField
+              <div
                 key={index}
-                control={form.control}
-                name={`termos.${index}.value`}
-                render={({ field }) => (
-                  <FormItem className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors duration-200">
-                    <div className="flex items-center justify-center gap-4 w-full px-4">
-                      <FormControl>
-                        <input
-                          type="checkbox"
-                          {...{ ...field, value: undefined }}
-                          checked={field.value}
-                          onChange={e => field.onChange(e.target.checked)}
-                          disabled={!isFullyScrolled}
-                          className="w-5 h-5 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                        />
-                      </FormControl>
-                      <FormLabel className="text-gray-700 text-sm font-medium cursor-pointer m-0">
-                        {term.accepted_label}
-                      </FormLabel>
-                    </div>
-                    <FormMessage className="text-xs" />
-                  </FormItem>
-                )}
-              />
+                className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors duration-200"
+              >
+                <div className="flex items-center justify-center gap-4 w-full px-4">
+                  <Checkbox
+                    inputId={`termo-${index}`}
+                    checked={form.watch(`termos.${index}.value`)}
+                    onChange={e =>
+                      form.setValue(`termos.${index}.value`, e.checked || false)
+                    }
+                    disabled={!isFullyScrolled}
+                    className="w-5 h-5"
+                  />
+                  <label
+                    htmlFor={`termo-${index}`}
+                    className="text-slate-700 text-sm font-medium cursor-pointer m-0"
+                  >
+                    {term.accepted_label}
+                  </label>
+                </div>
+              </div>
             ))}
           </div>
           <div className="flex justify-center mt-6">
             <Button
               type="submit"
-              onClick={onSubmit}
               disabled={!isAllChecked()}
-              className="text-center w-auto block py-1 border-primary bg-primary border-2 rounded-3xl"
-            >
-              Li e aceito os termos
-            </Button>
+              className=" w-auto primary-button"
+              label="Li e aceito os termos"
+            />
           </div>
         </div>
-      </Form>
+      </form>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from 'primereact/button';
 import useWizard, { Step, steps } from '../hooks/useWizard';
 
 export interface WizardFooterProps {
@@ -15,13 +15,12 @@ export default function WizardFooter({ isLoading }: WizardFooterProps) {
   return (
     <div className="flex justify-end">
       <Button
+        label={isLoading ? 'Aguarde...' : isLast ? 'Concluir' : 'Próximo'}
         type="submit"
         form={step}
         disabled={isButtonDisabled}
-        className="text-center w-auto block py-1 border-primary bg-primary border-2 rounded-3xl"
-      >
-        {isLoading ? 'Aguarde...' : isLast ? 'Concluir' : 'Próximo'}
-      </Button>
+        className="primary-button h-12 px-8 font-semibold"
+      ></Button>
     </div>
   );
 }

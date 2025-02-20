@@ -6,15 +6,10 @@ import { Step } from '../hooks/useWizard';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormMessage,
-} from '@/shared/components/Form';
-import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/shared/hooks/use-toast';
 import { useAgendamento } from '../hooks/useAgendamento';
+import { RadioButton } from 'primereact/radiobutton';
+import { ProgressSpinner } from 'primereact/progressspinner';
 
 const agendamentoSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),
@@ -69,108 +64,94 @@ export default function Agendamento() {
   if (isAgendando || isLoading)
     return (
       <div className="flex justify-center items-center">
-        <LoadingSpinner size="large" color="accent" />
+        <ProgressSpinner />
       </div>
     );
 
   return (
-    <Form {...form}>
-      <form
-        className="w-full"
-        id={Step.AGENDAMENTO}
-        onSubmit={form.handleSubmit(val => {
-          agendar(val);
-        })}
-      >
-        <div className="flex gap-4 mt-0 justify-center w-full">
-          <FormField
-            control={form.control}
-            name="id"
-            render={({ field }) => {
-              return (
-                <FormControl>
-                  <div className="my-2 justify-center flex gap-4">
-                    <div className="flex-1">
-                      <label className="text-gray-600 font-bold">
-                        Selecione uma data
-                      </label>
-                      <DayPicker
-                        modifiers={{
-                          available: availableDates,
-                          selected,
-                        }}
-                        modifiersStyles={{
-                          available: {
-                            fontWeight: 'bold',
-                            opacity: 1,
-                          },
-                        }}
-                        onDayClick={(date, motifier) => {
-                          if (motifier.available) {
-                            setSelected(date);
-                            setTime(undefined);
-                          }
-                        }}
-                        classNames={{
-                          day: 'opacity-50',
-                          selected:
-                            'text-white bg-primary rounded-md font-bold text-white',
-                        }}
-                        className="shadow-md p-4 border-2 my-2"
-                        locale={ptBR}
-                        styles={{
-                          selected: {
-                            backgroundColor: '#825b3b',
-                            color: '#fff',
-                          },
-                        }}
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <label className="text-gray-600 font-bold">
-                        Selecione o horário
-                      </label>
-                      <div className="relative w-full">
-                        <div
-                          className="shadow-md p-4 border-2 my-2 overflow-y-auto"
-                          style={{
-                            height: 343,
+    <form
+      className="w-full"
+      id={Step.AGENDAMENTO}
+      onSubmit={form.handleSubmit(val => {
+        agendar(val);
+      })}
+    >
+      <div className="flex gap-4 mt-0 justify-center w-full">
+        <div className="my-2 justify-center flex gap-4">
+          <div className="flex-1">
+            <label className="text-gray-600 font-bold">
+              Selecione uma data
+            </label>
+            <DayPicker
+              modifiers={{
+                available: availableDates,
+                selected,
+              }}
+              modifiersStyles={{
+                available: {
+                  fontWeight: 'bold',
+                  opacity: 1,
+                },
+              }}
+              onDayClick={(date, motifier) => {
+                if (motifier.available) {
+                  setSelected(date);
+                  setTime(undefined);
+                }
+              }}
+              classNames={{
+                day: 'opacity-50',
+                selected: 'text-white bg-primary font-bold',
+              }}
+              className="shadow-md p-4 border-2 my-2"
+              locale={ptBR}
+              styles={{
+                selected: {
+                  backgroundColor: '#825b3b',
+                  color: '#fff',
+                },
+              }}
+            />
+          </div>
+          <div className="flex-1">
+            <label className="text-gray-600 font-bold">
+              Selecione o horário
+            </label>
+            <div className="relative w-full">
+              <div
+                className="shadow-md p-4 border-2 my-2 overflow-y-auto"
+                style={{
+                  height: 343,
+                }}
+              >
+                <ul className="space-y-2">
+                  {filteredTimes?.map((t, index) => (
+                    <li
+                      key={index}
+                      className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
+                    >
+                      <label className="flex items-center cursor-pointer">
+                        <RadioButton
+                          inputId={t.value}
+                          name="time"
+                          value={t.value}
+                          onChange={e => {
+                            form.setValue('id', e.value);
                           }}
-                        >
-                          <ul className="space-y-2">
-                            {filteredTimes?.map((t, index) => (
-                              <li
-                                key={index}
-                                className={`py-1 px-2 ${t.value === time ? 'bg-gray-200' : 'bg-gray-50'}`}
-                              >
-                                <label className="flex items-center cursor-pointer">
-                                  <input
-                                    type="radio"
-                                    name="time"
-                                    value={t.value}
-                                    className="form-radio text-blue-600"
-                                    onChange={e => {
-                                      field.onChange(e.target.value);
-                                    }}
-                                  />
-                                  <span className="ml-2 text-gray-700 font-semibold select-none">
-                                    {t.label}
-                                  </span>
-                                </label>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                      <FormMessage />
-                    </div>
-                  </div>
-                </FormControl>
-              );
-            }}
-          />
+                          checked={form.watch('id') === t.value}
+                        />
+                        <span className="ml-2 text-gray-700 font-semibold select-none">
+                          {t.label}
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-      </form>
-    </Form>
+      </div>
+    </form>
   );
 }

@@ -1,18 +1,12 @@
-import { useForm } from 'react-hook-form';
-import Input from '../../Login/components/Input';
+import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { pagamentoSchema } from '../schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/components/Form';
 import { Step } from '../hooks/useWizard';
-import { ScrollArea } from '@radix-ui/react-scroll-area';
+import { ScrollPanel } from 'primereact/scrollpanel';
+import { InputText } from 'primereact/inputtext';
+import { InputMask } from 'primereact/inputmask';
+import { classNames } from 'primereact/utils';
 
 export interface PagamentoProps {
   onSubmit: (data: z.infer<typeof pagamentoSchema>) => void;
@@ -26,356 +20,454 @@ export default function Pagamento({ onSubmit }: PagamentoProps) {
   });
 
   return (
-    <ScrollArea className="max-h-[70vh] h-full overflow-y-scroll">
-      <Form {...form}>
-        <form
-          id={Step.PAGAMENTO}
-          className="my-10 w-2/4 mx-auto"
-          onSubmit={form.handleSubmit(val => {
-            onSubmit(val);
-          })}
-        >
-          <FormField
-            control={form.control}
-            name="cardNumber"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    Número do cartão
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      mask="9999-9999-9999-9999"
-                      placeholder="1234-5678-9876-5432"
-                      type="text"
-                      className="mb-0 shadow-none w-full rounded-xl mt-0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
-          />
-
-          <FormField
-            control={form.control}
-            name="holder"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1 mt-4">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    Nome impresso no cartão
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Ex: RODOLFO D. RAMOS"
-                      type="text"
-                      className="mb-0 shadow-none w-full rounded-xl mt-0 uppercase placeholder:normal-case"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
-          />
-
-          <div className="flex gap-4 mt-4">
-            <FormField
+    <ScrollPanel className="max-h-[70vh] h-full overflow-y-scroll">
+      <form
+        id={Step.PAGAMENTO}
+        className="my-10 w-2/4 mx-auto"
+        onSubmit={form.handleSubmit(onSubmit)}
+      >
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="cardNumber"
+              className="text-slate-600 font-bold text-base"
+            >
+              Número do cartão
+            </label>
+            <Controller
+              name="cardNumber"
               control={form.control}
-              name="expirationDate"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Data de validade
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        mask="99/9999"
-                        placeholder="12/2032"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0 uppercase"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-
-            <FormField
-              control={form.control}
-              name="securityCode"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      CVV
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        mask="999"
-                        placeholder="Ex: 999"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
+              render={({ field, fieldState }) => (
+                <>
+                  <InputMask
+                    id={field.name}
+                    mask="9999-9999-9999-9999"
+                    placeholder="1234-5678-9876-5432"
+                    className={classNames('w-full ', {
+                      'p-invalid': fieldState.error,
+                    })}
+                    {...field}
+                  />
+                  {fieldState.error && (
+                    <small className="text-red-500">
+                      {fieldState.error.message}
+                    </small>
+                  )}
+                </>
+              )}
             />
           </div>
 
-          <div className="flex gap-4 mt-4">
-            <FormField
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="holder"
+              className="text-slate-600 font-bold text-base"
+            >
+              Nome impresso no cartão
+            </label>
+            <Controller
+              name="holder"
               control={form.control}
-              name="cpf"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      CPF
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        mask="999.999.999-99"
-                        placeholder="1234.5678.9876-54"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Celular (WhatsApp)
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        mask="(99) 9 9999-9999"
-                        placeholder="(99) 9 9999-9999"
-                        type="text"
-                        className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
+              render={({ field, fieldState }) => (
+                <>
+                  <InputText
+                    id={field.name}
+                    placeholder="Ex: RODOLFO D. RAMOS"
+                    className={classNames(
+                      'w-full  uppercase placeholder:normal-case',
+                      {
+                        'p-invalid': fieldState.error,
+                      }
+                    )}
+                    {...field}
+                  />
+                  {fieldState.error && (
+                    <small className="text-red-500">
+                      {fieldState.error.message}
+                    </small>
+                  )}
+                </>
+              )}
             />
           </div>
 
-          <div className="mt-4">
-            <FormField
-              control={form.control}
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="expirationDate"
+                className="text-slate-600 font-bold text-base"
+              >
+                Data de validade
+              </label>
+              <Controller
+                name="expirationDate"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputMask
+                      id={field.name}
+                      mask="99/9999"
+                      placeholder="12/2032"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="securityCode"
+                className="text-slate-600 font-bold text-base"
+              >
+                CVV
+              </label>
+              <Controller
+                name="securityCode"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputMask
+                      id={field.name}
+                      mask="999"
+                      placeholder="Ex: 999"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="cpf"
+                className="text-slate-600 font-bold text-base"
+              >
+                CPF
+              </label>
+              <Controller
+                name="cpf"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputMask
+                      id={field.name}
+                      mask="999.999.999-99"
+                      placeholder="123.456.789-10"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="phone"
+                className="text-slate-600 font-bold text-base"
+              >
+                Celular (WhatsApp)
+              </label>
+              <Controller
+                name="phone"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputMask
+                      id={field.name}
+                      mask="(99) 9 9999-9999"
+                      placeholder="(99) 9 9999-9999"
+                      className={classNames('w-full  lowercase', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="email"
+              className="text-slate-600 font-bold text-base"
+            >
+              E-mail
+            </label>
+            <Controller
               name="email"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      E-mail
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="ex: rodolfo@tutela.com.br"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <>
+                  <InputText
+                    id={field.name}
+                    placeholder="ex: rodolfo@tutela.com.br"
+                    className={classNames('w-full ', {
+                      'p-invalid': fieldState.error,
+                    })}
+                    {...field}
+                  />
+                  {fieldState.error && (
+                    <small className="text-red-500">
+                      {fieldState.error.message}
+                    </small>
+                  )}
+                </>
+              )}
             />
           </div>
 
-          <div className="mt-4">
-            <FormField
-              control={form.control}
+          {/* Address Fields */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="address.street"
+              className="text-slate-600 font-bold text-base"
+            >
+              Endereço
+            </label>
+            <Controller
               name="address.street"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Endereço
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: Rua do limoeiro, 123"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-          </div>
-          <div className="flex gap-4 mt-4">
-            <FormField
               control={form.control}
-              name="address.number"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Número
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: 123"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-
-            <FormField
-              control={form.control}
-              name="address.complement"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Complemento
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: Apto 123"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-          </div>
-          <div className="flex gap-4 mt-4">
-            <FormField
-              control={form.control}
-              name="address.zipCode"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      CEP
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        mask="99999-999"
-                        placeholder="12345-678"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
-
-            <FormField
-              control={form.control}
-              name="address.city"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Cidade
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: São Paulo"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
+              render={({ field, fieldState }) => (
+                <>
+                  <InputText
+                    id={field.name}
+                    placeholder="Ex: Rua do limoeiro, 123"
+                    className={classNames('w-full ', {
+                      'p-invalid': fieldState.error,
+                    })}
+                    {...field}
+                  />
+                  {fieldState.error && (
+                    <small className="text-red-500">
+                      {fieldState.error.message}
+                    </small>
+                  )}
+                </>
+              )}
             />
           </div>
 
-          <div className="flex gap-4 mt-4">
-            <FormField
-              control={form.control}
-              name="address.state"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      Estado
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: SP"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.number"
+                className="text-slate-600 font-bold text-base"
+              >
+                Número
+              </label>
+              <Controller
+                name="address.number"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputText
+                      id={field.name}
+                      placeholder="Ex: 123"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
 
-            <FormField
-              control={form.control}
-              name="address.country"
-              render={({ field }) => {
-                return (
-                  <FormItem className="flex-1">
-                    <FormLabel className="text-gray-600 font-bold text-base">
-                      País
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: Brasil"
-                        type="text"
-                        className="mb-0 shadow-none w-full rounded-xl mt-0"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                );
-              }}
-            />
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.complement"
+                className="text-slate-600 font-bold text-base"
+              >
+                Complemento
+              </label>
+              <Controller
+                name="address.complement"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputText
+                      id={field.name}
+                      placeholder="Ex: Apto 123"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
           </div>
-        </form>
-      </Form>
-    </ScrollArea>
+
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.zipCode"
+                className="text-slate-600 font-bold text-base"
+              >
+                CEP
+              </label>
+              <Controller
+                name="address.zipCode"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputMask
+                      id={field.name}
+                      mask="99999-999"
+                      placeholder="12345-678"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.city"
+                className="text-slate-600 font-bold text-base"
+              >
+                Cidade
+              </label>
+              <Controller
+                name="address.city"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputText
+                      id={field.name}
+                      placeholder="Ex: São Paulo"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-between">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.state"
+                className="text-slate-600 font-bold text-base"
+              >
+                Estado
+              </label>
+              <Controller
+                name="address.state"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputText
+                      id={field.name}
+                      placeholder="Ex: SP"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="address.country"
+                className="text-slate-600 font-bold text-base"
+              >
+                País
+              </label>
+              <Controller
+                name="address.country"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <>
+                    <InputText
+                      id={field.name}
+                      placeholder="Ex: Brasil"
+                      className={classNames('w-full ', {
+                        'p-invalid': fieldState.error,
+                      })}
+                      {...field}
+                    />
+                    {fieldState.error && (
+                      <small className="text-red-500">
+                        {fieldState.error.message}
+                      </small>
+                    )}
+                  </>
+                )}
+              />
+            </div>
+          </div>
+        </div>
+      </form>
+    </ScrollPanel>
   );
 }

@@ -1,4 +1,4 @@
-import Button from '../../Login/components/Button';
+import { Button } from 'primereact/button';
 import { Step } from '../hooks/useWizard';
 import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/shared/hooks/use-toast';
@@ -34,18 +34,18 @@ export default function Certificado() {
         e.preventDefault();
       }}
     >
-      <div className="my-10 flex items-center flex-col justify-center min-h-72">
+      <div className="py-10 flex items-center flex-col justify-center min-h-72 gap-5">
         <h1 className="text-2xl font-semibold w-5/12 text-center">
           Víncular o certificado digital com a conta para autenticação
         </h1>
         <Button
           type="submit"
-          disabled={isPending}
-          onClick={() => selecionarCertificado()}
-          className="mt-5 mb-0 w-auto"
-          title={
+          label={
             isPending ? 'carregando...' : 'Acessar meu certificado digital'
           }
+          disabled={isPending}
+          onClick={() => selecionarCertificado()}
+          className="primary-button h-12"
         />
       </div>
     </form>

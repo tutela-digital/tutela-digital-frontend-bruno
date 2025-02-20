@@ -1,18 +1,12 @@
 import { useForm } from 'react-hook-form';
-import Input from '../../Login/components/Input';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '../../../shared/components/Form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Step } from '../hooks/useWizard';
 import { dadosPessoaisSchema } from '../schemas';
-import { Button } from '@/components/ui/button';
+import { Button } from 'primereact/button';
+import { InputText } from 'primereact/inputtext';
+import { InputMask } from 'primereact/inputmask';
+import { classNames } from 'primereact/utils';
 import { showModalTermos } from './ModalTermos';
 import { TermoData, useTermosStore } from '../stores/useTermosStore';
 
@@ -29,130 +23,117 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
 
   const form = useForm<z.infer<typeof dadosPessoaisSchema>>({
     resolver: zodResolver(dadosPessoaisSchema),
-    mode: 'onBlur', // Validação ao perder foco
-    criteriaMode: 'all', // Valida todos os campos ao perder foco
+    mode: 'onBlur',
+    criteriaMode: 'all',
   });
 
   const handleSubmit = (data: z.infer<typeof dadosPessoaisSchema>) => {
     if (!termosAceitos) {
-      // Se os termos não forem aceitos, não submeta o formulário
       return;
     }
 
     onSubmit({ ...data, accept_use_terms: termosData! });
   };
 
+  const getFormErrorClass = (fieldName: string) => {
+    return classNames({
+      'p-invalid':
+        form.formState.errors[fieldName as keyof typeof form.formState.errors],
+    });
+  };
+
   return (
     <>
-      <Form {...form}>
-        <form
-          id={Step.DADOS_PESSOAIS}
-          className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
-          onSubmit={form.handleSubmit(handleSubmit)}
-        >
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    Nome
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Nome completo"
-                      type="text"
-                      className="mb-0 shadow-none w-full rounded-xl mt-0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
+      <form
+        id={Step.DADOS_PESSOAIS}
+        className="my-10 w-5/6 mx-auto grid grid-cols-2 gap-4"
+        onSubmit={form.handleSubmit(handleSubmit)}
+      >
+        <div className="flex flex-col gap-2">
+          <label htmlFor="name" className="text-slate-600 font-bold text-base">
+            Nome
+          </label>
+          <InputText
+            id="name"
+            placeholder="Nome completo"
+            className={classNames('w-full', getFormErrorClass('name'))}
+            {...form.register('name')}
           />
+          {form.formState.errors.name && (
+            <small className="text-red-500">
+              {form.formState.errors.name.message}
+            </small>
+          )}
+        </div>
 
-          <FormField
-            control={form.control}
-            name="cpf_cnpj"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    CPF
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="123.456.789-10"
-                      mask="999.999.999-99"
-                      type="text"
-                      className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="cpf_cnpj"
+            className="text-slate-600 font-bold text-base"
+          >
+            CPF
+          </label>
+          <InputMask
+            id="cpf_cnpj"
+            mask="999.999.999-99"
+            placeholder="123.456.789-10"
+            className={classNames('w-full', getFormErrorClass('cpf_cnpj'))}
+            {...form.register('cpf_cnpj')}
           />
+          {form.formState.errors.cpf_cnpj && (
+            <small className="text-red-500">
+              {form.formState.errors.cpf_cnpj.message}
+            </small>
+          )}
+        </div>
 
-          <FormField
-            control={form.control}
-            name="phone"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    Celular (WhatsApp)
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      mask="(99) 9 9999-9999"
-                      placeholder="(99) 9 9999-9999"
-                      type="text"
-                      className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="phone" className="text-slate-600 font-bold text-base">
+            Celular (WhatsApp)
+          </label>
+          <InputMask
+            id="phone"
+            mask="(99) 9 9999-9999"
+            placeholder="(99) 9 9999-9999"
+            className={classNames('w-full', getFormErrorClass('phone'))}
+            {...form.register('phone')}
           />
+          {form.formState.errors.phone && (
+            <small className="text-red-500">
+              {form.formState.errors.phone.message}
+            </small>
+          )}
+        </div>
 
-          <FormField
-            control={form.control}
-            name="birth_date"
-            render={({ field }) => {
-              return (
-                <FormItem className="flex-1">
-                  <FormLabel className="text-gray-600 font-bold text-base">
-                    Data nascimento
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="DD/MM/AAAA"
-                      mask="99/99/9999"
-                      type="text"
-                      className="mb-0 lowercase shadow-none w-full rounded-xl mt-0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              );
-            }}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="birth_date"
+            className="text-slate-600 font-bold text-base"
+          >
+            Data nascimento
+          </label>
+          <InputMask
+            id="birth_date"
+            mask="99/99/9999"
+            placeholder="DD/MM/AAAA"
+            className={classNames('w-full', getFormErrorClass('birth_date'))}
+            {...form.register('birth_date')}
           />
-        </form>
-      </Form>
+          {form.formState.errors.birth_date && (
+            <small className="text-red-500">
+              {form.formState.errors.birth_date.message}
+            </small>
+          )}
+        </div>
+      </form>
       <div className="flex flex-col items-center gap-2">
         <Button
           onClick={() => showModalTermos()}
-          className="text-center w-auto block py-1 border-primary bg-primary border-2 rounded-3xl"
-        >
-          {termosAceitos ? 'Termos aceitos ✓' : 'Ler e aceitar Termos de Uso'}
-        </Button>
+          className={classNames('primary-button h-12 px-8')}
+          label={
+            termosAceitos ? 'Termos aceitos ✓' : 'Ler e aceitar Termos de Uso'
+          }
+        />
         {!termosAceitos && form.formState.isSubmitted && (
           <span className="text-sm text-red-500">
             É necessário aceitar os termos para continuar
