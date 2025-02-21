@@ -1,21 +1,18 @@
-import React, { useCallback } from 'react';
+import { useCallback, memo } from 'react';
+import { Dropdown } from 'primereact/dropdown';
 
-export const CertificateSelect = React.memo<{
+export const CertificateSelect = memo<{
   certificates: DigitalCertificate[];
   onSelectCertificate?: (certificado: DigitalCertificate) => void;
   selectedCertificate: DigitalCertificate;
 }>(({ certificates, onSelectCertificate, selectedCertificate }) => {
   const handleCertificateChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => {
-      const certificateId = event.target.value;
-      onSelectCertificate?.(
-        certificates.find(
-          (cert: DigitalCertificate) => cert.certId === certificateId
-        ) as DigitalCertificate
-      );
+    (event: { value: DigitalCertificate }) => {
+      onSelectCertificate?.(event.value);
     },
-    [certificates, onSelectCertificate]
+    [onSelectCertificate]
   );
+
   return (
     <div className="w-full space-y-2">
       <b className="block text-center mx-auto">
@@ -23,34 +20,15 @@ export const CertificateSelect = React.memo<{
         do seu arquivo
       </b>
 
-      <select
+      <Dropdown
         id="certificate-select"
-        value={selectedCertificate?.certId || ''}
+        value={selectedCertificate}
         onChange={handleCertificateChange}
-        className="
-            block 
-            w-full 
-            px-3 
-            py-2 
-            border 
-            border-gray-300 
-            rounded-md 
-            shadow-sm 
-            focus:outline-none 
-            focus:ring-indigo-500 
-            focus:border-indigo-500 
-            sm:text-sm
-          "
-      >
-        <option value="" disabled>
-          Escolha um certificado
-        </option>
-        {certificates.map((cert, index) => (
-          <option key={index} value={cert.certId}>
-            {cert.label}
-          </option>
-        ))}
-      </select>
+        options={certificates}
+        optionLabel="label"
+        placeholder="Escolha um certificado"
+        className="w-full"
+      />
     </div>
   );
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDropzone } from 'react-dropzone';
-import { FaCloudUploadAlt } from 'react-icons/fa';
+import { Button } from 'primereact/button';
 
 export const DropzoneContent = React.memo<{
   selectedTags: string[];
@@ -16,26 +16,21 @@ export const DropzoneContent = React.memo<{
   return (
     <div
       {...getRootProps({
-        className: `flex flex-col items-center justify-center px-4 py-12 mb-8 border rounded-xl w-full gap-4 border-dashed cursor-pointer ${
-          isDisabled
-            ? 'border-gray-400 opacity-50 cursor-not-allowed'
-            : 'border-gray-400'
-        }`,
+        className: `flex flex-col items-center justify-center px-4 py-12 mb-8 border rounded w-full gap-4 border-dashed cursor-pointer ${isDisabled ? 'border-gray-400 opacity-50 cursor-not-allowed' : 'border-gray-400 hover:border-primary'}`,
       })}
     >
       <input {...getInputProps()} disabled={isDisabled} />
-      <FaCloudUploadAlt
-        className={`w-12 h-12 ${isDisabled ? 'text-gray-400' : 'text-primary'}`}
+      <i
+        className={`pi pi-cloud-upload text-4xl ${isDisabled ? 'text-gray-400' : 'text-primary'}`}
       />
-      <div className="flex flex-col items-center justify-center gap-2">
+      <div className="flex flex-col items-center justify-center gap-4">
         <span>Arraste e solte os arquivos aqui</span>
-        <button
-          className="bg-primary text-white px-8 py-2 rounded-full"
+        <Button
+          label="Selecionar arquivo"
           disabled={isDisabled}
+          className="primary-button"
           style={{ opacity: isDisabled ? 0.5 : 1 }}
-        >
-          Selecionar arquivo
-        </button>
+        />
       </div>
     </div>
   );

@@ -1,5 +1,4 @@
-import { FaDownload, FaSpinner } from 'react-icons/fa';
-import Button from '../../Login/components/Button';
+import { Button } from 'primereact/button';
 
 interface DownloadButtonProps {
   onDownload: () => void;
@@ -11,10 +10,10 @@ export function DownloadButton({ onDownload, isPending }: DownloadButtonProps) {
     <div className="flex items-center justify-center mt-2">
       <Button
         onClick={onDownload}
-        title={isPending ? 'Solicitando...' : 'Solicitar download'}
-        Icon={isPending ? FaSpinner : FaDownload}
+        label={isPending ? 'Solicitando...' : 'Solicitar download'}
+        icon={isPending ? 'pi pi-spinner pi-spin' : 'pi pi-download'}
         disabled={isPending}
-        className="py-2 w-auto"
+        className="primary-button"
       />
     </div>
   );

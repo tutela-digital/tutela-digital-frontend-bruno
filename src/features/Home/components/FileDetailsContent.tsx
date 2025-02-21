@@ -1,6 +1,8 @@
+import { Divider } from 'primereact/divider';
 import { FileResponse } from '../hooks/useGetFilesByUser';
 import { formatFileSize } from '../utils/fileHelpers';
 import { getStatusText } from '../utils/fileHelpers';
+import { Tag } from 'primereact/tag';
 
 interface FileDetailsContentProps {
   arquivo: FileResponse;
@@ -16,10 +18,10 @@ export function FileDetailsContent({
   return (
     <div className="py-2">
       <h2 className="text-lg font-bold mb-2">Detalhes do Arquivo - {fileId}</h2>
-      <div className="border-b border-gray-300 mb-4" />
-      <div className="space-y-2 font-bold text-gray-600">
+      <Divider />
+      <div className="flex flex-col gap-2 text-gray-600">
         <div>
-          <span>Nome: </span>
+          <span className="font-bold">Nome: </span>
           <span>{arquivo.name}</span>
         </div>
         <div>
@@ -37,20 +39,18 @@ export function FileDetailsContent({
           <span>{formattedDate}</span>
         </div>
       </div>
-      <div className="border-t border-gray-300 mt-4" />
+      <Divider />
 
-      <span className="font-bold">Tags</span>
-      <div className="flex flex-wrap gap-2 mt-2">
-        {arquivo.tags?.map(tag => (
-          <div
-            key={tag.id}
-            className="px-2 py-1 rounded-sm bg-primary text-white"
-          >
-            {tag.name}
-          </div>
-        ))}
+      <div className="flex items-center gap-2">
+        <span className="font-bold">Tags: </span>
+        <div className="flex flex-wrap gap-2">
+          {arquivo.tags?.map(tag => (
+            <Tag key={tag.id} className="bg-primary text-white">
+              {tag.name}
+            </Tag>
+          ))}
+        </div>
       </div>
-      <div className="border-t border-gray-300 mt-4" />
     </div>
   );
 }

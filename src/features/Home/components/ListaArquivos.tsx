@@ -3,15 +3,10 @@ import useGetFilesByUser, {
 } from '@/features/Home/hooks/useGetFilesByUser';
 import ArquivoCard from './ArquivoCard';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from '@/components/ui/pagination';
-import { Skeleton } from '../../../components/ui/skeleton';
+import { Dropdown } from 'primereact/dropdown';
+import { Paginator } from 'primereact/paginator';
+import { Panel } from 'primereact/panel';
+import { ProgressSpinner } from 'primereact/progressspinner';
 
 function ListaArquivos({
   files,
@@ -21,32 +16,19 @@ function ListaArquivos({
   isLoading: boolean;
 }) {
   return (
-    <div className="bg-white shadow-md w-4/5 mx-auto p-4 flex flex-col gap-2 mb-5">
-      <span>Meus arquivos</span>
-      <ArquivoFilter />
+    <Panel
+      headerTemplate={<FilesHeader />}
+      footer={<Paginacao />}
+      className="shadow-md w-4/5 mx-auto flex flex-col"
+    >
       {isLoading ? (
-        <div className="relative">
-          <div className="flex flex-wrap gap-2">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <Skeleton
-                key={i}
-                className="flex flex-col gap-2 rounded-sm shadow-sm basis-[calc(25%-0.5rem)] h-72"
-              />
-            ))}
-          </div>
-
-          <div className="absolute inset-0 bg-white/70 z-10 flex flex-col items-center justify-center">
-            <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-            <span className="text-lg font-semibold mt-4">
-              Carregando arquivos
-            </span>
-          </div>
+        <div className="h-80 w-full flex items-center justify-center">
+          <ProgressSpinner></ProgressSpinner>
         </div>
       ) : (
         <ArquivoList files={files} />
       )}
-      {!isLoading && <Paginacao />}
-    </div>
+    </Panel>
   );
 }
 
@@ -55,25 +37,25 @@ export default ListaArquivos;
 //Filtro
 function ArquivoFilter() {
   const { sortBy, setSortByFilter } = useFilesFilters();
+  const sortOptions = [
+    { label: 'Ordenar por', value: 'id' },
+    { label: 'Nome', value: 'name' },
+    { label: 'Data de criação', value: 'createdAt' },
+  ];
 
   return (
-    <div className="w-full flex p-2 bg-slate-100 border-b-2">
-      <select
-        value={sortBy}
-        onChange={e => setSortByFilter(e.target.value)}
-        className="w-auto p-2 border border-gray-300 rounded-md bg-white text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-      >
-        <option value={'id'}>Ordenar por</option>
-        <option value="name">Nome</option>
-        <option value="createdAt">Data de criação</option>
-      </select>
-    </div>
+    <Dropdown
+      value={sortBy}
+      onChange={e => setSortByFilter(e.value)}
+      options={sortOptions}
+      className="w-auto"
+    />
   );
 }
 //Lista de arquivos
 function ArquivoList({ files }: { files: FileResponse[] }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex h-fit flex-wrap gap-2 justify-around">
       {files.map((file, i) => (
         <ArquivoCard key={i} arquivo={file} />
       ))}
@@ -86,39 +68,29 @@ function Paginacao() {
   const { data } = useGetFilesByUser();
   const { pageNumber, setPageNumberFilter } = useFilesFilters();
   const totalPages = data?.totalPages;
-  const handlePreviousPage = () => {
-    if (pageNumber > 1) {
-      setPageNumberFilter(pageNumber - 1);
-    }
-  };
-  const handleNextPage = () => {
-    if (pageNumber < totalPages) {
-      setPageNumberFilter(pageNumber + 1);
-    }
-  };
 
   if (!totalPages) return null;
 
+  const onPageChange = (event: { page: number }) => {
+    setPageNumberFilter(event.page + 1);
+  };
+
   return (
-    <Pagination className="cursor-pointer">
-      <PaginationContent>
-        <PaginationItem className="cursor-pointer">
-          <PaginationPrevious onClick={handlePreviousPage} />
-        </PaginationItem>
-        {[...Array(totalPages)].map((_, index) => (
-          <PaginationItem key={index}>
-            <PaginationLink
-              onClick={() => setPageNumberFilter(index + 1)}
-              isActive={pageNumber === index + 1}
-            >
-              {index + 1}
-            </PaginationLink>
-          </PaginationItem>
-        ))}
-        <PaginationItem className="cursor-pointer">
-          <PaginationNext onClick={handleNextPage} />
-        </PaginationItem>
-      </PaginationContent>
-    </Pagination>
+    <Paginator
+      first={(pageNumber - 1) * 8}
+      rows={8}
+      totalRecords={totalPages * 8}
+      onPageChange={onPageChange}
+      className="flex justify-center"
+    />
+  );
+}
+
+function FilesHeader() {
+  return (
+    <div className=" bg-slate-50 flex justify-between items-center p-4 border">
+      <h2 className="text-lg font-semibold">Meus Arquivos</h2>
+      {ArquivoFilter()}
+    </div>
   );
 }
