@@ -19,7 +19,7 @@ function ListaArquivos({
     <Panel
       headerTemplate={<FilesHeader />}
       footer={<Paginacao />}
-      className="shadow-md w-4/5 mx-auto flex flex-col"
+      className="shadow-md w-4/5 mx-auto flex flex-col max-w-[1296px]"
     >
       {isLoading ? (
         <div className="h-80 w-full flex items-center justify-center">
@@ -55,7 +55,7 @@ function ArquivoFilter() {
 //Lista de arquivos
 function ArquivoList({ files }: { files: FileResponse[] }) {
   return (
-    <div className="flex h-fit flex-wrap gap-y-4 justify-around">
+    <div className="flex h-fit flex-wrap gap-4 justify-center">
       {files.map((file, i) => (
         <ArquivoCard key={i} arquivo={file} />
       ))}
