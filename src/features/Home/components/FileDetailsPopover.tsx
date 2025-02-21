@@ -22,12 +22,12 @@ export function FileDetailsPopover({ arquivo }: FileDetailsPopoverProps) {
   const op = useRef<OverlayPanel>(null);
 
   return (
-    <div>
+    <div className="flex justify-center">
       <Button
         label="Ver detalhes"
         icon="pi pi-eye"
         className="primary-button"
-        onClick={(e) => op.current?.toggle(e)}
+        onClick={e => op.current?.toggle(e)}
       />
 
       <OverlayPanel ref={op} className="w-96">

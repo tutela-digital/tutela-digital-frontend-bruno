@@ -55,7 +55,7 @@ function ArquivoFilter() {
 //Lista de arquivos
 function ArquivoList({ files }: { files: FileResponse[] }) {
   return (
-    <div className="flex h-fit flex-wrap gap-2 justify-around">
+    <div className="flex h-fit flex-wrap gap-y-4 justify-around">
       {files.map((file, i) => (
         <ArquivoCard key={i} arquivo={file} />
       ))}

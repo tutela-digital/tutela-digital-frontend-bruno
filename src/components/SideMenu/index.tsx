@@ -86,7 +86,7 @@ export const SideMenu = () => {
 
   return (
     <div className="shadow-md h-full">
-      <Menu model={menuItems} className="w-fit" />
+      <Menu model={menuItems} className="w-64" />
     </div>
   );
 };
