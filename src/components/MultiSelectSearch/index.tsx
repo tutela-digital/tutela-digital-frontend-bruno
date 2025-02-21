@@ -11,7 +11,7 @@ export const MultiSelectSearch = () => {
   const { setTagIdsFilter } = useFilesFilters();
 
   return (
-    <div className="flex gap-2 w-full max-w-2xl">
+    <div className="flex justify-around w-full max-w-2xl">
       <MultiSelect
         value={selectedItems}
         options={tags?.tags || []}
@@ -21,14 +21,14 @@ export const MultiSelectSearch = () => {
         placeholder={
           isLoading ? 'Buscando tags...' : 'Buscar documentos por tags'
         }
-        className="w-full"
+        className="w-4/5"
         disabled={isLoading || !tags?.tags?.length}
       />
       <Button
-        icon="pi pi-search"
+        label="Buscar"
         onClick={() => setTagIdsFilter(selectedItems.map(item => item.id))}
         className="secondary-button bg-white"
-        aria-label="Search"
+        aria-label="Buscar Tags"
       />
     </div>
   );
