@@ -1,14 +1,14 @@
 import useGetFilesByUser, {
   FileResponse,
 } from '@/features/Home/hooks/useGetFilesByUser';
-import ArquivoCard from './ArquivoCard';
+import FileCard from './FileCard';
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
 import { Dropdown } from 'primereact/dropdown';
 import { Paginator } from 'primereact/paginator';
 import { Panel } from 'primereact/panel';
 import { ProgressSpinner } from 'primereact/progressspinner';
 
-function ListaArquivos({
+function FilesList({
   files,
   isLoading,
 }: {
@@ -18,7 +18,7 @@ function ListaArquivos({
   return (
     <Panel
       headerTemplate={<FilesHeader />}
-      footer={<Paginacao />}
+      footer={<Pagination />}
       className="shadow-md w-4/5 mx-auto flex flex-col max-w-[1296px]"
     >
       {isLoading ? (
@@ -26,16 +26,16 @@ function ListaArquivos({
           <ProgressSpinner></ProgressSpinner>
         </div>
       ) : (
-        <ArquivoList files={files} />
+        <FileList files={files} />
       )}
     </Panel>
   );
 }
 
-export default ListaArquivos;
+export default FilesList;
 
 //Filtro
-function ArquivoFilter() {
+function FileFilter() {
   const { sortBy, setSortByFilter } = useFilesFilters();
   const sortOptions = [
     { label: 'Ordenar por', value: 'id' },
@@ -53,18 +53,18 @@ function ArquivoFilter() {
   );
 }
 //Lista de arquivos
-function ArquivoList({ files }: { files: FileResponse[] }) {
+function FileList({ files }: { files: FileResponse[] }) {
   return (
     <div className="flex h-fit flex-wrap gap-4 justify-center">
       {files.map((file, i) => (
-        <ArquivoCard key={i} arquivo={file} />
+        <FileCard key={i} file={file} />
       ))}
     </div>
   );
 }
 
 //Componente de paginação
-function Paginacao() {
+function Pagination() {
   const { data } = useGetFilesByUser();
   const { pageNumber, setPageNumberFilter } = useFilesFilters();
   const totalPages = data?.totalPages;
@@ -90,7 +90,7 @@ function FilesHeader() {
   return (
     <div className=" bg-slate-50 flex justify-between items-center p-4 border">
       <h2 className="text-lg font-semibold">Meus Arquivos</h2>
-      {ArquivoFilter()}
+      {FileFilter()}
     </div>
   );
 }

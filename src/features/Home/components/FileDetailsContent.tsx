@@ -5,13 +5,13 @@ import { getStatusText } from '../utils/fileHelpers';
 import { Tag } from 'primereact/tag';
 
 interface FileDetailsContentProps {
-  arquivo: FileResponse;
+  file: FileResponse;
   fileId: string;
   formattedDate: string;
 }
 
 export function FileDetailsContent({
-  arquivo,
+  file,
   fileId,
   formattedDate,
 }: FileDetailsContentProps) {
@@ -22,16 +22,16 @@ export function FileDetailsContent({
       <div className="flex flex-col gap-2 text-gray-600">
         <div>
           <span className="font-bold">Nome: </span>
-          <span>{arquivo.name}</span>
+          <span>{file.name}</span>
         </div>
         <div>
           <span className="font-bold">Tamanho: </span>
-          <span>{formatFileSize(arquivo.size)}</span>
+          <span>{formatFileSize(file.size)}</span>
         </div>
         <div>
           <span className="font-bold">Status: </span>
           <span className="font-bold text-blue-600">
-            {getStatusText(arquivo.status)}
+            {getStatusText(file.status)}
           </span>
         </div>
         <div>
@@ -44,7 +44,7 @@ export function FileDetailsContent({
       <div className="flex items-center gap-2">
         <span className="font-bold">Tags: </span>
         <div className="flex flex-wrap gap-2">
-          {arquivo.tags?.map(tag => (
+          {file.tags?.map(tag => (
             <Tag key={tag.id} className="bg-primary text-white">
               {tag.name}
             </Tag>

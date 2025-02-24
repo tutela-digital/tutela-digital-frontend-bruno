@@ -15,8 +15,8 @@ interface FileDetailsPopoverProps {
 }
 
 export function FileDetailsPopover({ arquivo }: FileDetailsPopoverProps) {
-  const { mutate: solicitarDownload, isPending } = useRequestDownload();
-  const isProcessado = getStatusText(arquivo.status) === 'Arquivo processado';
+  const { mutate: requestDownload, isPending } = useRequestDownload();
+  const isProcessed = getStatusText(arquivo.status) === 'Arquivo processado';
   const formattedDate = format(parseISO(arquivo.created_at), 'dd/MM/yyyy');
   const fileId = arquivo.id.slice(-10);
   const op = useRef<OverlayPanel>(null);
@@ -33,14 +33,14 @@ export function FileDetailsPopover({ arquivo }: FileDetailsPopoverProps) {
       <OverlayPanel ref={op} className="w-96">
         <ScrollPanel className="h-full">
           <FileDetailsContent
-            arquivo={arquivo}
+            file={arquivo}
             fileId={fileId}
             formattedDate={formattedDate}
           />
 
-          {isProcessado && (
+          {isProcessed && (
             <DownloadButton
-              onDownload={() => solicitarDownload(arquivo.id)}
+              onDownload={() => requestDownload(arquivo.id)}
               isPending={isPending}
             />
           )}

@@ -1,8 +1,8 @@
 import DropzonePage from '@/features/Home/components/DropzonePage';
 import { FileResponse } from '../hooks/useGetFilesByUser';
-import ListaArquivos from '@/features/Home/components/ListaArquivos';
+import FilesList from '@/features/Home/components/FilesList';
 
-function Listagem({
+function Listing({
   files,
   isLoading,
 }: {
@@ -11,9 +11,9 @@ function Listagem({
 }) {
   return (
     <DropzonePage>
-      <ListaArquivos files={files} isLoading={isLoading} />
+      <FilesList files={files} isLoading={isLoading} />
     </DropzonePage>
   );
 }
 
-export default Listagem;
+export default Listing;

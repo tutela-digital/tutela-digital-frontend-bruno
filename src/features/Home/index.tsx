@@ -1,6 +1,6 @@
 import Dropzone from '@/features/Home/components/Dropzone';
 import useGetFilesByUser from './hooks/useGetFilesByUser';
-import Listagem from './components/Listagem';
+import Listing from './components/Listing';
 
 export default function Home() {
   const { data, isLoading } = useGetFilesByUser();
@@ -15,5 +15,5 @@ export default function Home() {
     );
   }
 
-  return <Listagem files={data?.files ?? []} isLoading={isLoading} />;
+  return <Listing files={data?.files ?? []} isLoading={isLoading} />;
 }
