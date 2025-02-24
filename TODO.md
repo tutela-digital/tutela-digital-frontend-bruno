@@ -15,4 +15,6 @@
 - /src/features/Login/components/CertificateSelectorModal.tsx(+complementos)
 - /src/features/Cadastro/components/SelecionarCert.tsx(+complementos)
 
+## Revisar pastas /src/components e /src/shared
 
+Ambas as pastas tem componentes customizados que podem ter sido substituidos por componentes do primereact.
