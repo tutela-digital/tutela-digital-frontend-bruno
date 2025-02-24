@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { showModalCadastro } from '@/features/Cadastro/components/ModalCadastro';
+import { showModalRegister } from '@/features/Register/components/ModalRegister';
 import { showTemporaryLoginModal } from './TemporaryLoginModal';
 import { Divider } from 'primereact/divider';
 
@@ -31,7 +31,7 @@ export function LoginForm() {
   const email = watch('email');
 
   const onSubmit = (data: LoginFormData) => {
-    showModalCadastro({ email: data.email });
+    showModalRegister({ email: data.email });
   };
 
   return (

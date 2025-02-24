@@ -7,8 +7,8 @@ import { Dialog } from 'primereact/dialog';
 import { Button } from 'primereact/button';
 import { InputOtp } from 'primereact/inputotp';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import useSendCode from '@/features/Cadastro/hooks/useSendCode';
-import useValidateMFACode from '@/features/Cadastro/hooks/useValidateMFACode';
+import useSendCode from '@/features/Register/hooks/useSendCode';
+import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
 
 const formSchema = z.object({

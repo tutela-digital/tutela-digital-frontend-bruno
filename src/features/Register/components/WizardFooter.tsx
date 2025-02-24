@@ -6,11 +6,11 @@ export interface WizardFooterProps {
 }
 
 export default function WizardFooter({ isLoading }: WizardFooterProps) {
-  const { step, planoId } = useWizard();
+  const { step, planId: planoId } = useWizard();
 
   const isLast = steps.find(s => s.value === step)?.id === 5;
-  const isPlanoStep = step === Step.PLANO;
-  const isButtonDisabled = isLoading || (isPlanoStep && !planoId);
+  const isPlanStep = step === Step.PLANO;
+  const isButtonDisabled = isLoading || (isPlanStep && !planoId);
 
   return (
     <div className="flex justify-end">

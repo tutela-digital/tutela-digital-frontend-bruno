@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Step } from '../hooks/useWizard';
-import DadosPessoais from './DadosPessoais';
-import Plano from './Plano';
-import Agendamento from './Agendamento';
-import Certificado from './Certificado';
-import Pagamento from './Pagamento';
+import PersonalData from './PersonalData';
+import Plano from './Plan';
+import Scheduling from './Scheduling';
+import Certificate from './Certificate';
+import Payment from './Payment';
 import WizardFooter from './WizardFooter';
-import useCadastrarDadosPessoais from '../hooks/useCadastrarDadosPessoais';
-import { usePagamento } from '../hooks/usePagamento';
+import useRegisterPersonalData from '../hooks/useRegisterPersonalData';
+import { usePayment } from '../hooks/usePayment';
 
 export default function WizardContent({ step }: { step: Step }) {
   const [fadeStep, setFadeStep] = useState(step);
@@ -25,12 +25,12 @@ export default function WizardContent({ step }: { step: Step }) {
     }
   }, [step, fadeStep]);
 
-  const { cadastrarDadosPessoais, cadastrandoDadosPessoais } =
-    useCadastrarDadosPessoais();
+  const { registerPersonalData, registeringPersonalData } =
+    useRegisterPersonalData();
 
-  const { isPagando, pagar } = usePagamento();
+  const { isPaying, pay } = usePayment();
 
-  const isLoading = cadastrandoDadosPessoais || isPagando;
+  const isLoading = registeringPersonalData || isPaying;
 
   return (
     <div>
@@ -43,7 +43,7 @@ export default function WizardContent({ step }: { step: Step }) {
           <div
             className={`${fadeStep === Step.DADOS_PESSOAIS ? '' : 'hidden'} min-h-72`}
           >
-            <DadosPessoais onSubmit={cadastrarDadosPessoais} />
+            <PersonalData onSubmit={registerPersonalData} />
           </div>
           <div
             className={`${fadeStep === Step.PLANO ? '' : 'hidden'} min-h-72`}
@@ -53,17 +53,17 @@ export default function WizardContent({ step }: { step: Step }) {
           <div
             className={`${fadeStep === Step.PAGAMENTO ? '' : 'hidden'} min-h-72`}
           >
-            <Pagamento onSubmit={pagar} />
+            <Payment onSubmit={pay} />
           </div>
           <div
             className={`${fadeStep === Step.CERTIFICADO ? '' : 'hidden'} min-h-72`}
           >
-            {fadeStep === Step.CERTIFICADO ? <Certificado /> : null}
+            {fadeStep === Step.CERTIFICADO ? <Certificate /> : null}
           </div>
           <div
             className={`${fadeStep === Step.AGENDAMENTO ? '' : 'hidden'} min-h-72`}
           >
-            <Agendamento />
+            <Scheduling />
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { format, isBefore, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Certificate } from '../types';
 
-export function useSelecionarCertificado() {
+export function useSelectCertificate() {
   const formatExpirationDate = (dateString: string) => {
     const [date] = dateString.split(' ');
     const [day, month, year] = date.split('/');

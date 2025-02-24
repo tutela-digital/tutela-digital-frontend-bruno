@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useState } from 'react';
 import useCreateTag from '../hooks/useCreateTag';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
 import { Chip } from 'primereact/chip';

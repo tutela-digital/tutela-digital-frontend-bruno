@@ -1,6 +1,6 @@
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
-import { pagamentoSchema } from '../schemas';
+import { paymentSchema } from '../schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Step } from '../hooks/useWizard';
 import { ScrollPanel } from 'primereact/scrollpanel';
@@ -8,13 +8,13 @@ import { InputText } from 'primereact/inputtext';
 import { InputMask } from 'primereact/inputmask';
 import { classNames } from 'primereact/utils';
 
-export interface PagamentoProps {
-  onSubmit: (data: z.infer<typeof pagamentoSchema>) => void;
+export interface PaymentProps {
+  onSubmit: (data: z.infer<typeof paymentSchema>) => void;
 }
 
-export default function Pagamento({ onSubmit }: PagamentoProps) {
-  const form = useForm<z.infer<typeof pagamentoSchema>>({
-    resolver: zodResolver(pagamentoSchema),
+export default function Payment({ onSubmit }: PaymentProps) {
+  const form = useForm<z.infer<typeof paymentSchema>>({
+    resolver: zodResolver(paymentSchema),
     mode: 'onBlur',
     criteriaMode: 'all',
   });

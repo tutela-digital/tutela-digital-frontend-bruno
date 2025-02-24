@@ -2,37 +2,37 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Step } from '../hooks/useWizard';
-import { dadosPessoaisSchema } from '../schemas';
+import { personalDataSchema } from '../schemas';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { InputMask } from 'primereact/inputmask';
 import { classNames } from 'primereact/utils';
-import { showModalTermos } from './ModalTermos';
-import { TermoData, useTermosStore } from '../stores/useTermosStore';
+import { showModalTerms } from './ModalTerms';
+import { TermsData, useTermsStore } from '../stores/useTermsStore';
 
-export interface DadosPessoaisProps {
+export interface PersonalDataProps {
   onSubmit: (
-    data: z.infer<typeof dadosPessoaisSchema> & {
-      accept_use_terms: TermoData[];
+    data: z.infer<typeof personalDataSchema> & {
+      accept_use_terms: TermsData[];
     }
   ) => void;
 }
 
-function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
-  const { termosAceitos, termosData } = useTermosStore();
+function PersonalData({ onSubmit }: PersonalDataProps) {
+  const { termsAccepted, termsData } = useTermsStore();
 
-  const form = useForm<z.infer<typeof dadosPessoaisSchema>>({
-    resolver: zodResolver(dadosPessoaisSchema),
+  const form = useForm<z.infer<typeof personalDataSchema>>({
+    resolver: zodResolver(personalDataSchema),
     mode: 'onBlur',
     criteriaMode: 'all',
   });
 
-  const handleSubmit = (data: z.infer<typeof dadosPessoaisSchema>) => {
-    if (!termosAceitos) {
+  const handleSubmit = (data: z.infer<typeof personalDataSchema>) => {
+    if (!termsAccepted) {
       return;
     }
 
-    onSubmit({ ...data, accept_use_terms: termosData! });
+    onSubmit({ ...data, accept_use_terms: termsData! });
   };
 
   const getFormErrorClass = (fieldName: string) => {
@@ -128,13 +128,13 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
       </form>
       <div className="flex flex-col items-center gap-2">
         <Button
-          onClick={() => showModalTermos()}
+          onClick={() => showModalTerms()}
           className={classNames('primary-button h-12 px-8')}
           label={
-            termosAceitos ? 'Termos aceitos ✓' : 'Ler e aceitar Termos de Uso'
+            termsAccepted ? 'Termos aceitos ✓' : 'Ler e aceitar Termos de Uso'
           }
         />
-        {!termosAceitos && form.formState.isSubmitted && (
+        {!termsAccepted && form.formState.isSubmitted && (
           <span className="text-sm text-red-500">
             É necessário aceitar os termos para continuar
           </span>
@@ -144,4 +144,4 @@ function DadosPessoais({ onSubmit }: DadosPessoaisProps) {
   );
 }
 
-export default DadosPessoais;
+export default PersonalData;

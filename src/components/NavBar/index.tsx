@@ -1,4 +1,4 @@
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import { Paths } from '@/infra/paths';
 import { Button } from 'primereact/button';
 import { Menubar } from 'primereact/menubar';

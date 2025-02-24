@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
 import useGetTagsByUser from '../hooks/useGetTagsByUser';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import { DropzoneContent } from './DropzoneContent';
 import { CertificateSelect } from './CertificateSelect';
 import { useCertificates } from '../hooks/useCertificates';

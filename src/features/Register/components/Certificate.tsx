@@ -3,12 +3,11 @@ import { Step } from '../hooks/useWizard';
 import { LoadingSpinner } from '@/components/spinner';
 import { useToast } from '@/shared/hooks/use-toast';
 import { useEffect } from 'react';
-import { useCertificado } from '../hooks/useCertificado';
+import { useCertificate } from '../hooks/useCertificate';
 
-export default function Certificado() {
+export default function Certificate() {
   const { toast } = useToast();
-  const { isLoading, isError, selecionarCertificado, isPending } =
-    useCertificado();
+  const { isLoading, isError, selectCertificate, isPending } = useCertificate();
 
   useEffect(() => {
     if (isError) {
@@ -44,7 +43,7 @@ export default function Certificado() {
             isPending ? 'carregando...' : 'Acessar meu certificado digital'
           }
           disabled={isPending}
-          onClick={() => selecionarCertificado()}
+          onClick={() => selectCertificate()}
           className="primary-button h-12"
         />
       </div>

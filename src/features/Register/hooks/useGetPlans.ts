@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import useWizard from './useWizard';
 import { Plan } from '../types';
 
-function useGetPlanos() {
+function useGetPlans() {
   const userId = useWizard(state => state.userId);
 
   return useQuery({
@@ -21,4 +21,4 @@ function useGetPlanos() {
   });
 }
 
-export default useGetPlanos;
+export default useGetPlans;

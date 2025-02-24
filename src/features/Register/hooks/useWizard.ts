@@ -53,17 +53,17 @@ interface State {
   userId?: string;
   setUserId: (userId: string) => void;
 
-  planoId?: string | number;
-  setPlanoId: (planoId: string | number) => void;
+  planId?: string | number;
+  setPlanId: (planoId: string | number) => void;
 
-  plano?: Plan;
-  setPlano: (plano: Plan) => void;
+  plan?: Plan;
+  setPlan: (plano: Plan) => void;
 
-  loginTemporario?: {
+  temporaryLogin?: {
     cpf_cnpj: string;
     birth_date: string;
   };
-  setLoginTemporario: (loginTemporario: {
+  setTemporaryLogin: (temporaryLogin: {
     cpf_cnpj: string;
     birth_date: string;
   }) => void;
@@ -89,11 +89,11 @@ const useWizard = create<State>((set, get) => ({
 
   setUserId: userId => set({ userId }),
 
-  setPlanoId: planoId => set({ planoId }),
+  setPlanId: planId => set({ planId: planId }),
 
-  setPlano: plano => set({ plano }),
+  setPlan: plan => set({ plan: plan }),
 
-  setLoginTemporario: loginTemporario => set({ loginTemporario }),
+  setTemporaryLogin: temporaryLogin => set({ temporaryLogin: temporaryLogin }),
 }));
 
 export default useWizard;

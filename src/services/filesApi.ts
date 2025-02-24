@@ -1,4 +1,4 @@
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import axios from 'axios';
 
 const filesApi = axios.create({

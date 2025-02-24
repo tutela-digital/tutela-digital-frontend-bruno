@@ -3,20 +3,20 @@ import useWizard from './useWizard';
 import { useMutation } from '@tanstack/react-query';
 import paymentApi from '@/services/paymentApi';
 import { useToast } from '@/shared/hooks/use-toast';
-import { pagamentoSchema } from '../schemas';
-import { Pagamento } from '../types';
+import { paymentSchema } from '../schemas';
+import { Payment } from '../types';
 
-export function usePagamento() {
+export function usePayment() {
   const { toast } = useToast();
-  const { gotToNextStep, userId, plano } = useWizard();
+  const { gotToNextStep, userId, plan: plan } = useWizard();
 
   const {
-    isPending: isPagando,
-    mutate: pagar,
+    isPending: isPaying,
+    mutate: pay,
     ...rest
   } = useMutation({
-    mutationFn: async (values: z.infer<typeof pagamentoSchema>) => {
-      const payload: Pagamento = {
+    mutationFn: async (values: z.infer<typeof paymentSchema>) => {
+      const payload: Payment = {
         creditCard: {
           cardNumber: values.cardNumber.replace(/\D/g, ''),
           holder: values.holder.toUpperCase(),
@@ -36,7 +36,7 @@ export function usePagamento() {
           phone: values.phone,
           userId: userId!,
         },
-        plan: { ...plano!, amount: Math.trunc(plano!.amount * 100) },
+        plan: { ...plan!, amount: Math.trunc(plan!.amount * 100) },
       };
 
       const response = await paymentApi.post('/payments/start', payload, {
@@ -61,8 +61,8 @@ export function usePagamento() {
   });
 
   return {
-    isPagando,
-    pagar,
+    isPaying: isPaying,
+    pay: pay,
     ...rest,
   };
 }

@@ -6,8 +6,8 @@ import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 
-import { useTermosStore } from '../stores/useTermosStore';
-import useTermos from '../hooks/useTermos';
+import { useTermsStore } from '../stores/useTermsStore';
+import useTerms from '../hooks/useTerms';
 import useBrowser from '../hooks/useBrowser';
 import { useScrollDetection } from '../hooks/useScrollDetection';
 import { PDFViewer } from './PDFViewer';
@@ -17,35 +17,35 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
-interface Termo {
+interface Term {
   name: string;
   value: boolean;
 }
 
-interface TermosProps {
-  termos: Termo[];
+interface TermsProps {
+  termos: Term[];
 }
 
-export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
-  const { data: termos } = useTermos();
+export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
+  const { data: terms } = useTerms();
   const { browserInfo } = useBrowser();
   const pdfContainerRef = useRef<HTMLDivElement>(null);
   const isFullyScrolled = useScrollDetection(pdfContainerRef);
 
-  const form = useForm<TermosProps>({
+  const form = useForm<TermsProps>({
     mode: 'onBlur',
     criteriaMode: 'all',
   });
 
   const isAllChecked = () =>
-    termos?.accepteds.every((_, index) => form.watch(`termos.${index}.value`));
+    terms?.accepteds.every((_, index) => form.watch(`termos.${index}.value`));
 
-  const { aceitarTermos } = useTermosStore();
+  const { acceptTerms } = useTermsStore();
 
   const onSubmit = () => {
     if (!isAllChecked()) return;
 
-    const termosData = termos?.accepteds.map(term => ({
+    const termsData = terms?.accepteds.map(term => ({
       browser: browserInfo?.browser || '',
       so: browserInfo?.os || '',
       latitude: browserInfo?.latitude || 0,
@@ -53,7 +53,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       checkbox_type: term.accepted_type,
     }));
 
-    aceitarTermos(termosData!);
+    acceptTerms(termsData!);
     onAccept?.();
   };
 
@@ -62,7 +62,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       <h1 className="text-2xl font-bold mb-4 text-center">Termos de Uso</h1>
 
       <div className="flex-1 mb-6 min-h-0" ref={pdfContainerRef}>
-        <PDFViewer url={termos?.term_url} />
+        <PDFViewer url={terms?.term_url} />
       </div>
 
       {!isFullyScrolled && (
@@ -79,7 +79,7 @@ export const Termos = ({ onAccept }: { onAccept?: () => void }) => {
       >
         <div className="w-fit mx-auto bg-white shadow-lg rounded-xl p-6 max-h-[30vh] overflow-y-auto">
           <div className="space-y-3">
-            {termos?.accepteds.map((term, index) => (
+            {terms?.accepteds.map((term, index) => (
               <div
                 key={index}
                 className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors duration-200"

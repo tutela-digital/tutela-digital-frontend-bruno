@@ -36,7 +36,7 @@ export const addressSchema = z.object({
 });
 
 // Dados Pessoais Schema
-export const dadosPessoaisSchema = z.object({
+export const personalDataSchema = z.object({
   name: z
     .string({ required_error: 'Nome é obrigatório' })
     .min(3, 'Nome deve ter no mínimo 3 caracteres')
@@ -70,7 +70,7 @@ export const dadosPessoaisSchema = z.object({
 });
 
 // Pagamento Schema
-export const pagamentoSchema = z.object({
+export const paymentSchema = z.object({
   cardNumber: z
     .string({ required_error: 'Número do cartão é obrigatório' })
     .regex(CARD_NUMBER_REGEX, 'Número do cartão inválido 1')

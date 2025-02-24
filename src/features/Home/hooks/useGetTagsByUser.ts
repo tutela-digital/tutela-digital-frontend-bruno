@@ -1,7 +1,7 @@
 import { Endpoints } from '@/services/endpoints';
 import filesApi from '../../../services/filesApi';
 import { useQuery } from '@tanstack/react-query';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 
 export default function useGetTagsByUser() {
   const user_id = useAuth(state => state.user_id) as string;

@@ -1,10 +1,10 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
 import Portal from '../../../shared/components/Portal';
-import { Termos } from './Termos';
+import { Terms } from './Terms';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const ModalTermos = NiceModal.create(() => {
+const ModalTerms = NiceModal.create(() => {
   const modal = useModal();
 
   const handleAccept = () => {
@@ -21,7 +21,7 @@ const ModalTermos = NiceModal.create(() => {
           onClick={modal.hide}
         ></div>
         <div className="bg-white p-6 rounded-lg shadow-lg z-10 w-full max-w-6xl">
-          <Termos onAccept={handleAccept} />
+          <Terms onAccept={handleAccept} />
         </div>
       </div>
     </Portal>
@@ -29,6 +29,6 @@ const ModalTermos = NiceModal.create(() => {
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalTermos = () => NiceModal.show(ModalTermos);
+export const showModalTerms = () => NiceModal.show(ModalTerms);
 
-export default ModalTermos;
+export default ModalTerms;

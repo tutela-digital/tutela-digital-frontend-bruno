@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { Paths } from '../paths';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 
 export function ProtectedRoute({ children }: { children: JSX.Element }) {
   const token = useAuth(state => state.token);

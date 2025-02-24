@@ -6,7 +6,7 @@ import useWizard, { Step } from './useWizard';
 import useAuth from './useAuth';
 import { format } from 'date-fns';
 
-export function useAgendamento() {
+export function useScheduling() {
   const { toast } = useToast();
   const token = useAuth(state => state.token);
   const step = useWizard(state => state.step);
@@ -38,7 +38,7 @@ export function useAgendamento() {
     enabled: step === Step.AGENDAMENTO,
   });
 
-  const { mutate: agendar, isPending: isAgendando } = useMutation({
+  const { mutate: schedule, isPending: isByScheduling } = useMutation({
     mutationFn: async ({ id }: { id: string }) => {
       const selectedItem = data?.find(item => item.id === id);
       return schedulingApi.post(
@@ -71,7 +71,7 @@ export function useAgendamento() {
     data,
     isLoading,
     isError,
-    agendar,
-    isAgendando,
+    schedule,
+    isByScheduling,
   };
 }

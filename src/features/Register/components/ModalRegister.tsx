@@ -4,12 +4,12 @@ import WizardContent from './WizardContent';
 import WizardMenu from './WizardMenu';
 import Portal from '../../../shared/components/Portal';
 
-export interface ModalCadastroProps {
+export interface ModalRegisterProps {
   email: string;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const ModalCadastro = NiceModal.create((_: ModalCadastroProps) => {
+const ModalRegister = NiceModal.create((_: ModalRegisterProps) => {
   const { step } = useWizard();
 
   const modal = useModal();
@@ -36,7 +36,7 @@ const ModalCadastro = NiceModal.create((_: ModalCadastroProps) => {
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalCadastro = (props: ModalCadastroProps) =>
-  NiceModal.show(ModalCadastro, props);
+export const showModalRegister = (props: ModalRegisterProps) =>
+  NiceModal.show(ModalRegister, props);
 
-export default ModalCadastro;
+export default ModalRegister;

@@ -7,17 +7,18 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useToast } from '@/shared/hooks/use-toast';
-import { useAgendamento } from '../hooks/useAgendamento';
+import { useScheduling } from '../hooks/useScheduling';
 import { RadioButton } from 'primereact/radiobutton';
 import { ProgressSpinner } from 'primereact/progressspinner';
 
-const agendamentoSchema = z.object({
+const schedulingSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),
 });
 
-export default function Agendamento() {
+export default function Scheduling() {
   const { toast } = useToast();
-  const { data, isLoading, isError, agendar, isAgendando } = useAgendamento();
+  const { data, isLoading, isError, schedule, isByScheduling } =
+    useScheduling();
   const [selected, setSelected] = useState<Date>();
   const [time, setTime] = useState<string>();
 
@@ -47,8 +48,8 @@ export default function Agendamento() {
     [selected, data]
   );
 
-  const form = useForm<z.infer<typeof agendamentoSchema>>({
-    resolver: zodResolver(agendamentoSchema),
+  const form = useForm<z.infer<typeof schedulingSchema>>({
+    resolver: zodResolver(schedulingSchema),
   });
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function Agendamento() {
     }
   }, [isError, toast]);
 
-  if (isAgendando || isLoading)
+  if (isByScheduling || isLoading)
     return (
       <div className="flex justify-center items-center">
         <ProgressSpinner />
@@ -73,7 +74,7 @@ export default function Agendamento() {
       className="w-full"
       id={Step.AGENDAMENTO}
       onSubmit={form.handleSubmit(val => {
-        agendar(val);
+        schedule(val);
       })}
     >
       <div className="flex gap-4 mt-0 justify-center w-full">

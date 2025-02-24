@@ -4,11 +4,11 @@ import useAuth from './useAuth';
 import { useToast } from '@/shared/hooks/use-toast';
 import useWizard from './useWizard';
 import { showDigitalSignatureExtensionModal } from '@/features/Login/components/DigitalSignatureExtensionModal';
-import { showModalSelecionarCertParaCadastro } from '../components/SelecionarCert';
+import { showModalSelecionarCertParaCadastro as showModalSelectCertificateForRegistration } from '../components/SelectCertificate';
 
-export function useCertificado() {
+export function useCertificate() {
   const userId = useWizard(state => state.userId);
-  const loginTemporario = useWizard(state => state.loginTemporario);
+  const temporaryLogin = useWizard(state => state.temporaryLogin);
   const setToken = useAuth(state => state.setToken);
   const nextStep = useWizard(state => state.gotToNextStep);
   const { toast } = useToast();
@@ -18,14 +18,14 @@ export function useCertificado() {
     queryFn: async () => {
       const response = await userApi.post<{
         token: string;
-      }>('/users/temporary-login', loginTemporario);
+      }>('/users/temporary-login', temporaryLogin);
 
       setToken(response.data.token);
       return response.data;
     },
   });
 
-  const { mutate: selecionarCertificado, isPending } = useMutation({
+  const { mutate: selectCertificate, isPending } = useMutation({
     mutationFn: async () => {
       const isInstalled = await (
         window as any
@@ -45,7 +45,7 @@ export function useCertificado() {
       return formattedCertificates.filter((cert: any) => cert.label.length > 0);
     },
     onSuccess: res => {
-      showModalSelecionarCertParaCadastro({
+      showModalSelectCertificateForRegistration({
         certificates: res,
         id: userId!,
         onSuccess: () => nextStep(),
@@ -64,7 +64,7 @@ export function useCertificado() {
   return {
     isLoading,
     isError,
-    selecionarCertificado,
+    selectCertificate,
     isPending,
   };
 }

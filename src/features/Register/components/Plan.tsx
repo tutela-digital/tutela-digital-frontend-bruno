@@ -1,4 +1,4 @@
-import useGetPlanos from '../hooks/useGetPlanos';
+import useGetPlans from '../hooks/useGetPlans';
 import useWizard, { Step } from '../hooks/useWizard';
 import { Button } from 'primereact/button';
 import { useToast } from '@/shared/hooks/use-toast';
@@ -6,15 +6,15 @@ import { useEffect } from 'react';
 import { Card } from 'primereact/card';
 import { ProgressSpinner } from 'primereact/progressspinner';
 
-const formatarPreco = (valor: number) => {
+const formatPrice = (value: number) => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
-  }).format(valor / 100);
+  }).format(value / 100);
 };
 
-const formatarPeriodo = (intervalo: string) => {
-  switch (intervalo) {
+const formatPeriod = (range: string) => {
+  switch (range) {
     case 'month':
       return 'mês';
     case 'year':
@@ -22,18 +22,18 @@ const formatarPeriodo = (intervalo: string) => {
     case 'Monthly':
       return 'mês';
     default:
-      return intervalo;
+      return range;
   }
 };
 
-export default function PlanoStep() {
+export default function PlanStep() {
   const { toast } = useToast();
-  const { data: planos, isLoading, isError } = useGetPlanos();
-  const { gotToNextStep, setPlanoId, planoId, setPlano } = useWizard();
+  const { data: plans, isLoading, isError } = useGetPlans();
+  const { gotToNextStep, setPlanId, planId, setPlan } = useWizard();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!planoId) {
+    if (!planId) {
       toast({
         title: 'Selecione um plano',
         description: 'Por favor, selecione um plano para continuar',
@@ -65,14 +65,14 @@ export default function PlanoStep() {
   return (
     <form id={Step.PLANO} onSubmit={handleSubmit}>
       <div className="py-10 flex w-full  items-center justify-center gap-6">
-        {planos?.map(plano => (
+        {plans?.map(plano => (
           <Card
             key={plano.id}
             className={`w-72 ${
-              plano.id === planoId ? 'border-2 border-primary' : ''
+              plano.id === planId ? 'border-2 border-primary' : ''
             }`}
             title={plano.name}
-            subTitle={`${formatarPreco(plano.amount)} por ${formatarPeriodo(
+            subTitle={`${formatPrice(plano.amount)} por ${formatPeriod(
               plano.interval
             )}`}
           >
@@ -86,8 +86,8 @@ export default function PlanoStep() {
                 type="button"
                 className="w-full primary-button"
                 onClick={() => {
-                  setPlano(plano);
-                  setPlanoId(plano.id);
+                  setPlan(plano);
+                  setPlanId(plano.id);
                 }}
               />
             </div>

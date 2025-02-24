@@ -7,7 +7,7 @@ export interface Plan {
   trialPeriod: number;
 }
 
-export interface Pagamento {
+export interface Payment {
   customer: {
     name: string;
     email: string;

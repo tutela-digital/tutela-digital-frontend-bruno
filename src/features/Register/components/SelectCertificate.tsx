@@ -9,23 +9,23 @@ import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Certificate } from '../types';
-import { useSelecionarCertificado } from '../hooks/useSelecionarCertificado';
+import { useSelectCertificate } from '../hooks/useSelectCertificate';
 
-export interface SelecionarCertProps {
+export interface SelectCertificateProps {
   id: string;
   certificates: Certificate[];
   onSuccess?: () => void;
   token?: string;
 }
 
-const SelecionarCert = NiceModal.create(
-  ({ id, certificates, onSuccess, token }: SelecionarCertProps) => {
+const SelectCertificate = NiceModal.create(
+  ({ id, certificates, onSuccess, token }: SelectCertificateProps) => {
     const modal = useModal();
     const { toast } = useToast();
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
     const { formatExpirationDate, isCertificateValid, sortCertificates } =
-      useSelecionarCertificado();
+      useSelectCertificate();
 
     const { mutate, isPending } = useMutation({
       mutationFn: async (certificate: Certificate) => {
@@ -141,9 +141,9 @@ const SelecionarCert = NiceModal.create(
 );
 
 export const showModalSelecionarCertParaCadastro = (
-  props: SelecionarCertProps
+  props: SelectCertificateProps
 ) => {
-  NiceModal.show(SelecionarCert, props);
+  NiceModal.show(SelectCertificate, props);
 };
 
-export default SelecionarCert;
+export default SelectCertificate;

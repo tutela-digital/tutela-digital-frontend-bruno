@@ -2,7 +2,7 @@ import userApi from '@/services/userApi';
 import { useQuery } from '@tanstack/react-query';
 import { UseTerm } from '../types';
 
-function useTermos() {
+function useTerms() {
   return useQuery({
     queryKey: ['termos'],
     queryFn: async () => {
@@ -13,4 +13,4 @@ function useTermos() {
   });
 }
 
-export default useTermos;
+export default useTerms;

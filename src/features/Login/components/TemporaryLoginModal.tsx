@@ -6,15 +6,15 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from 'primereact/button';
 import { InputMask } from 'primereact/inputmask';
 import { useMutation } from '@tanstack/react-query';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
-import useWizard from '@/features/Cadastro/hooks/useWizard';
+import useAuth from '@/features/Register/hooks/useAuth';
+import useWizard from '@/features/Register/hooks/useWizard';
 import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { Paths } from '@/infra/paths';
-import { dadosPessoaisSchema } from '../../Cadastro/schemas';
+import { personalDataSchema } from '../../Register/schemas';
 
-const temporaryLoginSchema = dadosPessoaisSchema.pick({
+const temporaryLoginSchema = personalDataSchema.pick({
   cpf_cnpj: true,
   birth_date: true,
 });
@@ -23,7 +23,7 @@ const TemporaryLoginModal = NiceModal.create(() => {
   const modal = useModal();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const setLoginTemporario = useWizard(state => state.setLoginTemporario);
+  const setLoginTemporario = useWizard(state => state.setTemporaryLogin);
   const setToken = useAuth(state => state.setToken);
 
   const form = useForm<z.infer<typeof temporaryLoginSchema>>({

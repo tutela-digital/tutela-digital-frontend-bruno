@@ -4,23 +4,23 @@ import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import useWizard from './useWizard';
 import { useToast } from '@/shared/hooks/use-toast';
-import { dadosPessoaisSchema } from '../schemas';
+import { personalDataSchema } from '../schemas';
 import { AxiosError } from 'axios';
-import { TermoData } from '../stores/useTermosStore';
+import { TermsData } from '../stores/useTermsStore';
 
-function useCadastrarDadosPessoais() {
+function useRegisterPersonalData() {
   const modal = useModal();
   const { toast } = useToast();
-  const { gotToNextStep, setUserId, setLoginTemporario } = useWizard();
+  const { gotToNextStep, setUserId, setTemporaryLogin: setTemporaryLogin } = useWizard();
 
   const {
-    mutate: cadastrarDadosPessoais,
-    isPending: cadastrandoDadosPessoais,
+    mutate: registerPersonalData,
+    isPending: registeringPersonalData,
     ...rest
   } = useMutation({
     mutationFn: async (
-      values: z.infer<typeof dadosPessoaisSchema> & {
-        accept_use_terms: TermoData[];
+      values: z.infer<typeof personalDataSchema> & {
+        accept_use_terms: TermsData[];
       }
     ) => {
       const formattedDate = values.birth_date.split('/').reverse().join('-');
@@ -33,7 +33,7 @@ function useCadastrarDadosPessoais() {
         email: modal.args?.email,
       });
 
-      setLoginTemporario({
+      setTemporaryLogin({
         birth_date: formattedDate,
         cpf_cnpj: values.cpf_cnpj,
       });
@@ -63,10 +63,10 @@ function useCadastrarDadosPessoais() {
   });
 
   return {
-    cadastrandoDadosPessoais,
-    cadastrarDadosPessoais,
+    registeringPersonalData,
+    registerPersonalData,
     ...rest,
   };
 }
 
-export default useCadastrarDadosPessoais;
+export default useRegisterPersonalData;
