@@ -1,54 +1,51 @@
 import { FileResponse } from '../hooks/useGetFilesByUser';
-import { FaEye } from 'react-icons/fa';
 import { format, parseISO } from 'date-fns';
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/popover';
-import { ScrollArea } from '@/shared/scrollarea';
-import Button from '../../Login/components/Button';
+import { OverlayPanel } from 'primereact/overlaypanel';
+import { ScrollPanel } from 'primereact/scrollpanel';
+
 import useRequestDownload from '../hooks/useRequestDownload';
 import { getStatusText } from '../utils/fileHelpers';
 import { FileDetailsContent } from './FileDetailsContent';
 import { DownloadButton } from './DownloadButton';
+import { Button } from 'primereact/button';
+import { useRef } from 'react';
 
 interface FileDetailsPopoverProps {
   arquivo: FileResponse;
 }
 
 export function FileDetailsPopover({ arquivo }: FileDetailsPopoverProps) {
-  const { mutate: solicitarDownload, isPending } = useRequestDownload();
-  const isProcessado = getStatusText(arquivo.status) === 'Arquivo processado';
+  const { mutate: requestDownload, isPending } = useRequestDownload();
+  const isProcessed = getStatusText(arquivo.status) === 'Arquivo processado';
   const formattedDate = format(parseISO(arquivo.created_at), 'dd/MM/yyyy');
   const fileId = arquivo.id.slice(-10);
+  const op = useRef<OverlayPanel>(null);
 
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <div className="flex items-center justify-center p-2 pt-0">
-          <Button
-            title="Ver detalhes"
-            Icon={FaEye}
-            className="py-1 px-4 w-auto my-0"
+    <div className="flex justify-center">
+      <Button
+        label="Ver detalhes"
+        icon="pi pi-eye"
+        className="primary-button"
+        onClick={e => op.current?.toggle(e)}
+      />
+
+      <OverlayPanel ref={op} className="w-96">
+        <ScrollPanel className="h-full">
+          <FileDetailsContent
+            file={arquivo}
+            fileId={fileId}
+            formattedDate={formattedDate}
           />
-        </div>
-      </PopoverTrigger>
 
-      <PopoverContent side="top" className="bg-white w-96 relative">
-        <div className="flex flex-col h-full">
-          <ScrollArea className="bg-white">
-            <FileDetailsContent
-              arquivo={arquivo}
-              fileId={fileId}
-              formattedDate={formattedDate}
+          {isProcessed && (
+            <DownloadButton
+              onDownload={() => requestDownload(arquivo.id)}
+              isPending={isPending}
             />
-
-            {isProcessado && (
-              <DownloadButton
-                onDownload={() => solicitarDownload(arquivo.id)}
-                isPending={isPending}
-              />
-            )}
-          </ScrollArea>
-        </div>
-      </PopoverContent>
-    </Popover>
+          )}
+        </ScrollPanel>
+      </OverlayPanel>
+    </div>
   );
 }

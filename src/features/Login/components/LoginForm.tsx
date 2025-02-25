@@ -1,11 +1,11 @@
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { Button } from 'primereact/button';
+import { InputText } from 'primereact/inputtext';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button as Btn } from '@/components/ui/button';
-import Button from './Button';
-import Input from './Input';
-import { showModalCadastro } from '@/features/Cadastro/components/ModalCadastro';
-import { showModalLoginTemporario } from './ModalLoginTemporario';
+import { showModalRegister } from '@/features/Register/components/ModalRegister';
+import { showTemporaryLoginModal } from './TemporaryLoginModal';
+import { Divider } from 'primereact/divider';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido').min(1, 'Email é obrigatório'),
@@ -31,21 +31,21 @@ export function LoginForm() {
   const email = watch('email');
 
   const onSubmit = (data: LoginFormData) => {
-    showModalCadastro({ email: data.email });
+    showModalRegister({ email: data.email });
   };
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col items-center"
+      className="flex flex-col items-center gap-4"
     >
-      <h1 className="text-4xl font-bold mb-5 mt-5">Faça seu cadastro</h1>
+      <h1 className="text-4xl font-bold">Faça seu cadastro</h1>
 
-      <Input
+      <InputText
         placeholder="digite seu e-mail"
         {...register('email')}
-        type="text"
-        className="mb-0 lowercase"
+        type="email"
+        className="lowercase h-12 w-80 p-2"
         aria-invalid={errors.email ? 'true' : 'false'}
       />
 
@@ -56,19 +56,21 @@ export function LoginForm() {
       )}
 
       <Button
-        title="Criar conta"
+        label="Criar conta"
         type="submit"
-        className="justify-center"
+        className="primary-button p-3 disabled:opacity-50 hover:opacity-95 px-5 w-80"
         disabled={!email.length || !!errors.email?.message}
       />
 
-      <Btn
-        variant="link"
+      <Divider className="w-80" />
+
+      <Button
+        className="h-1 text-slate-950"
+        onClick={() => showTemporaryLoginModal()}
+        label="Já começou sua conta? Finalize aqui!"
+        link
         type="button"
-        onClick={() => showModalLoginTemporario()}
-      >
-        Já começou sua conta? Finalize aqui!
-      </Btn>
+      />
     </form>
   );
 }

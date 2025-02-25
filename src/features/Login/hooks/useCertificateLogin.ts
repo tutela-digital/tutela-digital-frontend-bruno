@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { showModalInstalarExtensao } from '../components/InstalarExtensaoModal';
-import { showModalSelecionarCert } from '../components/SelecionarCert';
-import type { Certificate } from '../components/SelecionarCert';
+import { showDigitalSignatureExtensionModal } from '../components/DigitalSignatureExtensionModal';
+import { showCertificateSelectorModal } from '../components/CertificateSelectorModal';
+import type { Certificate } from '../components/CertificateSelectorModal';
 
 declare global {
   interface Window {
@@ -22,7 +22,7 @@ export function useCertificateLogin() {
       const isInstalled = await window.BryWebExtension.isExtensionInstalled();
 
       if (!isInstalled) {
-        showModalInstalarExtensao();
+        showDigitalSignatureExtensionModal();
         throw new Error('Extensão não instalada');
       }
 
@@ -30,7 +30,7 @@ export function useCertificateLogin() {
       return certs.filter((cert: Certificate) => cert.name.length > 0);
     },
     onSuccess: certificates => {
-      showModalSelecionarCert({ certificates });
+      showCertificateSelectorModal({ certificates });
     },
   });
 }

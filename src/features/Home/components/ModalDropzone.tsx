@@ -15,7 +15,7 @@ const ModalDropzone = NiceModal.create(() => {
           className="backdrop-blur-sm bg-black/30 absolute inset-0"
           onClick={modal.hide}
         ></div>
-        <div className="relative min-h-72 bg-white rounded-lg w-1/2 shadow-xl">
+        <div className="relative min-h-72 bg-white rounded w-1/2 shadow-xl">
           <Dropzone />
         </div>
       </div>

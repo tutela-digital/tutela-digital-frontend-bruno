@@ -91,6 +91,9 @@ src/
 └── App.tsx         # Componente raiz
 ```
 
+## Arquitetura de Estilos
+A arquitetura de estilos segue o padrão de design system do PrimeReact com ajustes finos do Tailwind CSS. Para entender melhor, consulte a documentação de setup do projeto  [AQUI](./docs/styling-architecture.md)
+
 ## Padrões de Desenvolvimento
 
 ### Branches

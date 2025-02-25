@@ -1,8 +1,10 @@
-import { FaPlus } from 'react-icons/fa';
 import { Dispatch, SetStateAction, useState } from 'react';
 import useCreateTag from '../hooks/useCreateTag';
-import { Skeleton } from '@/components/ui/skeleton';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { InputText } from 'primereact/inputtext';
+import { Button } from 'primereact/button';
+import { Chip } from 'primereact/chip';
+import { ProgressSpinner } from 'primereact/progressspinner';
 
 export interface Tag {
   id: string;
@@ -73,47 +75,41 @@ const Tag: React.FC<TagProps> = ({
       <h2 className="text-md mt-4 font-bold mb-4">TAGS*</h2>
 
       <div className="flex items-center gap-2 mb-4">
-        <input
-          type="text"
+        <InputText
           placeholder="Digite uma nova tag OU busque por uma tag"
-          className="flex-grow px-4 py-2 border border-gray-300 rounded-md"
+          className="flex-grow"
           value={newTag}
           onChange={e => setNewTag(e.target.value)}
           disabled={isLoadingTags}
         />
-        <button
-          className="bg-primary text-white p-2 rounded-md"
+        <Button
+          icon="pi pi-plus"
+          label="Adicionar tag"
           onClick={handleAddTag}
           disabled={isLoadingTags}
-        >
-          <div className="flex items-center gap-2">
-            <FaPlus />
-            <span>Adicionar tag</span>
-          </div>
-        </button>
+          className="primary-button"
+        />
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {isLoadingTags
-          ? Array.from({ length: 8 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="w-20 h-8 rounded-sm bg-gray-300"
-              />
-            ))
-          : filteredTags?.map(tag => (
-              <div
-                key={tag.id}
-                className={`px-2 py-2 rounded-sm cursor-pointer ${
-                  selectedTags.includes(tag.id)
-                    ? 'bg-primary text-white'
-                    : 'bg-gray-200 text-gray-700'
-                }`}
-                onClick={() => handleSelectTag(tag.id)}
-              >
-                {tag.name}
-              </div>
-            ))}
+        {isLoadingTags ? (
+          <div className="flex justify-center w-full">
+            <ProgressSpinner style={{ width: '50px', height: '50px' }} />
+          </div>
+        ) : (
+          filteredTags?.map(tag => (
+            <Chip
+              key={tag.id}
+              label={tag.name}
+              className={`cursor-pointer ${
+                selectedTags.includes(tag.id)
+                  ? 'bg-primary text-white'
+                  : 'bg-gray-200 text-gray-700'
+              }`}
+              onClick={() => handleSelectTag(tag.id)}
+            />
+          ))
+        )}
       </div>
     </div>
   );

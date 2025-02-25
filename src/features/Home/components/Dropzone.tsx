@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
 import useGetTagsByUser from '../hooks/useGetTagsByUser';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import { DropzoneContent } from './DropzoneContent';
 import { CertificateSelect } from './CertificateSelect';
 import { useCertificates } from '../hooks/useCertificates';
 import { useFileUpload } from '../hooks/useFileUpload';
 import Tag from './Tag';
+import { ProgressSpinner } from 'primereact/progressspinner';
+import { Message } from 'primereact/message';
 
 export interface FileUploadData {
   name: string;
@@ -58,10 +60,16 @@ const Dropzone: React.FC = React.memo(() => {
 
   if (!extensionInstalled) {
     return (
-      <div className="flex flex-col items-center justify-center p-6 border border-gray-200 rounded-xl shadow-sm gap-4 text-center">
-        <h3 className="text-2xl font-bold text-red-600">
-          Extensão para Assinatura Digital não instalada
-        </h3>
+      <div className="flex flex-col items-center justify-center p-6 border border-gray-200 rounded shadow-sm gap-4 text-center">
+        <Message
+          severity="error"
+          className="w-full"
+          content={
+            <h3 className="text-2xl font-bold">
+              Extensão para Assinatura Digital não instalada
+            </h3>
+          }
+        />
 
         {detectBrowser() === 'chrome' && (
           <div className="space-y-4 w-full max-w-md">
@@ -110,31 +118,25 @@ const Dropzone: React.FC = React.memo(() => {
     );
   }
 
-  if (isLoading.isPendingUpload) {
+  if (isLoading.isPendingUpload || isLoading.isSignLoading) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 h-72">
-        <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-        <span className="text-lg font-semibold">Fazendo upload do arquivo</span>
-      </div>
-    );
-  }
-  if (isLoading.isSignLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-4 h-72">
-        <div className="loader w-12 h-12 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
+        <ProgressSpinner style={{ width: '3rem', height: '3rem' }} />
         <span className="text-lg font-semibold">
-          Realizando a assinatura digital do arquivo
+          {isLoading.isPendingUpload
+            ? 'Fazendo upload do arquivo'
+            : 'Realizando a assinatura digital do arquivo'}
         </span>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-xl shadow-sm  gap-4">
+    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded shadow-sm gap-4">
       <span className="text-2xl font-bold">Upload de arquivos digitais</span>
 
       {certificates.length > 0 && (
-        <div className="w-full ">
+        <div className="w-full">
           <CertificateSelect
             certificates={certificates}
             onSelectCertificate={handleSelectCertificate}

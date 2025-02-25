@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import useFilesFilters from './useFilesFilters';
 import { useCallback, useMemo, useState } from 'react';
 import useGetPreSignedUrl from './useGetPreSignedUrl';
-import useAuth from '@/features/Cadastro/hooks/useAuth';
+import useAuth from '@/features/Register/hooks/useAuth';
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 import {
