@@ -20,6 +20,13 @@ function useSendCode(token: string) {
 
       return data;
     },
+    onSuccess: () => {
+      toast({
+        title: 'Código enviado',
+        description: 'O código foi enviado com sucesso.',
+        variant: 'success',
+      });
+    },
     onError: () => {
       toast({
         title: 'Erro ao enviar código',
