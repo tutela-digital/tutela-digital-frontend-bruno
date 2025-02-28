@@ -1,7 +1,8 @@
 import { jwtDecode } from 'jwt-decode';
 import { showModalUserStatus } from '../components/ModalUserStatus';
+import { useDecodedToken } from './useDecodedToken';
 
-interface DecodedToken {
+export interface DecodedToken {
   iss: string;
   sub: string;
   upn: string;
@@ -15,15 +16,18 @@ interface DecodedToken {
 }
 
 function useUserStatus() {
+  const setDecodedToken = useDecodedToken(state => state.setDecodedToken);
+
   const validateToken = (token: string): boolean => {
     try {
       const decodedToken = jwtDecode<DecodedToken>(token);
+      setDecodedToken(decodedToken); // Armazena o token decodificado no zustand
+
       switch (decodedToken.status) {
         case 'ACTIVE':
           return true;
 
         case 'INACTIVE':
-          // Wait for modal to resolve before returning
           showModalUserStatus({
             title: 'Usuário inativo',
             description:
@@ -32,7 +36,6 @@ function useUserStatus() {
           return false;
 
         case 'PENDING':
-          // Wait for modal to resolve before returning
           showModalUserStatus({
             title: 'Usuário pendente',
             description:
