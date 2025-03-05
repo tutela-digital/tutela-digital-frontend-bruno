@@ -10,9 +10,10 @@ import useAuth from '@/features/Register/hooks/useAuth';
 import useWizard from '@/features/Register/hooks/useWizard';
 import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
-import { useNavigate } from 'react-router-dom';
-import { Paths } from '@/infra/paths';
 import { personalDataSchema } from '../../Register/schemas';
+import useStageRegister from '../hooks/useStageRegister';
+import { showModalRegister } from '@/features/Register/components/ModalRegister';
+import { showModalUserStatus } from './ModalUserStatus';
 
 const temporaryLoginSchema = personalDataSchema.pick({
   cpf_cnpj: true,
@@ -21,10 +22,10 @@ const temporaryLoginSchema = personalDataSchema.pick({
 
 const TemporaryLoginModal = NiceModal.create(() => {
   const modal = useModal();
-  const navigate = useNavigate();
   const { toast } = useToast();
-  const setLoginTemporario = useWizard(state => state.setTemporaryLogin);
+  const { setTemporaryLogin } = useWizard();
   const setToken = useAuth(state => state.setToken);
+  const { getStage } = useStageRegister();
 
   const form = useForm<z.infer<typeof temporaryLoginSchema>>({
     resolver: zodResolver(temporaryLoginSchema),
@@ -39,12 +40,22 @@ const TemporaryLoginModal = NiceModal.create(() => {
       }>('/users/temporary-login', data);
 
       setToken(response.data.token);
-      setLoginTemporario(data);
+      setTemporaryLogin(data);
       return response.data;
     },
-    onSuccess: () => {
+    onSuccess: data => {
       modal.hide();
-      navigate(Paths.HOME);
+      const stage = getStage(data.token);
+      if (stage) {
+        showModalRegister({ continuation: stage });
+      } else {
+        showModalUserStatus({
+          title: 'Cadastro Completo',
+          description:
+            'Seu cadastro está completo ou aguardando reunião com o cartório, tente fazer login com seu certificado digital.',
+          action: showTemporaryLoginModal,
+        });
+      }
     },
     onError: () => {
       toast({
@@ -55,7 +66,6 @@ const TemporaryLoginModal = NiceModal.create(() => {
   });
 
   const onSubmit = (data: z.infer<typeof temporaryLoginSchema>) => {
-    console.log('Dados do formulário:', data); // Adicione esta linha
     const formattedDate = data.birth_date.split('/').reverse().join('-');
     createTemporaryUser({ ...data, birth_date: formattedDate });
   };

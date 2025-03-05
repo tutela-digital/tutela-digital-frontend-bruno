@@ -2,8 +2,10 @@ import { jwtDecode } from 'jwt-decode';
 import { showModalUserStatus } from '../components/ModalUserStatus';
 import { DecodedToken } from './useUserStatus';
 import { showTemporaryLoginModal } from '../components/TemporaryLoginModal';
+import useWizard, { Step } from '@/features/Register/hooks/useWizard';
 
 function useStageRegister() {
+  const { setUserId } = useWizard();
   const validateStage = (token: string): boolean => {
     try {
       const decodedToken = jwtDecode<DecodedToken>(token);
@@ -25,8 +27,28 @@ function useStageRegister() {
       return false;
     }
   };
+  const getStage = (token: string): Step | undefined => {
+    try {
+      const decodedToken = jwtDecode<DecodedToken>(token);
+      setUserId(decodedToken.user_id);
+      console.log(decodedToken);
+      switch (decodedToken.stage_register) {
+        case 'REGISTERED':
+          return Step.PLANO;
+        case 'PAID':
+          return Step.CERTIFICADO;
+        case 'CERTIFICATE_ADDED':
+          return Step.AGENDAMENTO;
+        default:
+          return undefined;
+      }
+    } catch (error) {
+      console.error('Error getting stage:', error);
+      return undefined;
+    }
+  };
 
-  return { validateStage };
+  return { validateStage, getStage };
 }
 
 export default useStageRegister;

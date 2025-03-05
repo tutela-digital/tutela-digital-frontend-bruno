@@ -11,7 +11,7 @@ import { TermsData } from '../stores/useTermsStore';
 function useRegisterPersonalData() {
   const modal = useModal();
   const { toast } = useToast();
-  const { gotToNextStep, setUserId, setTemporaryLogin: setTemporaryLogin } = useWizard();
+  const { gotToNextStep, setUserId, setTemporaryLogin } = useWizard();
 
   const {
     mutate: registerPersonalData,
