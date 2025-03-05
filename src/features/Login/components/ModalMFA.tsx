@@ -10,6 +10,7 @@ import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import useSendCode from '@/features/Register/hooks/useSendCode';
 import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
+import { useDecodedToken } from '../hooks/useDecodedToken';
 
 const formSchema = z.object({
   code: z
@@ -21,6 +22,7 @@ const formSchema = z.object({
 const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const modal = useModal();
   const navigate = useNavigate();
+  const { decodedToken } = useDecodedToken();
 
   const { mutate, isPending: isSendingCode } = useSendCode(token);
 
@@ -65,7 +67,9 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
       <div className="flex flex-col gap-4">
         <p className="text-center">
           Enviamos um código de 6 dígitos via SMS para o número{' '}
-          <span className="text-primary font-bold">(XX) 9 XXXX-XXXX</span>
+          <span className="text-primary font-bold">
+            {decodedToken?.phone_mask}
+          </span>
         </p>
 
         <form

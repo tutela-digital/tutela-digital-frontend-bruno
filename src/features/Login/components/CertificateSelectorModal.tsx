@@ -9,6 +9,8 @@ import { ptBR } from 'date-fns/locale';
 import { showModalMFA } from './ModalMFA';
 import { Fieldset } from 'primereact/fieldset';
 import { RadioButton } from 'primereact/radiobutton';
+import useUserStatus from '../hooks/useUserStatus';
+import { useToast } from '@/shared/hooks/use-toast';
 
 export interface CertificateSelectorModalProps {
   certificates: Certificate[];
@@ -41,12 +43,22 @@ export interface Subject {
   type: string;
 }
 
+interface ApiError {
+  response?: {
+    status: number;
+    data: {
+      message: string;
+    };
+  };
+}
+
 const CertificateSelectorModal = NiceModal.create(
   ({ certificates }: CertificateSelectorModalProps) => {
     const modal = useModal();
+    const { toast } = useToast();
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
-
+    const { validateToken } = useUserStatus();
     const sortedCertificates = useMemo(() => {
       const today = new Date();
 
@@ -69,20 +81,45 @@ const CertificateSelectorModal = NiceModal.create(
 
     const { mutate, isPending } = useMutation({
       mutationFn: async (certificate: Certificate) => {
-        const { certificateData } = certificate;
-        const res = await userApi.get<{
-          token: string;
-        }>('/users/certificate-login', {
-          headers: {
-            'X-Client-Cert': encodeURIComponent(certificateData),
-          },
-        });
+        try {
+          const { certificateData } = certificate;
+          const res = await userApi.get<{
+            token: string;
+          }>('/users/certificate-login', {
+            headers: {
+              'X-Client-Cert': encodeURIComponent(certificateData),
+            },
+          });
+          return res.data;
+        } catch (error) {
+          const apiError = error as ApiError;
+          modal.hide();
 
-        return res.data;
+          if (apiError.response?.status === 401) {
+            toast({
+              title: 'Usuário não encontrado.',
+              description:
+                'Este certificado está associado a nenhum usuário, cadastre-se.',
+              variant: 'destructive',
+            });
+          } else {
+            toast({
+              title: 'Erro ao validar certificado',
+              description: 'Não foi possível validar o certificado',
+              variant: 'destructive',
+            });
+          }
+          throw error;
+        }
       },
       onSuccess: async data => {
-        modal.hide();
-        showModalMFA(data);
+        const isValid = validateToken(data.token);
+        if (isValid) {
+          modal.hide();
+          showModalMFA(data);
+        } else {
+          modal.hide();
+        }
       },
     });
 

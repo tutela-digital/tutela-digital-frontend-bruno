@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { Button } from 'primereact/button';
 import { Checkbox } from 'primereact/checkbox';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
@@ -11,6 +11,7 @@ import useTerms from '../hooks/useTerms';
 import useBrowser from '../hooks/useBrowser';
 import { useScrollDetection } from '../hooks/useScrollDetection';
 import { PDFViewer } from './PDFViewer';
+import { Message } from 'primereact/message';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -37,6 +38,7 @@ export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
     criteriaMode: 'all',
   });
 
+  const [isActionDenied, setIsActionDenied] = useState(false);
   const isAllChecked = () =>
     terms?.accepteds.every((_, index) => form.watch(`termos.${index}.value`));
 
@@ -58,7 +60,7 @@ export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
   };
 
   return (
-    <div className="w-[90%] max-w-7xl mx-auto h-[90vh] flex flex-col p-4">
+    <div className="w-[90%] max-w-7xl mx-auto h-[90vh] flex flex-col gap-4 p-4">
       <h1 className="text-2xl font-bold mb-4 text-center">Termos de Uso</h1>
 
       <div className="flex-1 mb-6 min-h-0" ref={pdfContainerRef}>
@@ -66,8 +68,12 @@ export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
       </div>
 
       {!isFullyScrolled && (
-        <div className="text-sm text-slate-500 text-center mb-4">
-          Role até o final do documento para habilitar os termos
+        <div className="flex justify-center">
+          <Message
+            severity={isActionDenied ? 'error' : 'info'}
+            text="Role até o final do documento para habilitar os termos"
+            className="max-w-lg"
+          />
         </div>
       )}
 
@@ -84,7 +90,14 @@ export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
                 key={index}
                 className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors duration-200"
               >
-                <div className="flex items-center justify-center gap-4 w-full px-4">
+                <div
+                  onClick={() =>
+                    !isFullyScrolled
+                      ? setIsActionDenied(true)
+                      : setIsActionDenied(false)
+                  }
+                  className="flex items-center justify-center gap-4 w-full px-4"
+                >
                   <Checkbox
                     inputId={`termo-${index}`}
                     checked={form.watch(`termos.${index}.value`)}
