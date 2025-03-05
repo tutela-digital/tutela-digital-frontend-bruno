@@ -22,10 +22,10 @@ function useUserStatus() {
   const validateToken = (token: string): boolean => {
     try {
       const decodedToken = jwtDecode<DecodedToken>(token);
-      setDecodedToken(decodedToken); // Armazena o token decodificado no zustand
 
       switch (decodedToken.status) {
         case 'ACTIVE':
+          setDecodedToken(decodedToken); // Armazena o token decodificado no zustand
           return true;
 
         case 'INACTIVE':
