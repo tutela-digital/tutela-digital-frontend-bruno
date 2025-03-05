@@ -91,6 +91,10 @@ const Dropzone: React.FC = React.memo(() => {
               <li>
                 Clique no botão <strong>USAR NO CHROME</strong>
               </li>
+              <li>
+                Após instalar a extensão, clique no ícone dela e siga os passos
+                para instalar o módulo de Assinatura Digital
+              </li>
               <li>Volte para esta página e atualize a página</li>
             </ol>
           </div>
@@ -110,6 +114,10 @@ const Dropzone: React.FC = React.memo(() => {
               >
                 Instalar Extensão no Firefox
               </a>
+              <li>
+                Após instalar a extensão, clique no ícone dela e siga os passos
+                para instalar o módulo de Assinatura Digital
+              </li>
               <li>Volte para esta página e atualize a página</li>
             </ol>
           </div>

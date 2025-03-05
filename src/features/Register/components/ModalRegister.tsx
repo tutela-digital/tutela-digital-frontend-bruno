@@ -1,16 +1,24 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import useWizard from '../hooks/useWizard';
+import useWizard, { Step } from '../hooks/useWizard';
 import WizardContent from './WizardContent';
 import WizardMenu from './WizardMenu';
 import Portal from '../../../shared/components/Portal';
+import { useEffect } from 'react';
 
 export interface ModalRegisterProps {
-  email: string;
+  email?: string;
+  continuation?: Step;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ModalRegister = NiceModal.create((_: ModalRegisterProps) => {
-  const { step } = useWizard();
+  const { step, setStep } = useWizard();
+  // Caso seja continuação de cadastro, seta o passo
+  useEffect(() => {
+    if (_.continuation) {
+      setStep(_.continuation);
+    }
+  }, [_.continuation, setStep]);
 
   const modal = useModal();
 

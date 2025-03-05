@@ -84,6 +84,15 @@ const DigitalSignatureExtensionModal = NiceModal.create(() => {
               <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
                 3
               </span>
+              <span>
+                Após instalar a extensão, clique no ícone dela e siga os passos
+                para instalar o módulo de Assinatura Digital
+              </span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full">
+                4
+              </span>
               <span>Volte para esta página e atualize</span>
             </li>
           </ol>

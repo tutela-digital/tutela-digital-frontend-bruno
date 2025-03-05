@@ -11,6 +11,7 @@ import { Fieldset } from 'primereact/fieldset';
 import { RadioButton } from 'primereact/radiobutton';
 import useUserStatus from '../hooks/useUserStatus';
 import { useToast } from '@/shared/hooks/use-toast';
+import useStageRegister from '../hooks/useStageRegister';
 
 export interface CertificateSelectorModalProps {
   certificates: Certificate[];
@@ -59,6 +60,8 @@ const CertificateSelectorModal = NiceModal.create(
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
     const { validateToken } = useUserStatus();
+    const { validateStage } = useStageRegister();
+
     const sortedCertificates = useMemo(() => {
       const today = new Date();
 
@@ -114,7 +117,8 @@ const CertificateSelectorModal = NiceModal.create(
       },
       onSuccess: async data => {
         const isValid = validateToken(data.token);
-        if (isValid) {
+        const isCompletedRegister = validateStage(data.token);
+        if (isValid && isCompletedRegister) {
           modal.hide();
           showModalMFA(data);
         } else {
