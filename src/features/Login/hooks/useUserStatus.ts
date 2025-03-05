@@ -11,6 +11,7 @@ export interface DecodedToken {
   status: string;
   stage_register: string;
   user_id: string;
+  phone_mask: string;
   iat: number;
   jti: string;
 }
