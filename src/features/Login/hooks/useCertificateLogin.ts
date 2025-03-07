@@ -8,6 +8,8 @@ declare global {
     BryWebExtension?: {
       isExtensionInstalled: () => Promise<boolean>;
       listCertificates: () => Promise<Certificate[]>;
+      isNativeModuleInstalled: () => Promise<boolean>;
+      promptUserToInstallNativeModule: () => Promise<boolean>;
     };
   }
 }
@@ -20,6 +22,13 @@ export function useCertificateLogin() {
       }
 
       const isInstalled = await window.BryWebExtension.isExtensionInstalled();
+      const isNativeModuleInstalled =
+        await window.BryWebExtension.isNativeModuleInstalled();
+
+      if (!isNativeModuleInstalled) {
+        await window.BryWebExtension.promptUserToInstallNativeModule();
+        throw new Error('Módulo nativo não instalado');
+      }
 
       if (!isInstalled) {
         showDigitalSignatureExtensionModal();
