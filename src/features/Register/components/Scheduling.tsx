@@ -22,6 +22,43 @@ export default function Scheduling() {
   const [selected, setSelected] = useState<Date>();
   const [time, setTime] = useState<string>();
 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0); // zerando as horas para comparar apenas as datas
+
+      // Verifica primeiro se há horários disponíveis para hoje
+      const hasAvailableToday = data.some(item => {
+        const itemDate = new Date(item.date_time_init);
+        return (
+          item.status === 'AVAILABLE' &&
+          itemDate.toDateString() === today.toDateString()
+        );
+      });
+
+      if (hasAvailableToday) {
+        setSelected(today);
+      } else {
+        // Se não houver horários hoje, pega a próxima data disponível
+        const firstAvailableDate = data
+          .filter(
+            item =>
+              item.status === 'AVAILABLE' &&
+              new Date(item.date_time_init) > today
+          )
+          .sort(
+            (a, b) =>
+              new Date(a.date_time_init).getTime() -
+              new Date(b.date_time_init).getTime()
+          )[0];
+
+        if (firstAvailableDate) {
+          setSelected(new Date(firstAvailableDate.date_time_init));
+        }
+      }
+    }
+  }, [data]);
+
   const availableDates = data
     ?.filter(item => item.status === 'AVAILABLE')
     .map(item => new Date(item.date_time_init));
@@ -102,14 +139,13 @@ export default function Scheduling() {
               }}
               classNames={{
                 day: 'opacity-50',
-                selected: 'text-white bg-primary font-bold',
+                selected: '!bg-primary !text-white font-bold',
               }}
               className="shadow-md p-4 border-2 my-2"
               locale={ptBR}
               styles={{
                 selected: {
                   backgroundColor: '#825b3b',
-                  color: '#fff',
                 },
               }}
             />
