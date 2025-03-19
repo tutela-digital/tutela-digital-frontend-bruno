@@ -42,13 +42,21 @@ const mockUsers = [
   },
 ];
 
+interface User {
+  name: string;
+  cpf_cnpj: string;
+  email: string;
+  phone: string;
+  register_date: string;
+}
+
 export const UserManagement = () => {
-  const handleEdit = user => {
+  const handleEdit = (user: User) => {
     console.log('Editar usuário:', user);
     showModalRepresentative(user);
   };
 
-  const handleDelete = user => {
+  const handleDelete = (user: User) => {
     showModalDelete(user);
     console.log('Excluir usuário:', user);
   };
