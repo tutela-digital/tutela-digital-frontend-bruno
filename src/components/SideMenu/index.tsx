@@ -3,9 +3,12 @@ import { Avatar } from 'primereact/avatar';
 // import { Button } from 'primereact/button';
 import { Menu } from 'primereact/menu';
 // import { ProgressBar } from 'primereact/progressbar';
+import { Paths } from '@/infra/paths';
+import { useNavigate } from 'react-router-dom';
 
 export const SideMenu = () => {
   const { decodedToken } = useDecodedToken();
+  const navigate = useNavigate();
   // sub: Nome do usuário, upn: E-mail do usuário
   const userTemplate = (
     <div className="p-3">
@@ -33,7 +36,16 @@ export const SideMenu = () => {
     {
       label: 'Meus arquivos',
       icon: 'pi pi-shield',
-      command: () => {},
+      command: () => {
+        navigate(Paths.HOME);
+      },
+    },
+    {
+      label: 'Usuários',
+      icon: 'pi pi-user',
+      command: () => {
+        navigate(Paths.USER_MANAGEMENT);
+      },
     },
     // {
     //   label: 'Notificações',

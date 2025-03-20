@@ -4,6 +4,7 @@ import { Button } from 'primereact/button';
 import { Menubar } from 'primereact/menubar';
 import { useNavigate } from 'react-router-dom';
 import { MultiSelectSearch } from '../MultiSelectSearch';
+import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
 
 interface NavBarProps {
   variant?: 'public' | 'protected';
@@ -29,6 +30,7 @@ export const NavBar = ({ variant = 'public' }: NavBarProps) => {
           className="secondary-button bg-white"
           onClick={() => {
             useAuth.getState().logout();
+            useDecodedToken.getState().clearDecodedToken();
             navigate(Paths.LOGIN);
           }}
         />

@@ -7,7 +7,7 @@ import { PublicLayout } from '@/shared/layout/PublicLayout';
 import { Paths } from '../paths';
 import { ProtectedRoute } from './ProtectedRoute';
 import GlobalContext from '@/contexts/GlobalContext';
-import { GestaoUsuario } from '@/features/GestaoUsuario';
+import { UserManagement } from '@/features/UserManagement';
 
 const createProtectedRoute = (
   element: React.ReactElement
@@ -20,7 +20,6 @@ const publicRoutes: RouteObject[] = [
       { index: true, element: <Login /> },
       { path: Paths.LOGIN, element: <Login /> },
       { path: Paths.FILES_VALIDATION, element: <ValidateFiles /> },
-      { path: Paths.USER_MANAGEMENT, element: <GestaoUsuario /> },
     ],
   },
 ];
@@ -34,6 +33,10 @@ const protectedRoutes: RouteObject[] = [
         index: true,
         path: Paths.HOME,
         element: createProtectedRoute(<Home />),
+      },
+      {
+        path: Paths.USER_MANAGEMENT,
+        element: createProtectedRoute(<UserManagement />),
       },
     ],
   },

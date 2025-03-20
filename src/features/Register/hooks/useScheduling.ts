@@ -4,7 +4,7 @@ import { useModal } from '@ebay/nice-modal-react';
 import schedulingApi from '@/services/schedulingApi';
 import useWizard, { Step } from './useWizard';
 import useAuth from './useAuth';
-import { format } from 'date-fns';
+import { format, addHours } from 'date-fns';
 
 export function useScheduling() {
   const { toast } = useToast();
@@ -12,6 +12,10 @@ export function useScheduling() {
   const step = useWizard(state => state.step);
   const userId = useWizard(state => state.userId);
   const modal = useModal();
+
+  const date = new Date();
+  const startHour = format(addHours(date, 2), 'HH:mm');
+  const startDate = format(date, 'yyyy-MM-dd');
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['agendamento'],
@@ -26,7 +30,8 @@ export function useScheduling() {
         }[]
       >('/availability', {
         params: {
-          start_date: format(new Date(), 'dd/MM/yyyy'),
+          start_date: startDate,
+          start_hour: startHour,
         },
         headers: {
           'user-id': userId,

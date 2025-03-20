@@ -4,8 +4,8 @@ export enum Paths {
   LOGIN = '/login',
   HOME = PREFIX + '/home',
   TMP = PREFIX + '/files',
+  USER_MANAGEMENT = PREFIX + '/users',
   FILES_VALIDATION = '/files/validation',
-  USER_MANAGEMENT = '/user/management',
 }
 export const API_PATHS = {
   VALIDATE_FILES:

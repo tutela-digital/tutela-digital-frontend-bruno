@@ -28,12 +28,22 @@ export function useCertificate() {
   const { mutate: selectCertificate, isPending } = useMutation({
     mutationFn: async () => {
       const isInstalled = await (
-        window as any
+        window as Window & typeof globalThis
       ).BryWebExtension?.isExtensionInstalled();
+
+      const isNativeModuleInstalled = await (
+        window as Window & typeof globalThis
+      ).BryWebExtension?.isNativeModuleInstalled();
 
       if (!isInstalled) {
         showDigitalSignatureExtensionModal();
         throw new Error('Extensão não instalada');
+      }
+      if (!isNativeModuleInstalled) {
+        await (
+          window as Window & typeof globalThis
+        ).BryWebExtension?.promptUserToInstallNativeModule();
+        throw new Error('Módulo nativo não instalado');
       }
 
       const certs = await (window as any).BryWebExtension?.listCertificates();
