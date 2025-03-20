@@ -31,7 +31,6 @@ function useStageRegister() {
     try {
       const decodedToken = jwtDecode<DecodedToken>(token);
       setUserId(decodedToken.user_id);
-      console.log(decodedToken);
       switch (decodedToken.stage_register) {
         case 'REGISTERED':
           return Step.PLANO;

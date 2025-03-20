@@ -52,13 +52,11 @@ interface User {
 
 export const UserManagement = () => {
   const handleEdit = (user: User) => {
-    console.log('Editar usuário:', user);
     showModalRepresentative(user);
   };
 
   const handleDelete = (user: User) => {
     showModalDelete(user);
-    console.log('Excluir usuário:', user);
   };
 
   return (

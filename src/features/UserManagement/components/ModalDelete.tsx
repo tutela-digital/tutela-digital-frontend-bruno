@@ -1,10 +1,11 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ModalDelete = NiceModal.create<{ user?: any }>(props => {
   const modal = useModal();
   const handleDelete = () => {
-    console.log('Deleting user:', props.user);
+    console.log(props.user);
     modal.hide();
   };
 

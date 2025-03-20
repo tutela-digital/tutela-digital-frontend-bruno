@@ -15,10 +15,10 @@ const representativeSchema = z.object({
   phone: z.string().min(1, 'Celular é obrigatório'),
 });
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
   const modal = useModal();
   const isEditing = !!props.user;
-  console.log('Modal state:', { isEditing, user: props.user });
   const [termsAccepted, setTermsAccepted] = useState(false);
 
   const form = useForm<z.infer<typeof representativeSchema>>({
@@ -56,8 +56,8 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
   };
 
   const handleSubmit = (data: z.infer<typeof representativeSchema>) => {
-    console.log(isEditing ? 'Updating user:' : 'Creating user:', data);
     modal.hide();
+    console.log(data);
   };
 
   const handleShowTerms = async () => {
