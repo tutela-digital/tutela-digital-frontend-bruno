@@ -78,7 +78,7 @@ export default function Scheduling() {
           label: new Date(item.date_time_init).toLocaleTimeString('pt-BR', {
             hour: '2-digit',
             minute: '2-digit',
-            timeZone: 'UTC'
+            timeZone: 'UTC',
           }),
           value: item.id,
         }))
