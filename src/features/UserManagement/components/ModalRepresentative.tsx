@@ -8,16 +8,23 @@ import { InputMask } from 'primereact/inputmask';
 import { classNames } from 'primereact/utils';
 import { useEffect, useState } from 'react';
 import { showModalTerms } from './ModalTerms';
+import useUsers, { User } from '../hooks/useUsers';
+import { paymentSchema, personalDataSchema } from '@/features/Register/schemas';
+import { parse, format } from 'date-fns';
 
 const representativeSchema = z.object({
-  name: z.string().min(1, 'Nome é obrigatório'),
-  email: z.string().min(1, 'E-mail é obrigatório').email('E-mail inválido'),
-  phone: z.string().min(1, 'Celular é obrigatório'),
+  ...personalDataSchema.pick({
+    name: true,
+    cpf_cnpj: true,
+    phone: true,
+    birth_date: true,
+  }).shape,
+  ...paymentSchema.pick({ email: true }).shape,
 });
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
+const ModalRepresentative = NiceModal.create<{ user?: User }>(props => {
   const modal = useModal();
+  const { createUser, creatingUser } = useUsers();
   const isEditing = !!props.user;
   const [termsAccepted, setTermsAccepted] = useState(false);
 
@@ -31,8 +38,10 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
     if (props.user) {
       form.reset({
         name: props.user.name,
+        cpf_cnpj: props.user.cpf_cnpj,
         email: props.user.email,
         phone: props.user.phone,
+        birth_date: props.user.birth_date,
       });
     }
   }, [props.user, form]);
@@ -41,8 +50,10 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
     if (!modal.visible) {
       form.reset({
         name: '',
+        cpf_cnpj: '',
         email: '',
         phone: '',
+        birth_date: '',
       });
       setTermsAccepted(false);
     }
@@ -56,8 +67,14 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
   };
 
   const handleSubmit = (data: z.infer<typeof representativeSchema>) => {
+    // conversao da data
+    const parsedDate = parse(data.birth_date, 'dd/MM/yyyy', new Date());
+    const formattedDate = format(parsedDate, 'yyyy-MM-dd');
+    createUser({
+      ...data,
+      birth_date: formattedDate,
+    });
     modal.hide();
-    console.log(data);
   };
 
   const handleShowTerms = async () => {
@@ -105,6 +122,27 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
           <div className="flex gap-4">
             <div className="flex flex-col gap-2 w-full">
               <label
+                htmlFor="cpf_cnpj"
+                className="text-slate-600 font-bold text-base"
+              >
+                CPF/CNPJ
+              </label>
+              <InputMask
+                id="cpf_cnpj"
+                mask="999.999.999-99"
+                placeholder="000.000.000-00"
+                className={classNames('w-full', getFormErrorClass('cpf_cnpj'))}
+                {...form.register('cpf_cnpj')}
+              />
+              {form.formState.errors.cpf_cnpj && (
+                <small className="text-red-500">
+                  {form.formState.errors.cpf_cnpj.message}
+                </small>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2 w-full">
+              <label
                 htmlFor="email"
                 className="text-slate-600 font-bold text-base"
               >
@@ -122,7 +160,9 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
                 </small>
               )}
             </div>
+          </div>
 
+          <div className="flex gap-4">
             <div className="flex flex-col gap-2 w-full">
               <label
                 htmlFor="phone"
@@ -140,6 +180,27 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
               {form.formState.errors.phone && (
                 <small className="text-red-500">
                   {form.formState.errors.phone.message}
+                </small>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2 w-full">
+              <label
+                htmlFor="birth_date"
+                className="text-slate-600 font-bold text-base"
+              >
+                Data de Nascimento
+              </label>
+              <InputMask
+                id="birth_date"
+                mask="99/99/9999"
+                placeholder="DD/MM/AAAA"
+                className={classNames('w-full', getFormErrorClass('birthdate'))}
+                {...form.register('birth_date')}
+              />
+              {form.formState.errors.birth_date && (
+                <small className="text-red-500">
+                  {form.formState.errors.birth_date.message}
                 </small>
               )}
             </div>
@@ -173,7 +234,8 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
               type="submit"
               label={isEditing ? 'Salvar' : 'Convidar'}
               className="primary-button"
-              disabled={!isEditing && !termsAccepted}
+              disabled={(!isEditing && !termsAccepted) || creatingUser}
+              loading={creatingUser}
             />
           </div>
         </form>
@@ -182,7 +244,7 @@ const ModalRepresentative = NiceModal.create<{ user?: any }>(props => {
   );
 });
 
-export const showModalRepresentative = (user?: any) =>
+export const showModalRepresentative = (user?: User) =>
   NiceModal.show(ModalRepresentative, { user });
 
 export default ModalRepresentative;
