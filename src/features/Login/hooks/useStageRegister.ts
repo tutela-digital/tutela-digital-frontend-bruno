@@ -1,0 +1,53 @@
+import { jwtDecode } from 'jwt-decode';
+import { showModalUserStatus } from '../components/ModalUserStatus';
+import { DecodedToken } from './useUserStatus';
+import { showTemporaryLoginModal } from '../components/TemporaryLoginModal';
+import useWizard, { Step } from '@/features/Register/hooks/useWizard';
+
+function useStageRegister() {
+  const { setUserId } = useWizard();
+  const validateStage = (token: string): boolean => {
+    try {
+      const decodedToken = jwtDecode<DecodedToken>(token);
+      switch (decodedToken.stage_register) {
+        case 'COMPLETED':
+          return true;
+
+        default:
+          showModalUserStatus({
+            title: 'Cadastro de usuário incompleto',
+            description:
+              'Seu cadastro está incompleto. Após fechar o modal, você será redirecionado para a página de continuação do cadastro.',
+            action: showTemporaryLoginModal,
+          });
+          return false;
+      }
+    } catch (error) {
+      console.error('Error validating token:', error);
+      return false;
+    }
+  };
+  const getStage = (token: string): Step | undefined => {
+    try {
+      const decodedToken = jwtDecode<DecodedToken>(token);
+      setUserId(decodedToken.user_id);
+      switch (decodedToken.stage_register) {
+        case 'REGISTERED':
+          return Step.PLANO;
+        case 'PAID':
+          return Step.CERTIFICADO;
+        case 'CERTIFICATE_ADDED':
+          return Step.AGENDAMENTO;
+        default:
+          return undefined;
+      }
+    } catch (error) {
+      console.error('Error getting stage:', error);
+      return undefined;
+    }
+  };
+
+  return { validateStage, getStage };
+}
+
+export default useStageRegister;

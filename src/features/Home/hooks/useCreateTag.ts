@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/shared/hooks/use-toast';
 import { Endpoints } from '@/services/endpoints';
-import { Tag } from '@/components/ui/Tag';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { Tag } from '@/features/Home/components/Tag';
 
 interface CreateTagParams {
   name: string;
@@ -13,7 +14,7 @@ interface CreateTagParams {
 export default function useCreateTag(afterCreate: (data: Tag) => void) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const user_id = useAuth(state => state.user_id);
   return useMutation({
     mutationFn: async (tag: CreateTagParams) => {
       const { data } = await filesApi.post(Endpoints.TAGS, {
@@ -24,7 +25,6 @@ export default function useCreateTag(afterCreate: (data: Tag) => void) {
       return data;
     },
     onSuccess: data => {
-      console.log('data', data);
       queryClient.invalidateQueries({ queryKey: ['tagsByUser', user_id] });
       toast({
         title: 'Tag criada com sucesso',

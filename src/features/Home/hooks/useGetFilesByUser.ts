@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
-import { Tag } from '@/components/ui/Tag';
+import { Tag } from '@/features/Home/components/Tag';
 import useFilesFilters from './useFilesFilters';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { FileStatus } from '../types';
 
 export interface FileResponse {
   created_at: string;
@@ -10,13 +12,13 @@ export interface FileResponse {
   name: string;
   pre_signed_url: string;
   size: number;
-  status: string;
+  status: FileStatus;
   tags: Tag[];
   updated_at: string;
   user_id: string;
 }
 export default function useGetFilesByUser() {
-  const user_id = 'ENJl8XO6PbmLARBkW9xAazV0K4Zwor1QeM7Yd';
+  const user_id = useAuth(state => state.user_id);
   const { sortBy, tagIds, pageNumber } = useFilesFilters();
 
   return useQuery({
@@ -42,7 +44,13 @@ export default function useGetFilesByUser() {
         `/files/users/${user_id}?${searchParams.toString()}`
       );
 
-      return { files: data.data as FileResponse[], ...data };
+      // Garantir que os dados estão corretamente tipados
+      const files = data.data.map((file: any) => ({
+        ...file,
+        status: file.status as FileStatus,
+      }));
+
+      return { files, ...data };
     },
     staleTime: Infinity,
     enabled: !!user_id,
