@@ -29,7 +29,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
       formData.delete('fileId');
 
       const initializeResponse = await axios.post(
-        `https://staging-files-bry-sign-api.tuteladigital.com.br/initialize/${fileId}`,
+        `${import.meta.env.VITE_FILES_API_BASE_URL}/initialize/${fileId}`,
         formData,
         {
           headers: {
@@ -56,7 +56,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
             selectedCertificate
           );
           const finalizeResponse = await axios.post(
-            `https://staging-files-bry-sign-api.tuteladigital.com.br/finalize/${fileId}`,
+            `${import.meta.env.VITE_FILES_API_BASE_URL}/finalize/${fileId}`,
             data,
             {
               headers: {
