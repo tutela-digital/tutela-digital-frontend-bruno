@@ -36,7 +36,7 @@ export function usePayment() {
           phone: values.phone,
           userId: userId!,
         },
-        plan: { ...plan!, amount: Math.trunc(plan!.amount * 100) },
+        plan: { ...plan! },
       };
 
       const response = await paymentApi.post('/payments/start', payload, {
