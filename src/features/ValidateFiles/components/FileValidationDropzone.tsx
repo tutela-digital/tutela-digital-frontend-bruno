@@ -1,6 +1,5 @@
 import { useDropzone } from 'react-dropzone';
 import { useFileValidationUpload } from '../hooks/useFileValidationUpload';
-import { API_PATHS } from '@/infra/paths';
 import { Header } from './Header';
 import { FileList } from './FileList';
 import { ValidationResponse } from './ValidationResponse';
@@ -93,7 +92,7 @@ export const FileValidationDropzone: React.FC = () => {
                       ? 'Complete a verificação'
                       : 'Validar arquivos'
               }
-              onClick={() => uploadFiles(API_PATHS.VALIDATE_FILES)}
+              onClick={() => uploadFiles(import.meta.env.VITE_FILES_BRY_URL)}
               disabled={isUploading || !isComplete || !isCaptchaVerified}
               className="primary-button h-12 px-8 py-2"
             />
