@@ -134,7 +134,7 @@ export const useFileValidationUpload = () => {
         formData.append('files', file);
       });
 
-      const response = await axios.post(url, formData, {
+      const response = await axios.post(`${url}/validation`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
