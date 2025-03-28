@@ -62,6 +62,12 @@ export function useScheduling() {
     },
     onSuccess: () => {
       modal.hide();
+      toast({
+        title: 'Cadastro realizado com sucesso',
+        description:
+          'Você receberá um e-mail com mais detalhes sobre o agendamento no cartório',
+        variant: 'success',
+      });
     },
     onError: () => {
       toast({

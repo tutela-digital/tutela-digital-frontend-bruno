@@ -53,7 +53,6 @@ const TemporaryLoginModal = NiceModal.create(() => {
           title: 'Cadastro Completo',
           description:
             'Seu cadastro está completo ou aguardando reunião com o cartório, tente fazer login com seu certificado digital.',
-          action: showTemporaryLoginModal,
         });
       }
     },
