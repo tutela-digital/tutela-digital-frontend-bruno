@@ -5,6 +5,7 @@ import schedulingApi from '@/services/schedulingApi';
 import useWizard, { Step } from './useWizard';
 import useAuth from './useAuth';
 import { format, addHours } from 'date-fns';
+import { showModalAppointment } from '@/features/Login/components/ModalAppointment';
 
 export function useScheduling() {
   const { toast } = useToast();
@@ -62,6 +63,13 @@ export function useScheduling() {
     },
     onSuccess: () => {
       modal.hide();
+      toast({
+        title: 'Cadastro realizado com sucesso',
+        description:
+          'Você receberá um e-mail com mais detalhes sobre o agendamento no cartório',
+        variant: 'success',
+      });
+      if (userId) showModalAppointment({ userId });
     },
     onError: () => {
       toast({

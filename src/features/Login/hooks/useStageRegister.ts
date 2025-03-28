@@ -3,16 +3,22 @@ import { showModalUserStatus } from '../components/ModalUserStatus';
 import { DecodedToken } from './useUserStatus';
 import { showTemporaryLoginModal } from '../components/TemporaryLoginModal';
 import useWizard, { Step } from '@/features/Register/hooks/useWizard';
+import { showModalAppointment } from '../components/ModalAppointment';
 
 function useStageRegister() {
   const { setUserId } = useWizard();
+
   const validateStage = (token: string): boolean => {
     try {
       const decodedToken = jwtDecode<DecodedToken>(token);
       switch (decodedToken.stage_register) {
         case 'COMPLETED':
           return true;
-
+        case 'SCHEDULED':
+          showModalAppointment({
+            userId: decodedToken.user_id,
+          });
+          return false;
         default:
           showModalUserStatus({
             title: 'Cadastro de usuário incompleto',
