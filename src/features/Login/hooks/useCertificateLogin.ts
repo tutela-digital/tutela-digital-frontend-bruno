@@ -10,6 +10,8 @@ declare global {
       listCertificates: () => Promise<Certificate[]>;
       isNativeModuleInstalled: () => Promise<boolean>;
       promptUserToInstallNativeModule: () => Promise<boolean>;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      sign: (certificateId: string, payload: any) => Promise<any>;
     };
   }
 }
