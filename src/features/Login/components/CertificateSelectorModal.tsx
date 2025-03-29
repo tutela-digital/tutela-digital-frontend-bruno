@@ -120,14 +120,15 @@ const CertificateSelectorModal = NiceModal.create(
               setIsAuthenticated(true);
             })
             .catch(error => {
-              console.log('Erro:', error);
-              toast({
-                title: 'Erro ao validar certificado com senha',
-                description: 'Não foi possível validar o certificado',
-                variant: 'destructive',
-              });
+              console.log('Error:', error);
             });
-          if (!isAuthenticated) {
+
+          if (isAuthenticated == false) {
+            toast({
+              title: 'Erro ao validar certificado com senha',
+              description: 'Não foi possível validar o certificado',
+              variant: 'destructive',
+            });
             throw new Error('Certificado não autenticado.');
           }
           const { certificateData } = certificate;
