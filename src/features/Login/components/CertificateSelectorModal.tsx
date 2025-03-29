@@ -141,6 +141,7 @@ const CertificateSelectorModal = NiceModal.create(
           return res.data;
         } catch (error) {
           const apiError = error as ApiError;
+          console.error('Erro ao validar certificado:', apiError);
           modal.hide();
 
           if (apiError.response?.status === 401) {
