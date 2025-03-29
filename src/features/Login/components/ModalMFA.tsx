@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
@@ -26,9 +26,9 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
 
   const { mutate, isPending: isSendingCode } = useSendCode(token);
 
-  useEffect(() => {
-    mutate('SMS');
-  }, [token]);
+  // useEffect(() => {
+  //   mutate('SMS');
+  // }, [token]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

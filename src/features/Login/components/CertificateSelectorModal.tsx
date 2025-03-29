@@ -119,6 +119,8 @@ const CertificateSelectorModal = NiceModal.create(
             })
             .catch(error => {
               console.log('Erro:', error);
+              modal.hide();
+              return;
             });
           const { certificateData } = certificate;
           const res = await userApi.get<{
