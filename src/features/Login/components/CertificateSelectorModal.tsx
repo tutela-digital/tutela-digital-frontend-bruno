@@ -12,6 +12,7 @@ import { RadioButton } from 'primereact/radiobutton';
 import useUserStatus from '../hooks/useUserStatus';
 import { useToast } from '@/shared/hooks/use-toast';
 import useStageRegister from '../hooks/useStageRegister';
+import { createInitializePayload } from '@/features/Home/hooks/useFileUpload';
 
 export interface CertificateSelectorModalProps {
   certificates: Certificate[];
@@ -53,6 +54,19 @@ interface ApiError {
   };
 }
 
+declare global {
+  interface Window {
+    BryWebExtension?: {
+      isExtensionInstalled: () => Promise<boolean>;
+      listCertificates: () => Promise<Certificate[]>;
+      isNativeModuleInstalled: () => Promise<boolean>;
+      promptUserToInstallNativeModule: () => Promise<boolean>;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      sign: (certificateId: string, payload: any) => Promise<any>;
+    };
+  }
+}
+
 const CertificateSelectorModal = NiceModal.create(
   ({ certificates }: CertificateSelectorModalProps) => {
     const modal = useModal();
@@ -85,6 +99,42 @@ const CertificateSelectorModal = NiceModal.create(
     const { mutate, isPending } = useMutation({
       mutationFn: async (certificate: Certificate) => {
         try {
+          const payload = {
+            hashAlgorithm: 'SHA256',
+            signedAttributes: [
+              {
+                nonce: 38377,
+                content:
+                  'MWkwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMjUwMzI4MjIxMzM4WjAvBgkqhkiG9w0BCQQxIgQguqJ8Fi1O2Zgv1PTuTC2wy6cRRsZWhOAVoagujrfiZ0s=',
+              },
+            ],
+            nonce: 82279,
+          };
+          await window.BryWebExtension?.sign(
+            certificate.certId,
+            createInitializePayload(payload.signedAttributes[0].content)
+          )
+            .then(response => {
+              console.log('OK:', response);
+              // if (!response) {
+              //   toast({
+              //     title: 'Erro ao validar certificado com senha',
+              //     description: 'Não foi possível validar o certificado',
+              //     variant: 'destructive',
+              //   });
+              //   throw new Error('Certificado não autenticado.');
+              // }
+            })
+            .catch(error => {
+              console.log('Error:', error);
+              toast({
+                title: 'Erro ao validar certificado com senha',
+                description: 'Não foi possível validar o certificado',
+                variant: 'destructive',
+              });
+              throw error;
+            });
+
           const { certificateData } = certificate;
           const res = await userApi.get<{
             token: string;
@@ -96,6 +146,7 @@ const CertificateSelectorModal = NiceModal.create(
           return res.data;
         } catch (error) {
           const apiError = error as ApiError;
+          console.error('Erro ao validar certificado:', apiError);
           modal.hide();
 
           if (apiError.response?.status === 401) {
