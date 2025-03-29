@@ -75,7 +75,6 @@ const CertificateSelectorModal = NiceModal.create(
       useState<Certificate | null>(null);
     const { validateToken } = useUserStatus();
     const { validateStage } = useStageRegister();
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     const sortedCertificates = useMemo(() => {
       const today = new Date();
@@ -117,20 +116,25 @@ const CertificateSelectorModal = NiceModal.create(
           )
             .then(response => {
               console.log('OK:', response);
-              setIsAuthenticated(true);
+              // if (!response) {
+              //   toast({
+              //     title: 'Erro ao validar certificado com senha',
+              //     description: 'Não foi possível validar o certificado',
+              //     variant: 'destructive',
+              //   });
+              //   throw new Error('Certificado não autenticado.');
+              // }
             })
             .catch(error => {
               console.log('Error:', error);
+              toast({
+                title: 'Erro ao validar certificado com senha',
+                description: 'Não foi possível validar o certificado',
+                variant: 'destructive',
+              });
+              throw error;
             });
 
-          if (isAuthenticated == false) {
-            toast({
-              title: 'Erro ao validar certificado com senha',
-              description: 'Não foi possível validar o certificado',
-              variant: 'destructive',
-            });
-            throw new Error('Certificado não autenticado.');
-          }
           const { certificateData } = certificate;
           const res = await userApi.get<{
             token: string;
