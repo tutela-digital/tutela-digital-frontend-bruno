@@ -14,7 +14,7 @@ export function useExtensionStatus() {
   });
 
   // Usando useMutation para verificar o status da extensão
-  const { mutate: checkExtensionStatus, isLoading } = useMutation({
+  const { mutate: checkExtensionStatus } = useMutation({
     mutationFn: async (): Promise<ExtensionStatus> => {
       if (!window.BryWebExtension) {
         return {
