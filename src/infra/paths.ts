@@ -7,6 +7,7 @@ export enum Paths {
   TMP = PREFIX + '/files',
   USER_MANAGEMENT = PREFIX + '/users',
   FILES_VALIDATION = '/files/validation',
+  EXTENSION_STATUS = '/extension-status',
 }
 export const API_PATHS = {
   VALIDATE_FILES:
