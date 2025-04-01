@@ -9,6 +9,7 @@ import { ProtectedRoute } from './ProtectedRoute';
 import GlobalContext from '@/contexts/GlobalContext';
 import { UserManagement } from '@/features/UserManagement';
 import AdditionalUser from '@/features/AdditionalUser';
+import Extension from '@/shared/pages/Extension';
 
 const createProtectedRoute = (
   element: React.ReactElement
@@ -22,6 +23,7 @@ const publicRoutes: RouteObject[] = [
       { path: Paths.LOGIN, element: <Login /> },
       { path: Paths.FILES_VALIDATION, element: <ValidateFiles /> },
       { path: Paths.ADDITIONAL_USER, element: <AdditionalUser /> },
+      { path: Paths.EXTENSION_STATUS, element: <Extension /> },
     ],
   },
 ];
