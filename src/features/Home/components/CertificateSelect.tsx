@@ -1,63 +1,59 @@
-import { useCallback, memo } from 'react';
+import { useCallback, memo, useState, useEffect } from 'react';
 import { Dropdown } from 'primereact/dropdown';
+import { useCertificates } from '@/shared/hooks/useCertificates';
+import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
+import { Certificate } from '@/shared/types/certificate';
 
 export const CertificateSelect = memo<{
-  certificates: DigitalCertificate[];
   onSelectCertificate?: (certificado: DigitalCertificate) => void;
-  selectedCertificate: DigitalCertificate;
-}>(({ certificates, onSelectCertificate, selectedCertificate }) => {
-  const handleCertificateChange = useCallback(
-    (event: { value: DigitalCertificate }) => {
-      onSelectCertificate?.(event.value);
-    },
-    [onSelectCertificate]
-  );
+  selectedCertificate?: DigitalCertificate;
+}>(
+  ({
+    onSelectCertificate,
+    selectedCertificate: externalSelectedCertificate,
+  }) => {
+    const { certificates } = useCertificates();
+    const { validCertificates } = useValidCertificates(certificates);
+    console.log(validCertificates);
+    const [internalSelectedCertificate, setInternalSelectedCertificate] =
+      useState<DigitalCertificate | undefined>(externalSelectedCertificate);
 
-  return (
-    <div className="w-full space-y-2">
-      <b className="block text-center mx-auto">
-        1° Passo - Selecione um certificado para realizar a assinatura digital
-        do seu arquivo
-      </b>
+    // Sincroniza o certificado selecionado externamente com o estado interno
+    useEffect(() => {
+      if (externalSelectedCertificate) {
+        setInternalSelectedCertificate(externalSelectedCertificate);
+      }
+    }, [externalSelectedCertificate]);
 
-      <Dropdown
-        id="certificate-select"
-        value={selectedCertificate}
-        onChange={handleCertificateChange}
-        options={certificates}
-        optionLabel="label"
-        placeholder="Escolha um certificado"
-        className="w-full"
-      />
-    </div>
-  );
-});
+    const handleCertificateChange = useCallback(
+      (event: { value: DigitalCertificate }) => {
+        setInternalSelectedCertificate(event.value);
+        onSelectCertificate?.(event.value);
+      },
+      [onSelectCertificate]
+    );
 
-export interface DigitalCertificate {
-  authorityKeyIdentifier: string; // Identificador da chave da autoridade
-  birthDate: string; // Data de nascimento (se aplicável)
-  certId: string; // ID do certificado
-  certificateData: string; // Dados codificados do certificado (Base64)
-  certificateType: string; // Tipo do certificado
-  cnpj: string; // CNPJ associado (se aplicável)
-  cpf: string; // CPF associado (se aplicável)
-  email: string; // Email associado (se aplicável)
-  expirationDate: string; // Data de expiração do certificado
-  icpBrasil: boolean; // Indica se o certificado segue os padrões ICP-Brasil
-  issueDate: string; // Data de emissão do certificado
-  issuer: string; // Emissor do certificado
-  keyLength: number; // Tamanho da chave em bits
-  name: string; // Nome do proprietário do certificado
-  rg: string; // RG associado (se aplicável)
-  serialNumber: string; // Número de série do certificado
-  subject: SubjectAttribute[]; // Atributos do proprietário do certificado
-  subjectKeyIdentifier: string; // Identificador da chave do sujeito
-  trusted: boolean; // Indica se o certificado é confiável
-  validity: string; // Status de validade do certificado
+    return (
+      <div className="w-full space-y-2">
+        <b className="block text-center mx-auto">
+          1° Passo - Selecione um certificado para realizar a assinatura digital
+          do seu arquivo
+        </b>
+
+        <Dropdown
+          id="certificate-select"
+          value={externalSelectedCertificate || internalSelectedCertificate}
+          onChange={handleCertificateChange}
+          options={validCertificates}
+          optionLabel="label"
+          placeholder="Escolha um certificado"
+          className="w-full"
+        />
+      </div>
+    );
+  }
+);
+
+export interface DigitalCertificate extends Certificate {
   label: string; // Rótulo do certificado
-}
-
-interface SubjectAttribute {
-  type: string; // Tipo de atributo (ex.: "Common Name")
-  value: string; // Valor do atributo
 }

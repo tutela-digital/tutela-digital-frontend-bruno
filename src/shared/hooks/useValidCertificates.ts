@@ -45,10 +45,15 @@ export const useValidCertificates = (certificates: Certificate[]) => {
     });
   }, [certificates]);
 
-  // Filtra apenas os certificados válidos
+  // Filtra apenas os certificados válidos e adiciona a propriedade label
   const validCertificates = useMemo(() => {
     const today = new Date();
-    return sortedCertificates.filter(cert => isValidCertificate(cert, today));
+    return sortedCertificates
+      .filter(cert => isValidCertificate(cert, today))
+      .map(cert => ({
+        ...cert,
+        label: cert.name, // Usa o nome do certificado como label
+      }));
   }, [sortedCertificates]);
 
   return {
