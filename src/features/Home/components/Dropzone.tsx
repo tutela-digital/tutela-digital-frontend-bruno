@@ -71,15 +71,22 @@ const Dropzone: React.FC = React.memo(() => {
             selectedTags={selectedTags}
             setSelectedTags={setSelectedTags}
           />
-          <span>
-            <b>
-              3° Passo - Arraste e solte seus arquivos ou busque no seu
-              computador.
-            </b>
-            <br />
-          </span>
+          {selectedTags.length > 0 && (
+            <>
+              <span>
+                <b>
+                  3° Passo - Arraste e solte seus arquivos ou busque no seu
+                  computador.
+                </b>
+                <br />
+              </span>
 
-          <DropzoneContent selectedTags={selectedTags} onDrop={handleDrop} />
+              <DropzoneContent
+                selectedTags={selectedTags}
+                onDrop={handleDrop}
+              />
+            </>
+          )}
         </>
       )}
     </div>
