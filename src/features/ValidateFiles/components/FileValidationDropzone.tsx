@@ -56,7 +56,7 @@ export const FileValidationDropzone: React.FC = () => {
                 : 'Arraste e solte os arquivos aqui'}
             </span>
             <span className="text-sm text-slate-500">
-              Tamanho máximo total: 100MB
+              Tamanho máximo total: 80MB
             </span>
 
             <Button

@@ -14,6 +14,9 @@ import queryClient from '@/infra/reactQueryConfig';
 import { DigitalCertificate } from '../components/CertificateSelect';
 import { hideModalDropzone } from '../components/ModalDropzone';
 
+// Tamanho máximo permitido para upload (80MB)
+const MAX_SIZE = 80 * 1024 * 1024;
+
 export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
   const { toast } = useToast();
   const { sortBy, tagIds, pageNumber } = useFilesFilters();
@@ -92,11 +95,30 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
     },
   });
 
+  // Função para validar o tamanho do arquivo
+  const validateFileSize = useCallback(
+    (file: File): boolean => {
+      if (file.size > MAX_SIZE) {
+        toast({
+          title: 'Tamanho máximo excedido',
+          description: `O arquivo ${file.name} excede o limite de 80MB`,
+          variant: 'destructive',
+        });
+        return false;
+      }
+      return true;
+    },
+    [toast]
+  );
+
   const uploadFiles = useCallback(
     (acceptedFiles: File[], userId: string) => {
       if (selectedTags.length === 0) return;
 
       acceptedFiles.forEach(file => {
+        // Validar o tamanho do arquivo antes de prosseguir com o upload
+        if (!validateFileSize(file)) return;
+
         const fileData: FileUploadData = {
           name: file.name,
           size: file.size,
@@ -133,6 +155,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
     },
     [
       selectedTags,
+      validateFileSize,
       getPreSignedUrlMutation,
       selectedCertificate,
       initializeDigitalSign,
