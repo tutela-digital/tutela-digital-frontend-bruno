@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
+import { usePreventRefresh } from '@/shared/hooks/usePreventRefresh';
 import useGetTagsByUser from '../hooks/useGetTagsByUser';
 import useAuth from '@/features/Register/hooks/useAuth';
 import { DropzoneContent } from './DropzoneContent';
@@ -7,6 +8,7 @@ import { CertificateSelect } from './CertificateSelect';
 import { useFileUpload } from '../hooks/useFileUpload';
 import Tag from './Tag';
 import { ProgressSpinner } from 'primereact/progressspinner';
+import { Message } from 'primereact/message';
 
 export interface FileUploadData {
   name: string;
@@ -40,7 +42,14 @@ const Dropzone: React.FC = React.memo(() => {
     setSelectedCertificate(certificate);
   }, []);
 
-  if (isLoading.isPendingUpload || isLoading.isSignLoading) {
+  // Ativa a prevenção de atualização da página quando estiver carregando
+  const isLoadingActive = isLoading.isPendingUpload || isLoading.isSignLoading;
+  usePreventRefresh(
+    isLoadingActive,
+    'Operação de upload ou assinatura em andamento. Se você sair agora, o processo será interrompido.'
+  );
+
+  if (isLoadingActive) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 h-72">
         <ProgressSpinner style={{ width: '3rem', height: '3rem' }} />
@@ -49,6 +58,10 @@ const Dropzone: React.FC = React.memo(() => {
             ? 'Fazendo upload do arquivo'
             : 'Realizando a assinatura digital do arquivo'}
         </span>
+        <Message
+          severity="warn"
+          text="Operação em andamento, não atualize ou feche a página."
+        />
       </div>
     );
   }
