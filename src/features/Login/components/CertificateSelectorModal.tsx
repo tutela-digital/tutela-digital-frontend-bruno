@@ -19,6 +19,7 @@ const CertificateSelectorModal = NiceModal.create(() => {
   } = useCertificateSelection();
 
   const { sortedCertificates } = useValidCertificates(certificates);
+  const { validCertificates } = useValidCertificates(certificates);
 
   const { validateCertificate, isPending } = useCertificateValidation({
     onHideModal: modal.hide,
@@ -34,12 +35,21 @@ const CertificateSelectorModal = NiceModal.create(() => {
       className="primary-button hover:opacity-95 disabled:opacity-50"
     />
   );
+  const getAddCertificateButton = () => (
+    <Button
+      onClick={() => console.log('add certificate')}
+      label="Adicionar certificado válido"
+      className="primary-button hover:opacity-95 disabled:opacity-50"
+    />
+  );
 
   return (
     <Dialog
       visible={modal.visible}
       header="Certificados"
-      footer={getButton()}
+      footer={
+        validCertificates.length >= 1 ? getButton() : getAddCertificateButton()
+      }
       onHide={modal.hide}
     >
       <div className="sm:max-w-[600px] w-full">
