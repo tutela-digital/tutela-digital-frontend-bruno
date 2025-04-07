@@ -1,12 +1,10 @@
 import { Button } from 'primereact/button';
 import { Image } from 'primereact/image';
 import { LoginForm } from './components/LoginForm';
-import { useCertificateLogin } from './hooks/useCertificateLogin';
 import { Divider } from 'primereact/divider';
+import { showCertificateSelectorModal } from './components/CertificateSelectorModal';
 
 export default function Login() {
-  const { mutate: handleCertificateLogin, isPending } = useCertificateLogin();
-
   return (
     <div className="flex items-center w-11/12 max-w-7xl m-auto">
       <div className="w-full max-w-3xl">
@@ -21,9 +19,7 @@ export default function Login() {
         <Button
           label="Usando certificado digital"
           icon="pi pi-shield"
-          onClick={() => handleCertificateLogin()}
-          disabled={isPending}
-          aria-busy={isPending}
+          onClick={() => showCertificateSelectorModal()}
           className="primary-button w-80 h-12 hover:opacity-95 disabled:opacity-50 "
         />
         <Divider className="w-80" />
