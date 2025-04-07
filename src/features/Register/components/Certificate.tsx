@@ -1,30 +1,34 @@
 import { Button } from 'primereact/button';
-import { Step } from '../hooks/useWizard';
-import { LoadingSpinner } from '@/components/spinner';
-import { useToast } from '@/shared/hooks/use-toast';
-import { useEffect } from 'react';
-import { useCertificate } from '../hooks/useCertificate';
+import useWizard, { Step } from '../hooks/useWizard';
+
+import { useCertificates } from '@/shared/hooks/useCertificates';
+import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
+import { showModalSelecionarCertParaCadastro } from './SelectCertificate';
+import useAuth from '../hooks/useAuth';
+
+import userApi from '@/services/userApi';
+import { useQuery } from '@tanstack/react-query';
 
 export default function Certificate() {
-  const { toast } = useToast();
-  const { isLoading, isError, selectCertificate, isPending } = useCertificate();
+  const { certificates } = useCertificates();
+  const { validCertificates } = useValidCertificates(certificates);
 
-  useEffect(() => {
-    if (isError) {
-      toast({
-        title: 'Erro ao carregar certificado',
-        description: 'Tente novamente mais tarde',
-        variant: 'destructive',
-      });
-    }
-  }, [isError, toast]);
+  const userId = useWizard(state => state.userId);
+  const temporaryLogin = useWizard(state => state.temporaryLogin);
+  const setToken = useAuth(state => state.setToken);
+  const nextStep = useWizard(state => state.gotToNextStep);
 
-  if (isLoading)
-    return (
-      <div className="flex justify-center items-center">
-        <LoadingSpinner size="large" color="accent" />
-      </div>
-    );
+  const { data } = useQuery({
+    queryKey: ['jwt-from-the-temporary-login', userId],
+    queryFn: async () => {
+      const response = await userApi.post<{
+        token: string;
+      }>('/users/temporary-login', temporaryLogin);
+
+      setToken(response.data.token);
+      return response.data;
+    },
+  });
 
   return (
     <form
@@ -39,11 +43,15 @@ export default function Certificate() {
         </h1>
         <Button
           type="submit"
-          label={
-            isPending ? 'carregando...' : 'Acessar meu certificado digital'
+          label={'Acessar meu certificado digital'}
+          onClick={() =>
+            showModalSelecionarCertParaCadastro({
+              certificates: validCertificates,
+              id: userId!,
+              onSuccess: () => nextStep(),
+              token: data?.token,
+            })
           }
-          disabled={isPending}
-          onClick={() => selectCertificate()}
           className="primary-button h-12"
         />
       </div>
