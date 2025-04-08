@@ -92,7 +92,7 @@ export const FileValidationDropzone: React.FC = () => {
                       ? 'Complete a verificação'
                       : 'Validar arquivos'
               }
-              onClick={() => uploadFiles(import.meta.env.VITE_FILES_BRY_URL)}
+              onClick={() => uploadFiles()}
               disabled={isUploading || !isComplete || !isCaptchaVerified}
               className="primary-button h-12 px-8 py-2"
             />

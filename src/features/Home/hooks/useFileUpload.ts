@@ -5,7 +5,6 @@ import { useCallback, useMemo, useState } from 'react';
 import useGetPreSignedUrl from './useGetPreSignedUrl';
 import useAuth from '@/features/Register/hooks/useAuth';
 import { useMutation } from '@tanstack/react-query';
-import axios from 'axios';
 import {
   FileUploadData,
   PreSignedUrlResponse,
@@ -13,6 +12,7 @@ import {
 import queryClient from '@/infra/reactQueryConfig';
 import { DigitalCertificate } from '../components/CertificateSelect';
 import { hideModalDropzone } from '../components/ModalDropzone';
+import fileBryApi from '@/services/filesBryApi';
 
 // Tamanho máximo permitido para upload (80MB)
 const MAX_SIZE = 80 * 1024 * 1024;
@@ -35,8 +35,8 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
       // Resetar o progresso no início do upload
       setUploadProgress(0);
 
-      const initializeResponse = await axios.post(
-        `${import.meta.env.VITE_FILES_BRY_URL}/initialize/${fileId}`,
+      const initializeResponse = await fileBryApi.post(
+        `/initialize/${fileId}`,
         formData,
         {
           headers: {
@@ -74,8 +74,8 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
           // Resetar o progresso para o processo de finalização
           setUploadProgress(0);
 
-          const finalizeResponse = await axios.post(
-            `${import.meta.env.VITE_FILES_BRY_URL}/finalize/${fileId}`,
+          const finalizeResponse = await fileBryApi.post(
+            `/finalize/${fileId}`,
             data,
             {
               headers: {
@@ -119,6 +119,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
         title: 'Erro ao realizar o upload do arquivo',
         variant: 'destructive',
       });
+      hideModalDropzone();
     },
   });
 

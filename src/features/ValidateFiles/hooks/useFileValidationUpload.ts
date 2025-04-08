@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useToast } from '@/shared/hooks/use-toast';
-import axios from 'axios';
+
 import { formatFileSize } from '../utils/fileUtils';
+import fileBryApi from '@/services/filesBryApi';
 
 interface ValidationResponse {
   valid: boolean;
@@ -107,7 +108,7 @@ export const useFileValidationUpload = () => {
     }));
   };
 
-  const uploadFiles = async (url: string) => {
+  const uploadFiles = async () => {
     if (!uploadState.isCaptchaVerified) {
       toast({
         title: 'Verificação necessária',
@@ -134,7 +135,7 @@ export const useFileValidationUpload = () => {
         formData.append('files', file);
       });
 
-      const response = await axios.post(`${url}/validation`, formData, {
+      const response = await fileBryApi.post('/validation', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
