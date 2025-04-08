@@ -9,6 +9,7 @@ import { useFileUpload } from '../hooks/useFileUpload';
 import Tag from './Tag';
 import { ProgressSpinner } from 'primereact/progressspinner';
 import { Message } from 'primereact/message';
+import { ProgressBar } from 'primereact/progressbar';
 
 export interface FileUploadData {
   name: string;
@@ -28,8 +29,13 @@ const Dropzone: React.FC = React.memo(() => {
   const { data, isPending: isTagsPending } = useGetTagsByUser();
   const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
   const USER_ID = useAuth(state => state.user_id) as string;
-  const { uploadFiles, selectedTags, setSelectedTags, isLoading } =
-    useFileUpload(selectedCertificate);
+  const {
+    uploadFiles,
+    selectedTags,
+    setSelectedTags,
+    isLoading,
+    uploadProgress,
+  } = useFileUpload(selectedCertificate);
 
   const handleDrop = useCallback(
     (acceptedFiles: File[]) => {
@@ -58,9 +64,16 @@ const Dropzone: React.FC = React.memo(() => {
             ? 'Fazendo upload do arquivo'
             : 'Realizando a assinatura digital do arquivo'}
         </span>
+        <div className="w-full max-w-md">
+          <ProgressBar value={uploadProgress} />
+        </div>
         <Message
           severity="warn"
-          text="Operação em andamento, não atualize ou feche a página."
+          text={
+            isLoading.isPendingUpload
+              ? 'Upload em andamento, não feche ou atualize a página'
+              : 'Assinatura digital em andamento, não feche ou atualize a página'
+          }
         />
       </div>
     );
