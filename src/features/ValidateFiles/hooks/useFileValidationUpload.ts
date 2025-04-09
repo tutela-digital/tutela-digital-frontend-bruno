@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useToast } from '@/shared/hooks/use-toast';
-import axios from 'axios';
+
 import { formatFileSize } from '../utils/fileUtils';
+import fileBryApi from '@/services/filesBryApi';
 
 interface ValidationResponse {
   valid: boolean;
@@ -15,7 +16,7 @@ interface FileUploadState {
 }
 
 const REQUIRED_FILES = 2;
-const MAX_SIZE = 100 * 1024 * 1024; // 100MB em bytes
+const MAX_SIZE = 80 * 1024 * 1024; // 80MB em bytes
 
 export const useFileValidationUpload = () => {
   const [uploadState, setUploadState] = useState<FileUploadState>({
@@ -75,7 +76,7 @@ export const useFileValidationUpload = () => {
     if (totalSize > MAX_SIZE) {
       toast({
         title: 'Tamanho máximo excedido',
-        description: 'O tamanho total dos arquivos não pode ultrapassar 100MB',
+        description: 'O tamanho total dos arquivos não pode ultrapassar 80MB',
         variant: 'destructive',
       });
       return false;
@@ -107,7 +108,7 @@ export const useFileValidationUpload = () => {
     }));
   };
 
-  const uploadFiles = async (url: string) => {
+  const uploadFiles = async () => {
     if (!uploadState.isCaptchaVerified) {
       toast({
         title: 'Verificação necessária',
@@ -134,7 +135,7 @@ export const useFileValidationUpload = () => {
         formData.append('files', file);
       });
 
-      const response = await axios.post(`${url}/validation`, formData, {
+      const response = await fileBryApi.post('/validation', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

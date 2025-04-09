@@ -5,7 +5,6 @@ import { useCallback, useMemo, useState } from 'react';
 import useGetPreSignedUrl from './useGetPreSignedUrl';
 import useAuth from '@/features/Register/hooks/useAuth';
 import { useMutation } from '@tanstack/react-query';
-import axios from 'axios';
 import {
   FileUploadData,
   PreSignedUrlResponse,
@@ -13,11 +12,16 @@ import {
 import queryClient from '@/infra/reactQueryConfig';
 import { DigitalCertificate } from '../components/CertificateSelect';
 import { hideModalDropzone } from '../components/ModalDropzone';
+import fileBryApi from '@/services/filesBryApi';
+
+// Tamanho máximo permitido para upload (80MB)
+const MAX_SIZE = 80 * 1024 * 1024;
 
 export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
   const { toast } = useToast();
   const { sortBy, tagIds, pageNumber } = useFilesFilters();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
   const {
     mutate: getPreSignedUrlMutation,
     isPending: isPendingGetPreSignedUrl,
@@ -28,12 +32,24 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
       const fileId = formData.get('fileId')!;
       formData.delete('fileId');
 
-      const initializeResponse = await axios.post(
-        `${import.meta.env.VITE_FILES_BRY_URL}/initialize/${fileId}`,
+      // Resetar o progresso no início do upload
+      setUploadProgress(0);
+
+      const initializeResponse = await fileBryApi.post(
+        `/initialize/${fileId}`,
         formData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
+          },
+          // Adicionar monitoramento de progresso do upload
+          onUploadProgress: (progressEvent: any) => {
+            if (progressEvent.total) {
+              const percentCompleted = Math.round(
+                (progressEvent.loaded * 100) / progressEvent.total
+              );
+              setUploadProgress(percentCompleted);
+            }
           },
         }
       );
@@ -55,12 +71,24 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
             formData,
             selectedCertificate
           );
-          const finalizeResponse = await axios.post(
-            `${import.meta.env.VITE_FILES_BRY_URL}/finalize/${fileId}`,
+          // Resetar o progresso para o processo de finalização
+          setUploadProgress(0);
+
+          const finalizeResponse = await fileBryApi.post(
+            `/finalize/${fileId}`,
             data,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
+              },
+              // Adicionar monitoramento de progresso da finalização
+              onUploadProgress: (progressEvent: any) => {
+                if (progressEvent.total) {
+                  const percentCompleted = Math.round(
+                    (progressEvent.loaded * 100) / progressEvent.total
+                  );
+                  setUploadProgress(percentCompleted);
+                }
               },
             }
           );
@@ -76,6 +104,8 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
         });
     },
     onSuccess: () => {
+      // Definir progresso como 100% quando concluído com sucesso
+      setUploadProgress(100);
       toast({
         title:
           'O upload e a assinatura digital do arquivo foram realizados com sucesso',
@@ -89,14 +119,34 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
         title: 'Erro ao realizar o upload do arquivo',
         variant: 'destructive',
       });
+      hideModalDropzone();
     },
   });
+
+  // Função para validar o tamanho do arquivo
+  const validateFileSize = useCallback(
+    (file: File): boolean => {
+      if (file.size > MAX_SIZE) {
+        toast({
+          title: 'Tamanho máximo excedido',
+          description: `O arquivo ${file.name} excede o limite de 80MB`,
+          variant: 'destructive',
+        });
+        return false;
+      }
+      return true;
+    },
+    [toast]
+  );
 
   const uploadFiles = useCallback(
     (acceptedFiles: File[], userId: string) => {
       if (selectedTags.length === 0) return;
 
       acceptedFiles.forEach(file => {
+        // Validar o tamanho do arquivo antes de prosseguir com o upload
+        if (!validateFileSize(file)) return;
+
         const fileData: FileUploadData = {
           name: file.name,
           size: file.size,
@@ -133,6 +183,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
     },
     [
       selectedTags,
+      validateFileSize,
       getPreSignedUrlMutation,
       selectedCertificate,
       initializeDigitalSign,
@@ -145,10 +196,17 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
 
   const isLoading = useMemo(() => {
     return {
-      isPendingUpload: isPendingGetPreSignedUrl,
-      isSignLoading: initializeDigitalSign.isPending,
+      isPendingUpload:
+        isPendingGetPreSignedUrl ||
+        (initializeDigitalSign.isPending && uploadProgress < 100),
+      isSignLoading: initializeDigitalSign.isPending && uploadProgress === 100,
+      uploadProgress, // Adicionar o progresso do upload ao objeto isLoading
     };
-  }, [isPendingGetPreSignedUrl, initializeDigitalSign.isPending]);
+  }, [
+    isPendingGetPreSignedUrl,
+    initializeDigitalSign.isPending,
+    uploadProgress,
+  ]);
 
   return useMemo(
     () => ({
@@ -156,8 +214,9 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
       selectedTags,
       setSelectedTags,
       isLoading,
+      uploadProgress, // Expor o progresso do upload diretamente
     }),
-    [uploadFiles, selectedTags, isLoading]
+    [uploadFiles, selectedTags, isLoading, uploadProgress]
   );
 };
 

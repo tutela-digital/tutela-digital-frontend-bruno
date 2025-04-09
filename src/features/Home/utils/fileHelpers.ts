@@ -1,19 +1,36 @@
-import { FileStatus, ProcessingStatus } from '../types';
-
-const PROCESSING_STATUSES: ProcessingStatus[] = [
-  'CREATED',
-  'WAITING_UPLOAD',
-  'UPLOADED',
-  'ENCRYPTED',
-  'STORED',
-  'SENDING_TO_BLOCKCHAIN',
-];
+import { FileStatus } from '../types';
 
 export const getStatusText = (status: FileStatus): string => {
-  if (PROCESSING_STATUSES.includes(status as ProcessingStatus)) {
-    return 'Processando arquivo';
+  switch (status) {
+    case 'CREATED':
+      return 'Arquivo criado';
+    case 'WAITING_UPLOAD':
+      return 'Aguardando upload';
+    case 'UPLOADED':
+      return 'Upload efetuado';
+    case 'ENCRYPTING_FILE':
+      return 'Encriptando arquivo';
+    case 'ENCRYPTED':
+      return 'Arquivo encriptado';
+    case 'SENDING_TO_IPFS':
+      return 'Enviando arquivo para IPFS';
+    case 'STORED':
+      return 'Arquivo enviado para IPFS';
+    case 'SENDING_TO_BLOCKCHAIN':
+      return 'Arquivo processado';
+    case 'SENT_TO_BLOCKCHAIN':
+      return 'CID enviado para blockchain';
+    case 'ERROR_UPLOADING_FILE':
+      return 'Erro ao fazer upload do arquivo';
+    case 'ERROR_ENCRYPTING_FILE':
+      return 'Erro ao encriptar arquivo';
+    case 'ERROR_SENDING_FILE_TO_IPFS':
+      return 'Erro ao enviar arquivo para IPFS';
+    case 'ERROR_SENDING_FILE_TO_BLOCKCHAIN':
+      return 'Erro ao enviar CID para blockchain';
+    default:
+      return 'Status desconhecido';
   }
-  return 'Arquivo processado';
 };
 
 export const formatFileSize = (sizeInBytes: number): string => {
