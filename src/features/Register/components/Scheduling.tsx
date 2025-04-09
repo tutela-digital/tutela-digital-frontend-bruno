@@ -115,11 +115,15 @@ export default function Scheduling() {
         schedule(val);
       })}
     >
-      <div className="flex gap-4 mt-0 justify-center w-full">
+      <div className="flex flex-col gap-4 mt-0 justify-center items-center w-full">
+        <p className="max-w-3xl text-center">
+          Selecione uma data e horário para a sua reunião online com o cartório,
+          você receberá os detalhes do agendamento via e-mail.
+        </p>
         <div className="my-2 justify-center flex gap-4">
-          <div className="flex-1">
+          <div className="">
             <label className="text-gray-600 font-bold">
-              Selecione uma data
+              Selecione uma data:
             </label>
             <DayPicker
               modifiers={{
@@ -151,9 +155,9 @@ export default function Scheduling() {
               }}
             />
           </div>
-          <div className="flex-1">
+          <div className="">
             <label className="text-gray-600 font-bold">
-              Selecione o horário
+              Selecione o horário:
             </label>
             <div className="relative w-full">
               <div
