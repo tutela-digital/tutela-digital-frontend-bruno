@@ -25,6 +25,9 @@ export const DropzoneContent = React.memo<{
       />
       <div className="flex flex-col items-center justify-center gap-4">
         <span>Arraste e solte os arquivos aqui</span>
+        <span className="text-sm text-slate-500">
+          Tamanho máximo total: 80MB
+        </span>
         <Button
           label="Selecionar arquivo"
           disabled={isDisabled}

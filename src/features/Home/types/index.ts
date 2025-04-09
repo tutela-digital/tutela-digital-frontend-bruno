@@ -2,9 +2,16 @@ export type FileStatus =
   | 'CREATED'
   | 'WAITING_UPLOAD'
   | 'UPLOADED'
+  | 'ENCRYPTING_FILE'
   | 'ENCRYPTED'
+  | 'SENDING_TO_IPFS'
   | 'STORED'
   | 'SENDING_TO_BLOCKCHAIN'
+  | 'SENT_TO_BLOCKCHAIN'
+  | 'ERROR_UPLOADING_FILE'
+  | 'ERROR_ENCRYPTING_FILE'
+  | 'ERROR_SENDING_FILE_TO_IPFS'
+  | 'ERROR_SENDING_FILE_TO_BLOCKCHAIN'
   | 'PROCESSED';
 
 export type ProcessingStatus = Exclude<FileStatus, 'PROCESSED'>;

@@ -56,7 +56,7 @@ export const FileValidationDropzone: React.FC = () => {
                 : 'Arraste e solte os arquivos aqui'}
             </span>
             <span className="text-sm text-slate-500">
-              Tamanho máximo total: 100MB
+              Tamanho máximo total: 80MB
             </span>
 
             <Button
@@ -92,7 +92,7 @@ export const FileValidationDropzone: React.FC = () => {
                       ? 'Complete a verificação'
                       : 'Validar arquivos'
               }
-              onClick={() => uploadFiles(import.meta.env.VITE_FILES_BRY_URL)}
+              onClick={() => uploadFiles()}
               disabled={isUploading || !isComplete || !isCaptchaVerified}
               className="primary-button h-12 px-8 py-2"
             />

@@ -9,7 +9,3 @@ export enum Paths {
   FILES_VALIDATION = '/files/validation',
   EXTENSION_STATUS = '/extension-status',
 }
-export const API_PATHS = {
-  VALIDATE_FILES:
-    'https://staging-files-bry-sign-api.tuteladigital.com.br/validation',
-} as const;

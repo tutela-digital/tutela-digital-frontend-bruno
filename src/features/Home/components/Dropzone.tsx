@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
+import { usePreventRefresh } from '@/shared/hooks/usePreventRefresh';
 import useGetTagsByUser from '../hooks/useGetTagsByUser';
 import useAuth from '@/features/Register/hooks/useAuth';
 import { DropzoneContent } from './DropzoneContent';
@@ -7,6 +8,8 @@ import { CertificateSelect } from './CertificateSelect';
 import { useFileUpload } from '../hooks/useFileUpload';
 import Tag from './Tag';
 import { ProgressSpinner } from 'primereact/progressspinner';
+import { Message } from 'primereact/message';
+import { ProgressBar } from 'primereact/progressbar';
 
 export interface FileUploadData {
   name: string;
@@ -26,8 +29,13 @@ const Dropzone: React.FC = React.memo(() => {
   const { data, isPending: isTagsPending } = useGetTagsByUser();
   const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
   const USER_ID = useAuth(state => state.user_id) as string;
-  const { uploadFiles, selectedTags, setSelectedTags, isLoading } =
-    useFileUpload(selectedCertificate);
+  const {
+    uploadFiles,
+    selectedTags,
+    setSelectedTags,
+    isLoading,
+    uploadProgress,
+  } = useFileUpload(selectedCertificate);
 
   const handleDrop = useCallback(
     (acceptedFiles: File[]) => {
@@ -40,7 +48,14 @@ const Dropzone: React.FC = React.memo(() => {
     setSelectedCertificate(certificate);
   }, []);
 
-  if (isLoading.isPendingUpload || isLoading.isSignLoading) {
+  // Ativa a prevenção de atualização da página quando estiver carregando
+  const isLoadingActive = isLoading.isPendingUpload || isLoading.isSignLoading;
+  usePreventRefresh(
+    isLoadingActive,
+    'Operação de upload ou assinatura em andamento. Se você sair agora, o processo será interrompido.'
+  );
+
+  if (isLoadingActive) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 h-72">
         <ProgressSpinner style={{ width: '3rem', height: '3rem' }} />
@@ -49,6 +64,17 @@ const Dropzone: React.FC = React.memo(() => {
             ? 'Fazendo upload do arquivo'
             : 'Realizando a assinatura digital do arquivo'}
         </span>
+        <div className="w-full max-w-md">
+          <ProgressBar value={uploadProgress} />
+        </div>
+        <Message
+          severity="warn"
+          text={
+            isLoading.isPendingUpload
+              ? 'Upload em andamento, não feche ou atualize a página'
+              : 'Assinatura digital em andamento, não feche ou atualize a página'
+          }
+        />
       </div>
     );
   }
@@ -71,15 +97,22 @@ const Dropzone: React.FC = React.memo(() => {
             selectedTags={selectedTags}
             setSelectedTags={setSelectedTags}
           />
-          <span>
-            <b>
-              3° Passo - Arraste e solte seus arquivos ou busque no seu
-              computador.
-            </b>
-            <br />
-          </span>
+          {selectedTags.length > 0 && (
+            <>
+              <span>
+                <b>
+                  3° Passo - Arraste e solte seus arquivos ou busque no seu
+                  computador.
+                </b>
+                <br />
+              </span>
 
-          <DropzoneContent selectedTags={selectedTags} onDrop={handleDrop} />
+              <DropzoneContent
+                selectedTags={selectedTags}
+                onDrop={handleDrop}
+              />
+            </>
+          )}
         </>
       )}
     </div>

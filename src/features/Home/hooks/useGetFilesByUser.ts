@@ -23,6 +23,7 @@ export default function useGetFilesByUser() {
 
   return useQuery({
     queryKey: ['filesByUser', user_id, sortBy, tagIds, pageNumber],
+    refetchInterval: 30000, // Refetch a cada 30 segundos
     queryFn: async () => {
       const params = {
         sortBy,
@@ -45,7 +46,7 @@ export default function useGetFilesByUser() {
       );
 
       // Garantir que os dados estão corretamente tipados
-      const files = data.data.map((file: any) => ({
+      const files = data.data.map((file: FileResponse) => ({
         ...file,
         status: file.status as FileStatus,
       }));
