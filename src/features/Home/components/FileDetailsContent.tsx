@@ -42,7 +42,7 @@ export function FileDetailsContent({
       <Divider />
 
       <div className="flex items-center gap-2">
-        <span className="font-bold">Tags: </span>
+        <span className="font-bold">Categorias: </span>
         <div className="flex flex-wrap gap-2">
           {file.tags?.map(tag => (
             <Tag key={tag.id} className="bg-primary text-white">
