@@ -12,6 +12,14 @@ const BROWSER_LINKS = {
     'https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador',
 } as const;
 
+declare global {
+  interface Navigator {
+    userAgentData?: {
+      brands?: Array<{ brand: string; version: string }>;
+    };
+  }
+}
+
 /**
  * Página de configuração da extensão da BRy
  * Guia o usuário através do processo de instalação da extensão e do módulo nativo
@@ -21,10 +29,17 @@ const Extension = () => {
   const navigate = useNavigate();
 
   const detectBrowser = useMemo<BrowserType>(() => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    if (userAgent.includes('firefox')) return 'firefox';
-    if (userAgent.includes('chrome') && !userAgent.includes('edg'))
-      return 'chrome';
+    const uaData = navigator.userAgentData;
+
+    if (!uaData) return 'other';
+
+    const brands = uaData.brands?.map(b => b.brand.toLowerCase()) ?? [];
+
+    console.log(brands);
+
+    if (brands.includes('firefox')) return 'firefox';
+    if (brands.includes('chrome') && !brands.includes('edge')) return 'chrome';
+
     return 'other';
   }, []);
 
