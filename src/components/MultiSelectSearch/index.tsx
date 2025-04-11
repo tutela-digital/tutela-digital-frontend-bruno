@@ -19,7 +19,9 @@ export const MultiSelectSearch = () => {
         optionLabel="name"
         filter
         placeholder={
-          isLoading ? 'Buscando tags...' : 'Buscar documentos por tags'
+          isLoading
+            ? 'Buscando categorias...'
+            : 'Buscar documentos por categorias'
         }
         className="w-4/5"
         disabled={isLoading || !tags?.tags?.length}
@@ -28,7 +30,7 @@ export const MultiSelectSearch = () => {
         label="Buscar"
         onClick={() => setTagIdsFilter(selectedItems.map(item => item.id))}
         className="secondary-button bg-white"
-        aria-label="Buscar Tags"
+        aria-label="Buscar categorias"
       />
     </div>
   );

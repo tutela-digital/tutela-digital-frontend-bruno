@@ -62,21 +62,21 @@ const Tag: React.FC<TagProps> = ({
       <div className="block text-center mx-auto">
         {tags.length === 0 ? (
           <b>
-            2° Passo - É necessário cadastrar e selecionar ao menos uma tag para
-            enviar o arquivo.
+            2° Passo - É necessário cadastrar e selecionar ao menos uma
+            categoria para enviar o arquivo.
           </b>
         ) : (
           <b>
-            2° Passo - É necessário selecionar ao menos uma tag para enviar o
-            arquivo.
+            2° Passo - É necessário selecionar ao menos uma categoria para
+            enviar o arquivo.
           </b>
         )}
       </div>
-      <h2 className="text-md mt-4 font-bold mb-4">TAGS*</h2>
+      <h2 className="text-md mt-4 font-bold mb-4">Categorias*</h2>
 
       <div className="flex items-center gap-2 mb-4">
         <InputText
-          placeholder="Digite uma nova tag OU busque por uma tag"
+          placeholder="Digite uma nova categoria OU busque por uma categoria"
           className="flex-grow"
           value={newTag}
           onChange={e => setNewTag(e.target.value)}
@@ -84,7 +84,7 @@ const Tag: React.FC<TagProps> = ({
         />
         <Button
           icon="pi pi-plus"
-          label="Adicionar tag"
+          label="Adicionar Categoria"
           onClick={handleAddTag}
           disabled={isLoadingTags}
           className="primary-button"

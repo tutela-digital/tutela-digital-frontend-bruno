@@ -65,7 +65,7 @@ export function LoginForm() {
       <Divider className="w-80" />
 
       <Button
-        className="h-1 text-slate-950"
+        className="h-12 text-slate-950"
         onClick={() => showTemporaryLoginModal()}
         label="Já começou sua conta? Finalize aqui!"
         link

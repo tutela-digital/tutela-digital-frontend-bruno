@@ -27,7 +27,7 @@ export default function useCreateTag(afterCreate: (data: Tag) => void) {
     onSuccess: data => {
       queryClient.invalidateQueries({ queryKey: ['tagsByUser', user_id] });
       toast({
-        title: 'Tag criada com sucesso',
+        title: 'Categoria criada com sucesso',
         variant: 'success',
       });
       afterCreate(data);

@@ -1,6 +1,7 @@
 import { jwtDecode } from 'jwt-decode';
 import { showModalUserStatus } from '../components/ModalUserStatus';
 import { useDecodedToken } from './useDecodedToken';
+import { useResendActivateEmail } from './useResendActivateEmail';
 
 export interface DecodedToken {
   iss: string;
@@ -18,6 +19,7 @@ export interface DecodedToken {
 
 function useUserStatus() {
   const setDecodedToken = useDecodedToken(state => state.setDecodedToken);
+  const { resendActivateEmail } = useResendActivateEmail();
 
   const validateToken = (token: string): boolean => {
     try {
@@ -41,6 +43,10 @@ function useUserStatus() {
             title: 'Usuário pendente',
             description:
               'Conta não verificada, verifique o email para validar sua conta.',
+            secondAction: {
+              label: 'Reenviar email',
+              onClick: () => resendActivateEmail(),
+            },
           });
           return false;
 
