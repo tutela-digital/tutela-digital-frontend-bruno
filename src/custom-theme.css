@@ -38,3 +38,9 @@ input:hover {
   background-color: var(--primary-color);
   color: var(--white);
 }
+
+/* Sobreescreve z-index de dialog para garantir que o modal de extensao vai aparecer */
+
+.p-dialog-mask {
+  z-index: 100!important; /* Deve haver outra forma, porem, por hora é isso :) */
+}
