@@ -17,9 +17,9 @@ export const getStatusText = (status: FileStatus): string => {
     case 'STORED':
       return 'Arquivo enviado para IPFS';
     case 'SENDING_TO_BLOCKCHAIN':
-      return 'Arquivo processado';
+      return 'Enviando CID para blockchain';
     case 'SENT_TO_BLOCKCHAIN':
-      return 'CID enviado para blockchain';
+      return 'Arquivo processado';
     case 'ERROR_UPLOADING_FILE':
       return 'Erro ao fazer upload do arquivo';
     case 'ERROR_ENCRYPTING_FILE':
