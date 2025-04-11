@@ -6,10 +6,16 @@ interface Props {
   title: string;
   description: string;
   action?: () => void;
+  secondAction?: SecondAction;
+}
+
+interface SecondAction {
+  label: string;
+  onClick: () => void;
 }
 
 const ModalUserStatus = NiceModal.create(
-  ({ title, description, action }: Props) => {
+  ({ title, description, action, secondAction }: Props) => {
     const modal = useModal();
 
     return (
@@ -20,7 +26,14 @@ const ModalUserStatus = NiceModal.create(
         modal
         onHide={() => modal.hide}
         footer={
-          <div className="flex justify-end">
+          <div className="flex gap-2 justify-end">
+            {secondAction && (
+              <Button
+                label={secondAction.label}
+                className="secondary-button bg-transparent"
+                onClick={secondAction.onClick}
+              />
+            )}
             <Button
               label="Entendido"
               className="primary-button"
