@@ -41,6 +41,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
         {
           headers: {
             Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data',
           },
           // Adicionar monitoramento de progresso do upload
           onUploadProgress: (progressEvent: any) => {
@@ -80,6 +81,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
             {
               headers: {
                 Authorization: `Bearer ${token}`,
+                'Content-Type': 'multipart/form-data',
               },
               // Adicionar monitoramento de progresso da finalização
               onUploadProgress: (progressEvent: any) => {
