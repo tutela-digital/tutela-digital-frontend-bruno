@@ -1,13 +1,16 @@
-import useAuth from '@/features/Register/hooks/useAuth';
 import userApi from '@/services/userApi';
 import { useMutation } from '@tanstack/react-query';
+import { showModalCertificate } from '../components/ModalCertificate';
+import { useCertificates } from '@/shared/hooks/useCertificates';
+import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
 
 function useValidateMFACode(
   id: string,
   setError?: (error: string) => void,
   onSuccess?: () => void
 ) {
-  const setToken = useAuth(state => state.setToken);
+  const { certificates } = useCertificates();
+  const { validCertificates } = useValidCertificates(certificates);
   return useMutation({
     mutationFn: async (code: string) => {
       const res = await userApi.get<{ token: string }>(
@@ -25,7 +28,11 @@ function useValidateMFACode(
       setError?.('Código de confirmação inválido');
     },
     onSuccess(data) {
-      setToken(data.token!);
+      showModalCertificate({
+        id,
+        certificates: validCertificates,
+        token: data.token!,
+      });
       onSuccess?.();
     },
   });
