@@ -17,7 +17,7 @@ const ModalFinalized = NiceModal.create(() => {
     const getButton = () => (
       <Button
         onClick={handleClick}
-        title="Entendi"
+        label="Entendi"
         className="primary-button hover:opacity-95 disabled:opacity-50"
       />
     );
