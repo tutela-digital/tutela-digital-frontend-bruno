@@ -2,8 +2,8 @@ import { Navigate } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { Paths } from '../paths';
 import { useExtensionStatus } from '@/shared/hooks/useExtensionStatus';
-
-type BrowserType = 'chrome' | 'firefox' | 'other';
+import { BrowserType } from '@/shared/pages/Extension/types';
+import Bowser from 'bowser';
 
 export function ExtensionProtectedRoute({
   children,
@@ -13,22 +13,28 @@ export function ExtensionProtectedRoute({
   const extensionStatus = useExtensionStatus();
   const [isLoading, setIsLoading] = useState(true);
 
+  const browser = Bowser.getParser(window.navigator.userAgent);
+
   const detectBrowser = useMemo<BrowserType>(() => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    if (userAgent.includes('firefox')) return 'firefox';
-    if (userAgent.includes('chrome') && !userAgent.includes('edg'))
-      return 'chrome';
+    if (browser.getBrowserName() === 'Firefox') return 'firefox';
+    if (browser.getBrowserName() === 'Chrome') return 'chrome';
     return 'other';
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [browser.getBrowserName(), browser]);
 
   useEffect(() => {
-    // Pequeno delay para garantir que o status da extensão seja verificado
-    const timer = setTimeout(() => {
+    // Verificar se o status da extensão já foi carregado
+    if (extensionStatus.isChecked) {
       setIsLoading(false);
-    }, 500);
+    } else {
+      // Pequeno delay para garantir que o status da extensão seja verificado
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 500);
 
-    return () => clearTimeout(timer);
-  }, [extensionStatus]);
+      return () => clearTimeout(timer);
+    }
+  }, [extensionStatus.isChecked, extensionStatus]);
 
   if (isLoading) {
     // Pode-se adicionar um componente de loading aqui se necessário
