@@ -12,6 +12,8 @@ import { useState } from 'react';
 import { Certificate } from '@/features/Register/types';
 import { useSelectCertificate } from '@/features/Register/hooks/useSelectCertificate';
 
+import { showModalFinalized } from './ModalFinalized';
+
 export interface SelectCertificateProps {
   id: string;
   certificates: Certificate[];
@@ -44,6 +46,7 @@ const ModalCertificate = NiceModal.create(
       },
       onSuccess: async () => {
         modal.hide();
+        showModalFinalized();
       },
       onError: () => {
         toast({

@@ -28,12 +28,12 @@ function useValidateMFACode(
       setError?.('Código de confirmação inválido');
     },
     onSuccess(data) {
+      onSuccess?.();
       showModalCertificate({
         id,
         certificates: validCertificates,
         token: data.token!,
       });
-      onSuccess?.();
     },
   });
 }

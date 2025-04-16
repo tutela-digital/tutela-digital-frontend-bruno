@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,7 +7,6 @@ import { Button } from 'primereact/button';
 import { InputOtp } from 'primereact/inputotp';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
-import { Paths } from '@/infra/paths';
 import useSendCodeWithoutToken from '../hooks/useSendCodeWithoutToken';
 import useValidateMFACode from '../hooks/useValidateMFACode';
 
@@ -42,7 +40,6 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
   }
 
   const modal = useModal();
-  const navigate = useNavigate();
 
   const { mutate } = useSendCodeWithoutToken();
 
@@ -72,7 +69,6 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
       });
     },
     () => {
-      navigate(Paths.LOGIN);
       modal.hide();
     }
   );
