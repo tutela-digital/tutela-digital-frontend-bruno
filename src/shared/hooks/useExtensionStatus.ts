@@ -5,12 +5,14 @@ import { useMutation } from '@tanstack/react-query';
 interface ExtensionStatus {
   isInstalled: boolean;
   isNativeModuleInstalled: boolean;
+  isChecked: boolean;
 }
 
 export function useExtensionStatus() {
   const [status, setStatus] = useState<ExtensionStatus>({
     isInstalled: false,
     isNativeModuleInstalled: false,
+    isChecked: false,
   });
 
   // Usando useMutation para verificar o status da extensão
@@ -20,6 +22,7 @@ export function useExtensionStatus() {
         return {
           isInstalled: false,
           isNativeModuleInstalled: false,
+          isChecked: true,
         };
       }
 
@@ -31,12 +34,14 @@ export function useExtensionStatus() {
         return {
           isInstalled: isInstalled ?? false,
           isNativeModuleInstalled: isNativeModuleInstalled ?? false,
+          isChecked: true,
         };
       } catch (error) {
         console.error('Erro ao verificar status da extensão:', error);
         return {
           isInstalled: false,
           isNativeModuleInstalled: false,
+          isChecked: true,
         };
       }
     },
@@ -48,6 +53,7 @@ export function useExtensionStatus() {
       setStatus({
         isInstalled: false,
         isNativeModuleInstalled: false,
+        isChecked: true,
       });
     },
   });

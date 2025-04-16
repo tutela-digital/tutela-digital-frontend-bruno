@@ -4,6 +4,7 @@ import { useExtensionStatus } from '../../hooks/useExtensionStatus';
 import { ExtensionStatus } from './components/ExtensionStatus';
 import { InstallationInstructions } from './components/InstallationInstructions';
 import { BrowserType } from './types';
+import Bowser from 'bowser';
 
 const BROWSER_LINKS = {
   chrome:
@@ -20,13 +21,13 @@ const Extension = () => {
   const extensionStatus = useExtensionStatus();
   const navigate = useNavigate();
 
+  const browser = Bowser.getParser(window.navigator.userAgent);
+
   const detectBrowser = useMemo<BrowserType>(() => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    if (userAgent.includes('firefox')) return 'firefox';
-    if (userAgent.includes('chrome') && !userAgent.includes('edg'))
-      return 'chrome';
+    if (browser.getBrowserName() === 'Firefox') return 'firefox';
+    if (browser.getBrowserName() === 'Chrome') return 'chrome';
     return 'other';
-  }, []);
+  }, [browser.getBrowserName()]);
 
   useEffect(() => {
     if (
