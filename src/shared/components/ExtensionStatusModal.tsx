@@ -2,13 +2,27 @@ import Bowser from 'bowser';
 import { useExtensionStatus } from '../hooks/useExtensionStatus';
 import { Dialog } from 'primereact/dialog';
 import { InstallationInstructions } from './InstallationInstructions';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const ExtensionStatusModal = () => {
   const browser = Bowser.getParser(window.navigator.userAgent);
   const detectBrowser = browser.getBrowserName();
   const statusExtension = useExtensionStatus();
   const [visible, setVisible] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Pequeno delay para garantir que o status da extensão seja verificado
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [statusExtension]);
+
+  if (isLoading) {
+    return null;
+  }
 
   if (statusExtension.isInstalled && statusExtension.isNativeModuleInstalled) {
     return null;
