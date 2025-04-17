@@ -3,6 +3,7 @@ import { useExtensionStatus } from '../hooks/useExtensionStatus';
 import { Dialog } from 'primereact/dialog';
 import { InstallationInstructions } from './InstallationInstructions';
 import { useEffect, useState } from 'react';
+import { Divider } from 'primereact/divider';
 
 const ExtensionStatusModal = () => {
   const browser = Bowser.getParser(window.navigator.userAgent);
@@ -36,7 +37,7 @@ const ExtensionStatusModal = () => {
           setVisible(visible => !visible);
         }}
         visible={visible}
-        className="max-w-xl"
+        className="max-w-2xl"
       >
         <div className="flex flex-col gap-4">
           <span>
@@ -45,6 +46,7 @@ const ExtensionStatusModal = () => {
             instalar no <b> Google Chrome</b> ou <b>Mozilla Firefox</b>, demais
             navegadores não são suportados.
           </span>
+          <Divider />
           <InstallationInstructions detectBrowser={detectBrowser} />
         </div>
       </Dialog>
