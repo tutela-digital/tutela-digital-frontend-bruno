@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,7 +7,6 @@ import { Button } from 'primereact/button';
 import { InputOtp } from 'primereact/inputotp';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
-import { Paths } from '@/infra/paths';
 import useSendCodeWithoutToken from '../hooks/useSendCodeWithoutToken';
 import useValidateMFACode from '../hooks/useValidateMFACode';
 
@@ -34,6 +32,7 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
     try {
       const sanitizedBase64 = base64.trim().replace(/\s/g, '');
       decodedBase64 = JSON.parse(atob(sanitizedBase64)) as DecodedBase64;
+      console.log('Decoded Base64:', decodedBase64);
     } catch (error) {
       console.error('Error decoding base64:', error);
       decodedBase64 = { user_id: '', phone_mask: '' };
@@ -41,13 +40,17 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
   }
 
   const modal = useModal();
-  const navigate = useNavigate();
 
-  const { mutate } = useSendCodeWithoutToken(); // Remove token parameter
+  const { mutate } = useSendCodeWithoutToken();
 
   useEffect(() => {
-    mutate({ sendType: 'SMS', id: decodedBase64.user_id });
-  }, []); // Remove token dependency since it's not needed anymore
+    const sendInitialCode = async () => {
+      if (decodedBase64.user_id) {
+        await mutate({ sendType: 'SMS', id: decodedBase64.user_id });
+      }
+    };
+    sendInitialCode();
+  }, [decodedBase64.user_id, mutate]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -66,7 +69,6 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
       });
     },
     () => {
-      navigate(Paths.HOME);
       modal.hide();
     }
   );
@@ -129,6 +131,7 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
   );
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const showModalMFA = (props: { base64: string }) => {
   NiceModal.show(ModalMFA, props);
 };

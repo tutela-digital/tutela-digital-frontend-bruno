@@ -8,13 +8,8 @@ function useSendCodeWithoutToken() {
   return useMutation({
     mutationFn: async ({ sendType, id }: { sendType: 'SMS'; id: string }) => {
       const { data } = await userApi.post(
-        `/users/${id}/secret-code-additional-user`,
-        { sendType },
-        {
-          params: { sendType },
-        }
+        `/users/${id}/secret-code-additional-user?sendType=${sendType}`
       );
-
       return data;
     },
     onSuccess: () => {

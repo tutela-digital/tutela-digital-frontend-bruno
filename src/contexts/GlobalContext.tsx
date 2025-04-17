@@ -6,6 +6,7 @@ import queryClient from '../infra/reactQueryConfig';
 import NiceModal from '@ebay/nice-modal-react';
 import { Toaster } from '@/components/ui/toaster';
 import { twMerge } from 'tailwind-merge';
+import ExtensionStatusModal from '@/shared/components/ExtensionStatusModal';
 
 export default function GlobalContext(props: PropsWithChildren) {
   return (
@@ -20,7 +21,7 @@ export default function GlobalContext(props: PropsWithChildren) {
         }}
       >
         <NiceModal.Provider>{props.children}</NiceModal.Provider>
-
+        <ExtensionStatusModal />
         <Toaster />
       </PrimeReactProvider>
     </QueryClientProvider>
