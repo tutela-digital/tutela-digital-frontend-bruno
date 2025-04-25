@@ -92,7 +92,13 @@ export function useCertificateValidation({
     },
     onSuccess: async data => {
       const isValid = validateToken(data.token);
-      const isCompletedRegister = validateStage(data.token);
+      let isCompletedRegister = false;
+
+      // impede a sobreposição do modais
+      if (isValid) {
+        isCompletedRegister = validateStage(data.token);
+      }
+
       if (isValid && isCompletedRegister) {
         onHideModal?.();
         showModalMFA(data);
