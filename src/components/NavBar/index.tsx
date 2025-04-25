@@ -1,17 +1,14 @@
-import useAuth from '@/features/Register/hooks/useAuth';
-import { Paths } from '@/infra/paths';
 import { Button } from 'primereact/button';
 import { Menubar } from 'primereact/menubar';
-import { useNavigate } from 'react-router-dom';
 import { MultiSelectSearch } from '../MultiSelectSearch';
-import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
+import { useLogout } from '@/shared/hooks/useLogout';
 
 interface NavBarProps {
   variant?: 'public' | 'protected';
 }
 
 export const NavBar = ({ variant = 'public' }: NavBarProps) => {
-  const navigate = useNavigate();
+  const handleLogout = useLogout();
   const start = <img alt="logo" src={'/logo.svg'} />;
 
   if (variant === 'public') {
@@ -28,11 +25,7 @@ export const NavBar = ({ variant = 'public' }: NavBarProps) => {
           label="Sair"
           icon="pi pi-sign-out"
           className="secondary-button bg-white"
-          onClick={() => {
-            useAuth.getState().logout();
-            useDecodedToken.getState().clearDecodedToken();
-            navigate(Paths.LOGIN);
-          }}
+          onClick={handleLogout}
         />
       </header>
     );
