@@ -1,14 +1,14 @@
-import Bowser from 'bowser';
 import { useExtensionStatus } from '../hooks/useExtensionStatus';
 import { Dialog } from 'primereact/dialog';
 import { InstallationInstructions } from './InstallationInstructions';
 import { useEffect, useState } from 'react';
 import { Divider } from 'primereact/divider';
 import OtherBrowser from './OtherBrowser';
+import { useBrowserDetection } from '../hooks/useBrowserDetection';
+import { EXTENSION_MESSAGES } from '../constants/extension';
 
 const ExtensionStatusModal = () => {
-  const browser = Bowser.getParser(window.navigator.userAgent);
-  const detectBrowser = browser.getBrowserName();
+  const { name: detectBrowser, isSupported } = useBrowserDetection();
   const statusExtension = useExtensionStatus();
   const [visible, setVisible] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
@@ -25,8 +25,7 @@ const ExtensionStatusModal = () => {
   if (isLoading) {
     return null;
   }
-  const normalizedBrowser = detectBrowser.toLowerCase();
-  if (normalizedBrowser !== 'chrome' && normalizedBrowser !== 'firefox') {
+  if (!isSupported) {
     return <OtherBrowser />;
   }
 
@@ -45,12 +44,7 @@ const ExtensionStatusModal = () => {
         className="max-w-2xl"
       >
         <div className="flex flex-col gap-4">
-          <span>
-            A extensão da BRy para certificado digital não está instalada ou
-            está desabilitada no seu navegador. Siga as instruções abaixo para
-            instalar no <b> Google Chrome</b> ou <b>Mozilla Firefox</b>, demais
-            navegadores não são suportados.
-          </span>
+          <span>{EXTENSION_MESSAGES.EXTENSION_NOT_FOUND}</span>
           <Divider />
           <InstallationInstructions detectBrowser={detectBrowser} />
         </div>
