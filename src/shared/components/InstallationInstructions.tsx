@@ -7,17 +7,18 @@ export interface InstallationInstructionsProps {
   /** Links para instalação da extensão nos diferentes navegadores */
 }
 
-export const BROWSER_LINKS = {
-  Chrome:
+const BROWSER_LINKS = {
+  chrome:
     'https://chrome.google.com/webstore/detail/mbpaklahifpfndjiefdfjhmkefppocfm',
-  Firefox:
+  firefox:
     'https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador',
 };
 
 export const InstallationInstructions = ({
   detectBrowser,
 }: InstallationInstructionsProps) => {
-  const isChrome = detectBrowser === 'Chrome';
+  const normalizedBrowser = detectBrowser.toLowerCase();
+  const isChrome = normalizedBrowser === 'chrome';
 
   return (
     <div className="w-full">
@@ -36,7 +37,7 @@ export const InstallationInstructions = ({
               icon="pi pi-download"
               onClick={() =>
                 window.open(
-                  BROWSER_LINKS[isChrome ? 'Chrome' : 'Firefox'],
+                  BROWSER_LINKS[isChrome ? 'chrome' : 'firefox'],
                   '_blank'
                 )
               }

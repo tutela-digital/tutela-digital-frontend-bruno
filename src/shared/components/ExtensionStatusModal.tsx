@@ -4,6 +4,7 @@ import { Dialog } from 'primereact/dialog';
 import { InstallationInstructions } from './InstallationInstructions';
 import { useEffect, useState } from 'react';
 import { Divider } from 'primereact/divider';
+import OtherBrowser from './OtherBrowser';
 
 const ExtensionStatusModal = () => {
   const browser = Bowser.getParser(window.navigator.userAgent);
@@ -23,6 +24,10 @@ const ExtensionStatusModal = () => {
 
   if (isLoading) {
     return null;
+  }
+  const normalizedBrowser = detectBrowser.toLowerCase();
+  if (normalizedBrowser !== 'chrome' && normalizedBrowser !== 'firefox') {
+    return <OtherBrowser />;
   }
 
   if (statusExtension.isInstalled && statusExtension.isNativeModuleInstalled) {
