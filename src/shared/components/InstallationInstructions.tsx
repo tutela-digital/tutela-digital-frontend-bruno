@@ -1,42 +1,33 @@
 import { Button } from 'primereact/button';
 import { Divider } from 'primereact/divider';
+import { EXTENSION_MESSAGES, EXTENSION_LINKS } from '../constants/extension';
+import { InstallationStep } from './InstallationStep';
 
 export interface InstallationInstructionsProps {
   /** Tipo do navegador detectado */
   detectBrowser: string;
-  /** Links para instalação da extensão nos diferentes navegadores */
 }
-
-export const BROWSER_LINKS = {
-  Chrome:
-    'https://chrome.google.com/webstore/detail/mbpaklahifpfndjiefdfjhmkefppocfm',
-  Firefox:
-    'https://addons.mozilla.org/pt-BR/firefox/addon/assinatura-digital-navegador',
-};
 
 export const InstallationInstructions = ({
   detectBrowser,
 }: InstallationInstructionsProps) => {
-  const isChrome = detectBrowser === 'Chrome';
+  const normalizedBrowser = detectBrowser.toLowerCase();
+  const isChrome = normalizedBrowser === 'chrome';
 
   return (
     <div className="w-full">
       <div className="space-y-6">
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary text-white text-lg font-medium rounded-full">
-                1
-              </span>
-              <span className="font-medium">Baixe a extensão</span>
-            </div>
-
+          <InstallationStep
+            stepNumber={1}
+            title={EXTENSION_MESSAGES.DOWNLOAD_EXTENSION}
+          >
             <Button
               label={`Obter extensão para ${isChrome ? 'Chrome' : 'Firefox'}`}
               icon="pi pi-download"
               onClick={() =>
                 window.open(
-                  BROWSER_LINKS[isChrome ? 'Chrome' : 'Firefox'],
+                  EXTENSION_LINKS[isChrome ? 'chrome' : 'firefox'],
                   '_blank'
                 )
               }
@@ -44,54 +35,41 @@ export const InstallationInstructions = ({
               size="large"
             />
             <Divider />
-          </div>
+          </InstallationStep>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary text-white text-lg font-medium rounded-full">
-                2
-              </span>
-              <span className="font-medium">Confirme a instalação</span>
-            </div>
-
+          <InstallationStep
+            stepNumber={2}
+            title={EXTENSION_MESSAGES.CONFIRM_INSTALLATION}
+          >
             <p className="text-gray-600">
               Na nova janela que abrir, clique no botão{' '}
               <strong className="text-primary">
-                {isChrome ? 'USAR NO CHROME' : 'ADICIONAR AO FIREFOX'}
+                {isChrome
+                  ? EXTENSION_MESSAGES.BUTTON_LABELS.CHROME.INSTALL
+                  : EXTENSION_MESSAGES.BUTTON_LABELS.FIREFOX.INSTALL}
               </strong>{' '}
               , caso esteja apenas desabilitada, clique no botão{' '}
               <strong className="text-primary">
-                {isChrome ? 'ATIVAR AGORA' : 'ATIVAR'}
+                {isChrome
+                  ? EXTENSION_MESSAGES.BUTTON_LABELS.CHROME.ACTIVATE
+                  : EXTENSION_MESSAGES.BUTTON_LABELS.FIREFOX.ACTIVATE}
               </strong>
               {' para habilitar a extensão'}
             </p>
             <Divider />
-          </div>
+          </InstallationStep>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary text-white text-lg font-medium rounded-full">
-                3
-              </span>
-              <span className="font-medium">Configure o módulo</span>
-            </div>
-
+          <InstallationStep
+            stepNumber={3}
+            title={EXTENSION_MESSAGES.CONFIGURE_MODULE}
+          >
             <p className="text-gray-600">
-              Após a instalação, clique no ícone da extensão na barra de
-              ferramentas do navegador e siga as instruções para instalar o
-              módulo de Assinatura Digital
+              {EXTENSION_MESSAGES.CONFIGURE_MODULE_INSTRUCTIONS}
             </p>
             <Divider />
-          </div>
+          </InstallationStep>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary text-white text-lg font-medium rounded-full">
-                4
-              </span>
-              <span className="font-medium">Finalize</span>
-            </div>
-
+          <InstallationStep stepNumber={4} title={EXTENSION_MESSAGES.FINALIZE}>
             <Button
               label="Atualizar página"
               icon="pi pi-refresh"
@@ -99,7 +77,7 @@ export const InstallationInstructions = ({
               className="secondary-button bg-transparent w-full"
               size="large"
             />
-          </div>
+          </InstallationStep>
         </div>
       </div>
     </div>
