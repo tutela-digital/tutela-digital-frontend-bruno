@@ -11,6 +11,11 @@ import useSendCode from '@/features/Register/hooks/useSendCode';
 import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
 import { useDecodedToken } from '../hooks/useDecodedToken';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { DecodedToken } from '../hooks/useUserStatus';
+import { jwtDecode } from 'jwt-decode';
+import { toast } from '@/shared/hooks/use-toast';
+import { useLogout } from '@/shared/hooks/useLogout';
 
 const formSchema = z.object({
   code: z
@@ -23,12 +28,11 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const modal = useModal();
   const navigate = useNavigate();
   const { decodedToken } = useDecodedToken();
+  const logout = useLogout();
+
+  const userData = useAuth();
 
   const { mutate, isPending: isSendingCode } = useSendCode(token);
-
-  // useEffect(() => {
-  //   mutate('SMS');
-  // }, [token]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -47,8 +51,22 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
       });
     },
     () => {
-      navigate(Paths.HOME);
-      modal.hide();
+      const decodedToken = jwtDecode<DecodedToken>(userData.token!);
+      const isAuthorized =
+        decodedToken.groups.includes('MASTER') ||
+        decodedToken.groups.includes('ADDITIONAL');
+
+      if (isAuthorized) {
+        navigate(Paths.HOME);
+        modal.hide();
+      } else {
+        toast({
+          title: 'Acesso negado',
+          description: 'Você não tem permissão para acessar este sistema.',
+          variant: 'destructive',
+        });
+        logout();
+      }
     }
   );
 
