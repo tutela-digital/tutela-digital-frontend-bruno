@@ -12,7 +12,9 @@ export type FileStatus =
   | 'ERROR_ENCRYPTING_FILE'
   | 'ERROR_SENDING_FILE_TO_IPFS'
   | 'ERROR_SENDING_FILE_TO_BLOCKCHAIN'
-  | 'PROCESSED';
+  | 'PROCESSED'
+  | 'GENERATING_REPORT'
+  | 'REPORT_GENERATED';
 
 export type ProcessingStatus = Exclude<FileStatus, 'PROCESSED'>;
 

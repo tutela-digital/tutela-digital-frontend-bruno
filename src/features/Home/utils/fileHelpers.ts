@@ -28,6 +28,10 @@ export const getStatusText = (status: FileStatus): string => {
       return 'Erro ao enviar arquivo para IPFS';
     case 'ERROR_SENDING_FILE_TO_BLOCKCHAIN':
       return 'Erro ao enviar CID para blockchain';
+    case 'GENERATING_REPORT':
+      return 'Gerando relatório';
+    case 'REPORT_GENERATED':
+      return 'Relatório gerado';
     default:
       return 'Status desconhecido';
   }
