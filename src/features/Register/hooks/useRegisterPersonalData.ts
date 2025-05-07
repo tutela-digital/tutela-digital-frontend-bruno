@@ -36,7 +36,7 @@ function useRegisterPersonalData() {
         birth_date: formattedDate,
         email: modal.args?.email,
         cnpj: isCnpj,
-        ...(isCnpj && { company_name: values.company_name }),
+        ...(isCnpj && { company_name: values.company_name?.trim() }),
         accept_use_terms: values.accept_use_terms,
       });
 
