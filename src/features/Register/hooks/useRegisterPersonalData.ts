@@ -23,14 +23,21 @@ function useRegisterPersonalData() {
         accept_use_terms: TermsData[];
       }
     ) => {
+      const cleanedCpfCnpj = values.cpf_cnpj.replace(/\D/g, '');
+      const isCnpj = cleanedCpfCnpj.length > 11;
       const formattedDate = values.birth_date.split('/').reverse().join('-');
 
       const response = await userApi.post<{
         id: string;
       }>('/users/register', {
-        ...values,
+        name: values.name,
+        cpf_cnpj: cleanedCpfCnpj,
+        phone: values.phone.replace(/\D/g, ''),
         birth_date: formattedDate,
         email: modal.args?.email,
+        cnpj: isCnpj,
+        ...(isCnpj && { company_name: values.company_name?.trim() }),
+        accept_use_terms: values.accept_use_terms,
       });
 
       setTemporaryLogin({

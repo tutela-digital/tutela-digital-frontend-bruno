@@ -14,6 +14,7 @@ import { personalDataSchema } from '../../Register/schemas';
 import useStageRegister from '../hooks/useStageRegister';
 import { showModalRegister } from '@/features/Register/components/ModalRegister';
 import { showModalUserStatus } from './ModalUserStatus';
+import { InputText } from 'primereact/inputtext';
 
 const temporaryLoginSchema = personalDataSchema.pick({
   cpf_cnpj: true,
@@ -82,14 +83,13 @@ const TemporaryLoginModal = NiceModal.create(() => {
       >
         <div className="flex flex-col gap-2">
           <label htmlFor="cpf_cnpj" className="block text-slate-700 font-bold">
-            CPF
+            CPF/CNPJ
           </label>
-          <InputMask
+          <InputText
             id="cpf_cnpj"
-            placeholder="123.456.789-10"
+            placeholder="Somente números"
             {...form.register('cpf_cnpj')}
             className="w-full"
-            mask="999.999.999-99"
           />
           {form.formState.errors.cpf_cnpj && (
             <small className="p-error">
