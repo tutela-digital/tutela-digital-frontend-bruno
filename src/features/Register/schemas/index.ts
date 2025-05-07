@@ -108,8 +108,10 @@ export const paymentSchema = z.object({
   phone: z
     .string({ required_error: 'Celular é obrigatório' })
     .regex(PHONE_REGEX, 'Formato de celular inválido ((XX) 9 XXXX-XXXX)'),
-  cpf: z
+  cpf_cnpj: z
     .string({ required_error: 'CPF/CNPJ é obrigatório' })
+    .min(11, 'CPF/CNPJ deve ter no minimo 11 caracteres')
+    .max(14, 'CPF/CNPJ deve ter no máximo 14 caracteres')
     .regex(/^\d+$/, 'Digite apenas números')
     .refine(cpf => isValidCPForCNPJ(cpf), 'CPF/CNPJ inválido'),
 });
