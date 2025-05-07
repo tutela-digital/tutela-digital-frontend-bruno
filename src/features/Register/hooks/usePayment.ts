@@ -30,7 +30,8 @@ export function usePayment() {
             ...values.address,
             state: values.address.state.toUpperCase(),
           },
-          cpf: values.cpf,
+          // nao trocar o nome para cpf_cnpj, pois o backend espera cpf
+          cpf: values.cpf_cnpj,
           email: values.email.toLowerCase(),
           name: values.holder.toUpperCase(),
           phone: values.phone,

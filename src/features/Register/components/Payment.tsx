@@ -158,20 +158,19 @@ export default function Payment({ onSubmit }: PaymentProps) {
           <div className="flex justify-between">
             <div className="flex flex-col gap-2">
               <label
-                htmlFor="cpf"
+                htmlFor="cpf_cnpj"
                 className="text-slate-600 font-bold text-base"
               >
-                CPF
+                CPF/CNPJ
               </label>
               <Controller
-                name="cpf"
+                name="cpf_cnpj"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <>
-                    <InputMask
+                    <InputText
                       id={field.name}
-                      mask="999.999.999-99"
-                      placeholder="123.456.789-10"
+                      placeholder="Somente números"
                       className={classNames('w-full ', {
                         'p-invalid': fieldState.error,
                       })}
