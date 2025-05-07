@@ -1,25 +1,47 @@
-export function isValidCPF(cpf: string): boolean {
-  const cleanCPF = cpf.replace(/\D/g, '');
+export function isValidCPForCNPJ(document: string): boolean {
+  const cleanDoc = document.replace(/\D/g, '');
 
-  if (cleanCPF.length !== 11) return false;
-  if (/^(\d)\1{10}$/.test(cleanCPF)) return false;
+  if (cleanDoc.length !== 11 && cleanDoc.length !== 14) return false;
+  if (/^(\d)\1+$/.test(cleanDoc)) return false;
 
-  const cpfArray = cleanCPF.split('').map(Number);
+  const numbers = cleanDoc.split('').map(Number);
 
-  const calcFirstDigit = cpfArray
-    .slice(0, 9)
-    .reduce((acc, curr, i) => acc + curr * (10 - i), 0);
-  const firstDigit = calcFirstDigit % 11 < 2 ? 0 : 11 - (calcFirstDigit % 11);
+  if (cleanDoc.length === 11) {
+    // Validação CPF
+    const calcFirstDigit = numbers
+      .slice(0, 9)
+      .reduce((acc, curr, i) => acc + curr * (10 - i), 0);
+    const firstDigit = calcFirstDigit % 11 < 2 ? 0 : 11 - (calcFirstDigit % 11);
 
-  if (firstDigit !== cpfArray[9]) return false;
+    if (firstDigit !== numbers[9]) return false;
 
-  const calcSecondDigit = cpfArray
-    .slice(0, 10)
-    .reduce((acc, curr, i) => acc + curr * (11 - i), 0);
-  const secondDigit =
-    calcSecondDigit % 11 < 2 ? 0 : 11 - (calcSecondDigit % 11);
+    const calcSecondDigit = numbers
+      .slice(0, 10)
+      .reduce((acc, curr, i) => acc + curr * (11 - i), 0);
+    const secondDigit =
+      calcSecondDigit % 11 < 2 ? 0 : 11 - (calcSecondDigit % 11);
 
-  return secondDigit === cpfArray[10];
+    return secondDigit === numbers[10];
+  } else {
+    // Validação CNPJ
+    const weightsCNPJ1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const weightsCNPJ2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+    const calcFirstDigit = numbers
+      .slice(0, 12)
+      .reduce((acc, curr, i) => acc + curr * weightsCNPJ1[i], 0);
+    const firstDigit = calcFirstDigit % 11 < 2 ? 0 : 11 - (calcFirstDigit % 11);
+
+    if (firstDigit !== numbers[12]) return false;
+
+    const calcSecondDigit = numbers
+      .slice(0, 13)
+      .reduce((acc, curr, i) => acc + curr * weightsCNPJ2[i], 0);
+    const secondDigit =
+      calcSecondDigit % 11 < 2 ? 0 : 11 - (calcSecondDigit % 11);
+
+    return secondDigit === numbers[13];
+  }
 }
 
 export function isValidCreditCard(cardNumber: string): boolean {

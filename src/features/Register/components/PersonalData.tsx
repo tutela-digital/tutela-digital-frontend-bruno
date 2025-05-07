@@ -9,6 +9,7 @@ import { InputMask } from 'primereact/inputmask';
 import { classNames } from 'primereact/utils';
 import { showModalTerms } from './ModalTerms';
 import { TermsData, useTermsStore } from '../stores/useTermsStore';
+import { useEffect, useState } from 'react';
 
 export interface PersonalDataProps {
   onSubmit: (
@@ -20,12 +21,18 @@ export interface PersonalDataProps {
 
 function PersonalData({ onSubmit }: PersonalDataProps) {
   const { termsAccepted, termsData } = useTermsStore();
+  const [showCompanyName, setShowCompanyName] = useState(false);
 
   const form = useForm<z.infer<typeof personalDataSchema>>({
     resolver: zodResolver(personalDataSchema),
     mode: 'onBlur',
     criteriaMode: 'all',
   });
+
+  useEffect(() => {
+    const cpfCnpjValue = form.getValues('cpf_cnpj')?.replace(/\D/g, '') || '';
+    setShowCompanyName(cpfCnpjValue.length > 11);
+  }, [form.watch('cpf_cnpj')]);
 
   const handleSubmit = (data: z.infer<typeof personalDataSchema>) => {
     if (!termsAccepted) {
@@ -71,12 +78,11 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
             htmlFor="cpf_cnpj"
             className="text-slate-600 font-bold text-base"
           >
-            CPF
+            CPF/CNPJ
           </label>
-          <InputMask
+          <InputText
             id="cpf_cnpj"
-            mask="999.999.999-99"
-            placeholder="123.456.789-10"
+            placeholder="Somente números"
             className={classNames('w-full', getFormErrorClass('cpf_cnpj'))}
             {...form.register('cpf_cnpj')}
           />
@@ -86,6 +92,31 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
             </small>
           )}
         </div>
+
+        {showCompanyName && (
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="company_name"
+              className="text-slate-600 font-bold text-base"
+            >
+              Razão social
+            </label>
+            <InputText
+              id="company_name"
+              placeholder="Razão social"
+              className={classNames(
+                'w-full',
+                getFormErrorClass('company_name')
+              )}
+              {...form.register('company_name')}
+            />
+            {form.formState.errors.company_name && (
+              <small className="text-red-500">
+                {form.formState.errors.company_name.message}
+              </small>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-col gap-2">
           <label htmlFor="phone" className="text-slate-600 font-bold text-base">

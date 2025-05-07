@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isValidCPF, isValidCreditCard } from '../validators';
+import { isValidCPForCNPJ, isValidCreditCard } from '../validators';
 
 // Regex constants
 export const CARD_NUMBER_REGEX = /^\d{4}-\d{4}-\d{4}-\d{4}$/;
@@ -42,11 +42,13 @@ export const personalDataSchema = z.object({
     .min(3, 'Nome deve ter no mínimo 3 caracteres')
     .max(100, 'Nome deve ter no máximo 100 caracteres')
     .regex(/^[a-zA-ZÀ-ÿ\s]*$/, 'Nome deve conter apenas letras e espaços'),
+  company_name: z.string().optional(),
   cpf_cnpj: z
     .string({ required_error: 'CPF é obrigatório' })
-    .length(14, 'CPF deve ter 14 caracteres incluindo pontos e traço')
-    .regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, 'Formato de CPF inválido')
-    .refine(cpf => isValidCPF(cpf), 'CPF inválido'),
+    .min(11, 'CPF/CNPJ deve ter no minimo 11 caracteres')
+    .max(14, 'CPF/CNPJ deve ter no máximo 14 caracteres')
+    .regex(/^\d+$/, 'Digite apenas números')
+    .refine(cpf => isValidCPForCNPJ(cpf), 'CPF/CNPJ inválido'),
   phone: z
     .string({ required_error: 'Celular é obrigatório' })
     .length(
@@ -107,7 +109,7 @@ export const paymentSchema = z.object({
     .string({ required_error: 'Celular é obrigatório' })
     .regex(PHONE_REGEX, 'Formato de celular inválido ((XX) 9 XXXX-XXXX)'),
   cpf: z
-    .string({ required_error: 'CPF é obrigatório' })
-    .regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, 'Formato de CPF inválido')
-    .refine(cpf => isValidCPF(cpf), 'CPF inválido'),
+    .string({ required_error: 'CPF/CNPJ é obrigatório' })
+    .regex(/^\d+$/, 'Digite apenas números')
+    .refine(cpf => isValidCPForCNPJ(cpf), 'CPF/CNPJ inválido'),
 });
