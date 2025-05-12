@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import filesApi from '../../../services/filesApi';
 import { Endpoints } from '@/services/endpoints';
+import useBrowser from '@/features/Register/hooks/useBrowser';
 
 interface FileProps {
   name: string;
@@ -8,6 +9,13 @@ interface FileProps {
   extension: string;
   user_id: string;
   tag_ids: string[];
+  additional_information?: {
+    ip: string | null;
+    browser: string;
+    so: string; // Representa o sistema operacional (os)
+    latitude: string | null;
+    longitude: string | null;
+  };
 }
 
 interface PreSignedUrlResponse {
@@ -29,6 +37,8 @@ interface PreSignedUrlResponse {
 }
 
 export default function useGetPreSignedUrl() {
+  const { browserInfo } = useBrowser();
+
   return useMutation<PreSignedUrlResponse, Error, FileProps>({
     mutationFn: async ({
       name,
@@ -36,7 +46,19 @@ export default function useGetPreSignedUrl() {
       extension,
       user_id,
       tag_ids,
+      additional_information,
     }: FileProps) => {
+      // Usar as informações do browser se não forem fornecidas explicitamente
+      const browserData = additional_information || {
+        ip: browserInfo?.ip || null,
+        browser: browserInfo?.browser || '',
+        so: browserInfo?.os || '', // Mapeia 'os' do browserInfo para 'so' na interface
+        latitude: browserInfo?.latitude ? String(browserInfo.latitude) : null,
+        longitude: browserInfo?.longitude
+          ? String(browserInfo.longitude)
+          : null,
+      };
+
       const response = await filesApi.post<PreSignedUrlResponse>(
         Endpoints.FILES,
         {
@@ -45,6 +67,7 @@ export default function useGetPreSignedUrl() {
           extension,
           user_id,
           tag_ids,
+          additional_information: browserData,
         }
       );
 

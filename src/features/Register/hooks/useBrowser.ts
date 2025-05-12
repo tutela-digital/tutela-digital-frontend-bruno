@@ -11,6 +11,22 @@ function useBrowser() {
         const browser = navigator.userAgent;
         const os = navigator.platform;
 
+        // Obter IP do usuário usando serviço externo
+        let ip: string | null = null;
+        try {
+          const ipResponse = await fetch('https://checkip.amazonaws.com/');
+          const ipText = await ipResponse.text();
+          // O serviço retorna apenas o IP como texto, precisamos remover espaços em branco e quebras de linha
+          ip = ipText.trim();
+        } catch (ipError) {
+          toast({
+            title: 'Erro ao obter IP',
+            description: 'Não foi possível obter seu endereço IP',
+            variant: 'destructive',
+          });
+          console.error('Error getting IP address:', ipError);
+        }
+
         const getPosition = (): Promise<GeolocationPosition> => {
           return new Promise((resolve, reject) => {
             navigator.geolocation.getCurrentPosition(resolve, reject);
@@ -34,7 +50,7 @@ function useBrowser() {
           console.error('Error getting geolocation:', geoError);
         }
 
-        return { browser, os, latitude, longitude };
+        return { browser, os, latitude, longitude, ip };
       } catch (error) {
         toast({
           title: 'Erro ao obter informações',
