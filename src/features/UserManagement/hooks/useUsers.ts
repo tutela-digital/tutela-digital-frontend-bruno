@@ -3,6 +3,7 @@ import userApi from '@/services/userApi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
+import useBrowser from '@/features/Register/hooks/useBrowser';
 
 export interface User {
   name: string;
@@ -15,6 +16,7 @@ export interface User {
 const useUsers = () => {
   const { toast } = useToast();
   const { decodedToken } = useDecodedToken();
+  const { browserInfo } = useBrowser();
 
   // Query para listar usuários
   const {
@@ -40,7 +42,17 @@ const useUsers = () => {
     mutationFn: async (values: Omit<User, 'id'>) => {
       const response = await userApi.post<User>(
         `/users/${decodedToken?.user_id}/additional-users`,
-        values
+        {
+          ...values,
+          accept_use_terms: [
+            {
+              browser: browserInfo?.browser,
+              os: browserInfo?.os,
+              latitude: browserInfo?.latitude,
+              longitude: browserInfo?.longitude,
+            },
+          ],
+        }
       );
       return response.data;
     },
