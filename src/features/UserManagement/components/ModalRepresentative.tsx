@@ -127,9 +127,8 @@ const ModalRepresentative = NiceModal.create<{ user?: User }>(props => {
               >
                 CPF/CNPJ
               </label>
-              <InputMask
+              <InputText
                 id="cpf_cnpj"
-                mask="999.999.999-99"
                 placeholder="000.000.000-00"
                 className={classNames('w-full', getFormErrorClass('cpf_cnpj'))}
                 {...form.register('cpf_cnpj')}

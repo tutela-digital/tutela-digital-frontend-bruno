@@ -5,7 +5,7 @@ import useAuth from './useAuth';
 function useValidateMFACode(
   token: string,
   setError?: (error: string) => void,
-  onSuccess?: () => void
+  onSuccess?: (token: string) => void
 ) {
   const setToken = useAuth(state => state.setToken);
   return useMutation({
@@ -19,14 +19,20 @@ function useValidateMFACode(
         },
       });
 
+      // Garantir que o token está presente na resposta
+      if (!res.data.token) {
+        throw new Error('Token não encontrado na resposta');
+      }
+
       return res.data;
     },
     onError: () => {
       setError?.('Código de confirmação inválido');
     },
     onSuccess(data) {
+      // console.log('Token recebido da API:', data.token);
       setToken(data.token!);
-      onSuccess?.();
+      onSuccess?.(data.token!);
     },
   });
 }
