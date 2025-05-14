@@ -47,7 +47,7 @@ const useUsers = () => {
           accept_use_terms: [
             {
               browser: browserInfo?.browser,
-              os: browserInfo?.os,
+              so: browserInfo?.os,
               latitude: browserInfo?.latitude,
               longitude: browserInfo?.longitude,
             },
