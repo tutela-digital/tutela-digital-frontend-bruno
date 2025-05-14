@@ -11,7 +11,6 @@ import useSendCode from '@/features/Register/hooks/useSendCode';
 import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
 import { useDecodedToken } from '../hooks/useDecodedToken';
-import useAuth from '@/features/Register/hooks/useAuth';
 import { DecodedToken } from '../hooks/useUserStatus';
 import { jwtDecode } from 'jwt-decode';
 import { toast } from '@/shared/hooks/use-toast';
@@ -30,8 +29,8 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const { decodedToken } = useDecodedToken();
   const logout = useLogout();
 
-  const userData = useAuth();
-
+  // Usaremos diretamente o token retornado pela API após validação do código MFA
+  const { setDecodedToken } = useDecodedToken();
   const { mutate, isPending: isSendingCode } = useSendCode(token);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -50,19 +49,44 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
         message: error,
       });
     },
-    () => {
-      const decodedToken = jwtDecode<DecodedToken>(userData.token!);
-      const isAuthorized =
-        decodedToken.groups.includes('MASTER') ||
-        decodedToken.groups.includes('ADDITIONAL');
+    newToken => {
+      // Usar o novo token retornado pela API após validação do código MFA
+      //console.log('Token recebido após validação MFA:', newToken);
 
-      if (isAuthorized) {
-        navigate(Paths.HOME);
-        modal.hide();
-      } else {
+      try {
+        const decodedToken = jwtDecode<DecodedToken>(newToken);
+        // console.log('Token decodificado:', decodedToken);
+
+        // Atualizar o token decodificado no estado global
+        setDecodedToken(decodedToken);
+
+        const isAuthorized =
+          decodedToken.groups.includes('MASTER') ||
+          decodedToken.groups.includes('ADDITIONAL');
+
+        console.log(
+          'Usuário autorizado:',
+          isAuthorized,
+          'Grupos:',
+          decodedToken.groups
+        );
+
+        if (isAuthorized) {
+          navigate(Paths.HOME);
+          modal.hide();
+        } else {
+          toast({
+            title: 'Acesso negado',
+            description: 'Você não tem permissão para acessar este sistema.',
+            variant: 'destructive',
+          });
+          logout();
+        }
+      } catch (error) {
+        console.error('Erro ao decodificar token:', error);
         toast({
-          title: 'Acesso negado',
-          description: 'Você não tem permissão para acessar este sistema.',
+          title: 'Erro de autenticação',
+          description: 'Ocorreu um erro ao processar sua autenticação.',
           variant: 'destructive',
         });
         logout();

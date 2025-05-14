@@ -5,16 +5,16 @@ import { useCertificates } from '@/shared/hooks/useCertificates';
 import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
 
 function useValidateMFACode(
-  id: string,
+  userId: string,
   setError?: (error: string) => void,
-  onSuccess?: () => void
+  onSuccess?: (token: string) => void
 ) {
   const { certificates } = useCertificates();
   const { validCertificates } = useValidCertificates(certificates);
   return useMutation({
     mutationFn: async (code: string) => {
       const res = await userApi.get<{ token: string }>(
-        `/users/${id}/secret-code-additional-user`,
+        `/users/${userId}/secret-code-additional-user`,
         {
           params: {
             code,
@@ -28,9 +28,9 @@ function useValidateMFACode(
       setError?.('Código de confirmação inválido');
     },
     onSuccess(data) {
-      onSuccess?.();
+      onSuccess?.(data.token!);
       showModalCertificate({
-        id,
+        id: userId,
         certificates: validCertificates,
         token: data.token!,
       });
