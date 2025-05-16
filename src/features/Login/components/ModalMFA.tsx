@@ -1,11 +1,10 @@
-// import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Dialog } from 'primereact/dialog';
 import { Button } from 'primereact/button';
-import { InputOtp } from 'primereact/inputotp';
+import { OTPInput } from 'input-otp';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import useSendCode from '@/features/Register/hooks/useSendCode';
 import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
@@ -15,6 +14,12 @@ import { DecodedToken } from '../hooks/useUserStatus';
 import { jwtDecode } from 'jwt-decode';
 import { toast } from '@/shared/hooks/use-toast';
 import { useLogout } from '@/shared/hooks/useLogout';
+
+/**
+ * Este componente precisa ser refatorado, sendo dividido em componentes menores,
+ * a parte logica deve ser isolada em um hook,
+ * e a parte visual em um componente separado.
+ */
 
 const formSchema = z.object({
   code: z
@@ -38,7 +43,7 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
     defaultValues: {
       code: '',
     },
-    mode: 'onBlur',
+    mode: 'onSubmit',
   });
 
   const { mutate: validateMFACode, isPending } = useValidateMFACode(
@@ -123,16 +128,32 @@ const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
             control={form.control}
             render={({ field, fieldState }) => (
               <div className="flex flex-col gap-4 items-center w-full">
-                <InputOtp
+                <OTPInput
                   {...field}
-                  length={6}
-                  integerOnly
-                  value={field.value}
-                  onChange={e => field.onChange(e.value)}
+                  autoFocus
+                  maxLength={6}
+                  containerClassName="flex gap-1" // Adicionado para layout horizontal
+                  render={({ slots }) => (
+                    <>
+                      {slots.map((slot, idx) => (
+                        <div
+                          key={idx}
+                          {...slot}
+                          className={`flex h-12 w-12 items-center justify-center rounded border text-lg ${slot.isActive ? 'border-primary ring-1 ring-primary' : 'border-gray-300'}`}
+                        >
+                          {slot.char || slot.placeholderChar}
+                        </div>
+                      ))}
+                    </>
+                  )}
+                  onChange={(value: string) => field.onChange(value)}
                 />
-                {fieldState.error && (
-                  <small className="p-error">{fieldState.error.message}</small>
-                )}
+                {(fieldState.isTouched || form.formState.isSubmitted) &&
+                  fieldState.error && (
+                    <small className="p-error">
+                      {fieldState.error.message}
+                    </small>
+                  )}
               </div>
             )}
           />
