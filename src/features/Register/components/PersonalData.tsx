@@ -119,6 +119,43 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
         )}
 
         <div className="flex flex-col gap-2">
+          <label
+            htmlFor="civil_state"
+            className="text-slate-600 font-bold text-base"
+          >
+            Estado Civil
+          </label>
+          <InputText
+            id="civil_state"
+            placeholder="Solteiro, Casado, Divorciado..."
+            className={classNames('w-full', getFormErrorClass('civil_state'))}
+            {...form.register('civil_state')}
+          />
+          {form.formState.errors.civil_state && (
+            <small className="text-red-500">
+              {form.formState.errors.civil_state.message}
+            </small>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="job" className="text-slate-600 font-bold text-base">
+            Profissão
+          </label>
+          <InputText
+            id="job"
+            placeholder="CEO, Prefeito, Advogado..."
+            className={classNames('w-full', getFormErrorClass('job'))}
+            {...form.register('job')}
+          />
+          {form.formState.errors.job && (
+            <small className="text-red-500">
+              {form.formState.errors.job.message}
+            </small>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-2">
           <label htmlFor="phone" className="text-slate-600 font-bold text-base">
             Celular (WhatsApp)
           </label>
