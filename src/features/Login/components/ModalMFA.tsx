@@ -19,7 +19,6 @@ import { useLogout } from '@/shared/hooks/useLogout';
  * Este componente precisa ser refatorado, sendo dividido em componentes menores,
  * a parte logica deve ser isolada em um hook,
  * e a parte visual em um componente separado.
- *
  */
 
 const formSchema = z.object({
