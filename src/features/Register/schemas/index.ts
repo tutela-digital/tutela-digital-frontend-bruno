@@ -69,6 +69,18 @@ export const personalDataSchema = z.object({
       const age = today.getFullYear() - birthDate.getFullYear();
       return age >= 18;
     }, 'Você deve ter pelo menos 18 anos'),
+  civil_state: z
+    .string({ required_error: 'Estado civil é obrigatório' })
+    .min(3, 'Estado civil deve ter no mínimo 3 caracteres')
+    .max(100, 'Estado civil deve ter no máximo 100 caracteres')
+    .regex(
+      /^[a-zA-ZÀ-ÿ\s]*$/,
+      'Estado civil deve conter apenas letras e espaços'
+    ),
+  job: z
+    .string({ required_error: 'Profissão é obrigatório' })
+    .min(3, 'Profissão deve ter no mínimo 3 caracteres')
+    .max(100, 'Profissão deve ter no máximo 100 caracteres'),
 });
 
 // Pagamento Schema
