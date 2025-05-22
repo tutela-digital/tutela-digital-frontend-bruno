@@ -33,7 +33,7 @@ function useRegisterPersonalData() {
         name: values.name,
         cpf_cnpj: cleanedCpfCnpj,
         civil_state: values.civil_state,
-        job: values.job,
+        profession: values.profession,
         phone: values.phone.replace(/\D/g, ''),
         birth_date: formattedDate,
         email: modal.args?.email,

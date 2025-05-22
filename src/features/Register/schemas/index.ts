@@ -77,7 +77,7 @@ export const personalDataSchema = z.object({
       /^[a-zA-ZÀ-ÿ\s]*$/,
       'Estado civil deve conter apenas letras e espaços'
     ),
-  job: z
+  profession: z
     .string({ required_error: 'Profissão é obrigatório' })
     .min(3, 'Profissão deve ter no mínimo 3 caracteres')
     .max(100, 'Profissão deve ter no máximo 100 caracteres'),

@@ -10,6 +10,7 @@ import { classNames } from 'primereact/utils';
 import { showModalTerms } from './ModalTerms';
 import { TermsData, useTermsStore } from '../stores/useTermsStore';
 import { useEffect, useState } from 'react';
+import { Dropdown } from 'primereact/dropdown';
 
 export interface PersonalDataProps {
   onSubmit: (
@@ -18,6 +19,15 @@ export interface PersonalDataProps {
     }
   ) => void;
 }
+
+// SINGLE, MARRIED, DIVORCED, WIDOWED, SEPARETED
+const CIVIL_STATES = {
+  SINGLE: 'Solteiro',
+  MARRIED: 'Casado',
+  DIVORCED: 'Divorciado',
+  WIDOWED: 'Viúvo',
+  SEPARATED: 'Separado',
+};
 
 function PersonalData({ onSubmit }: PersonalDataProps) {
   const { termsAccepted, termsData } = useTermsStore();
@@ -125,11 +135,28 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
           >
             Estado Civil
           </label>
-          <InputText
+          <Dropdown
             id="civil_state"
-            placeholder="Solteiro, Casado, Divorciado..."
+            options={Object.entries(CIVIL_STATES).map(([, value]) => ({
+              label: value,
+              value: value,
+            }))}
+            optionValue="value"
+            optionLabel="label"
+            placeholder="Selecione o estado civil"
             className={classNames('w-full', getFormErrorClass('civil_state'))}
-            {...form.register('civil_state')}
+            value={
+              CIVIL_STATES[
+                form.watch('civil_state') as keyof typeof CIVIL_STATES
+              ]
+            }
+            onChange={e => {
+              const selectedKey = Object.keys(CIVIL_STATES).find(
+                key =>
+                  CIVIL_STATES[key as keyof typeof CIVIL_STATES] === e.value
+              );
+              form.setValue('civil_state', selectedKey as string);
+            }}
           />
           {form.formState.errors.civil_state && (
             <small className="text-red-500">
@@ -139,18 +166,21 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="job" className="text-slate-600 font-bold text-base">
+          <label
+            htmlFor="profession"
+            className="text-slate-600 font-bold text-base"
+          >
             Profissão
           </label>
           <InputText
-            id="job"
+            id="profession"
             placeholder="CEO, Prefeito, Advogado..."
-            className={classNames('w-full', getFormErrorClass('job'))}
-            {...form.register('job')}
+            className={classNames('w-full', getFormErrorClass('profession'))}
+            {...form.register('profession')}
           />
-          {form.formState.errors.job && (
+          {form.formState.errors.profession && (
             <small className="text-red-500">
-              {form.formState.errors.job.message}
+              {form.formState.errors.profession.message}
             </small>
           )}
         </div>
