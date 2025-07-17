@@ -30,7 +30,7 @@ interface TermsProps {
 export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
   const { data: terms } = useTerms();
   const { browserInfo } = useBrowser();
-  const pdfContainerRef = useRef<HTMLDivElement>(null);
+  const pdfContainerRef = useRef<HTMLDivElement>(null!);
   const isFullyScrolled = useScrollDetection(pdfContainerRef);
 
   const form = useForm<TermsProps>({

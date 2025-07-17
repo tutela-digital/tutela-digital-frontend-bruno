@@ -8,7 +8,7 @@ import { useLogout } from '@/shared/hooks/useLogout';
 const INACTIVITY_TIMEOUT_MINUTES = 5;
 
 interface ProtectedRouteProps {
-  children: JSX.Element;
+  children: React.ReactElement;
 }
 
 /**
