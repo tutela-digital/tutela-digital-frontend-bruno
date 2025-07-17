@@ -5,10 +5,10 @@ import { SideMenu } from '@/components/SideMenu';
 
 export default function Layout() {
   return (
-    <div className="grid grid-rows-layout h-screen">
+    <div className="flex h-screen flex-col">
       <NavBar variant="protected" />
 
-      <section className="flex">
+      <section className="flex flex-1">
         <SideMenu />
         <main className="w-full">
           <Outlet />
