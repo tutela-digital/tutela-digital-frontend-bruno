@@ -1,5 +1,7 @@
 import { jwtDecode } from 'jwt-decode';
+
 import { showModalUserStatus } from '../components/ModalUserStatus';
+
 import { useDecodedToken } from './useDecodedToken';
 import { useResendActivateEmail } from './useResendActivateEmail';
 

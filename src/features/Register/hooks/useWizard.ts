@@ -1,13 +1,16 @@
 import { create } from 'zustand';
+
 import { Plan } from '../types';
 
-export enum Step {
-  DADOS_PESSOAIS = 'dados_pessoais',
-  PLANO = 'plano',
-  PAGAMENTO = 'pagamento',
-  AGENDAMENTO = 'agendamento',
-  CERTIFICADO = 'certificado',
-}
+export const Step = {
+  DADOS_PESSOAIS: 'dados_pessoais',
+  PLANO: 'plano',
+  PAGAMENTO: 'pagamento',
+  AGENDAMENTO: 'agendamento',
+  CERTIFICADO: 'certificado',
+} as const;
+
+export type Step = (typeof Step)[keyof typeof Step];
 
 type Steps = {
   id: number;

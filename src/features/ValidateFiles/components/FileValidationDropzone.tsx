@@ -1,11 +1,14 @@
 import { useDropzone } from 'react-dropzone';
-import { useFileValidationUpload } from '../hooks/useFileValidationUpload';
-import { Header } from './Header';
-import { FileList } from './FileList';
-import { ValidationResponse } from './ValidationResponse';
 import ReCAPTCHA from 'react-google-recaptcha';
+
 import { Button } from 'primereact/button';
 import { Message } from 'primereact/message';
+
+import { useFileValidationUpload } from '../hooks/useFileValidationUpload';
+
+import { FileList } from './FileList';
+import { Header } from './Header';
+import { ValidationResponse } from './ValidationResponse';
 
 export const FileValidationDropzone: React.FC = () => {
   const {

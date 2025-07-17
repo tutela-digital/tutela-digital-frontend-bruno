@@ -1,5 +1,6 @@
-import useAuth from '@/features/Register/hooks/useAuth';
 import axios from 'axios';
+
+import useAuth from '@/features/Register/hooks/useAuth';
 
 const filesApi = axios.create({
   baseURL: import.meta.env.VITE_FILES_API_BASE_URL,

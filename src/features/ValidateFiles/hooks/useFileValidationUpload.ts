@@ -1,8 +1,9 @@
 import { useState } from 'react';
+
+import fileBryApi from '@/services/filesBryApi';
 import { useToast } from '@/shared/hooks/use-toast';
 
 import { formatFileSize } from '../utils/fileUtils';
-import fileBryApi from '@/services/filesBryApi';
 
 interface ValidationResponse {
   valid: boolean;

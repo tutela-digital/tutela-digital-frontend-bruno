@@ -1,10 +1,12 @@
-import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
+import { useNavigate } from 'react-router-dom';
+
 import { Avatar } from 'primereact/avatar';
 // import { Button } from 'primereact/button';
 import { Menu } from 'primereact/menu';
+
+import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
 // import { ProgressBar } from 'primereact/progressbar';
 import { Paths } from '@/infra/paths';
-import { useNavigate } from 'react-router-dom';
 
 export const SideMenu = () => {
   const { decodedToken } = useDecodedToken();

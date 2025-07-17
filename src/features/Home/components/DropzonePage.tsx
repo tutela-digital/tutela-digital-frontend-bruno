@@ -1,6 +1,8 @@
-import { showModalDropzone } from '@/features/Home/components/ModalDropzone';
 import React from 'react';
+
 import { Button } from 'primereact/button';
+
+import { showModalDropzone } from '@/features/Home/components/ModalDropzone';
 
 export interface DropzonePageProps {
   children: React.ReactNode;

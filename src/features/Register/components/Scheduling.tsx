@@ -1,15 +1,19 @@
-import { ptBR } from 'date-fns/locale';
 import { useEffect, useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
-import 'react-day-picker/style.css';
-import { Step } from '../hooks/useWizard';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useToast } from '@/shared/hooks/use-toast';
-import { useScheduling } from '../hooks/useScheduling';
-import { RadioButton } from 'primereact/radiobutton';
+import { ptBR } from 'date-fns/locale';
 import { ProgressSpinner } from 'primereact/progressspinner';
+import { RadioButton } from 'primereact/radiobutton';
+import { z } from 'zod';
+
+import { useToast } from '@/shared/hooks/use-toast';
+
+import { useScheduling } from '../hooks/useScheduling';
+import { Step } from '../hooks/useWizard';
+
+import 'react-day-picker/style.css';
 
 const schedulingSchema = z.object({
   id: z.string({ message: 'Campo obrigatório' }),

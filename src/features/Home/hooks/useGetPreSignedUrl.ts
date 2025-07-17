@@ -1,7 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import filesApi from '../../../services/filesApi';
-import { Endpoints } from '@/services/endpoints';
+
 import useBrowser from '@/features/Register/hooks/useBrowser';
+import { Endpoints } from '@/services/endpoints';
+
+import filesApi from '../../../services/filesApi';
 
 interface FileProps {
   name: string;

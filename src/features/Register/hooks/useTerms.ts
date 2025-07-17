@@ -1,5 +1,7 @@
-import userApi from '@/services/userApi';
 import { useQuery } from '@tanstack/react-query';
+
+import userApi from '@/services/userApi';
+
 import { UseTerm } from '../types';
 
 function useTerms() {

@@ -1,16 +1,19 @@
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from 'primereact/button';
+import { Dropdown } from 'primereact/dropdown';
+import { InputMask } from 'primereact/inputmask';
+import { InputText } from 'primereact/inputtext';
+import { classNames } from 'primereact/utils';
+import { z } from 'zod';
+
 import { Step } from '../hooks/useWizard';
 import { personalDataSchema } from '../schemas';
-import { Button } from 'primereact/button';
-import { InputText } from 'primereact/inputtext';
-import { InputMask } from 'primereact/inputmask';
-import { classNames } from 'primereact/utils';
-import { showModalTerms } from './ModalTerms';
 import { TermsData, useTermsStore } from '../stores/useTermsStore';
-import { useEffect, useState } from 'react';
-import { Dropdown } from 'primereact/dropdown';
+
+import { showModalTerms } from './ModalTerms';
 
 export interface PersonalDataProps {
   onSubmit: (

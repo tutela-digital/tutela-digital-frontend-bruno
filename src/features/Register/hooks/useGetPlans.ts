@@ -1,8 +1,12 @@
-import paymentApi from '@/services/paymentApi';
-import { useQuery } from '@tanstack/react-query';
-import useWizard from './useWizard';
-import { Plan } from '../types';
 import { useSearchParams } from 'react-router-dom';
+
+import { useQuery } from '@tanstack/react-query';
+
+import paymentApi from '@/services/paymentApi';
+
+import { Plan } from '../types';
+
+import useWizard from './useWizard';
 
 function useGetPlans() {
   const userId = useWizard(state => state.userId);

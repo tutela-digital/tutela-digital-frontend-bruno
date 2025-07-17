@@ -1,10 +1,13 @@
-import { z } from 'zod';
-import useWizard from './useWizard';
 import { useMutation } from '@tanstack/react-query';
+import { z } from 'zod';
+
 import paymentApi from '@/services/paymentApi';
 import { useToast } from '@/shared/hooks/use-toast';
+
 import { paymentSchema } from '../schemas';
 import { Payment } from '../types';
+
+import useWizard from './useWizard';
 
 export function usePayment() {
   const { toast } = useToast();

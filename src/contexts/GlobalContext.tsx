@@ -1,12 +1,14 @@
+import { PropsWithChildren } from 'react';
+
+import NiceModal from '@ebay/nice-modal-react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { PrimeReactProvider } from 'primereact/api';
-
-import { PropsWithChildren } from 'react';
-import queryClient from '../infra/reactQueryConfig';
-import NiceModal from '@ebay/nice-modal-react';
-import { Toaster } from '@/components/ui/toaster';
 import { twMerge } from 'tailwind-merge';
+
+import { Toaster } from '@/components/ui/toaster';
 import ExtensionStatusModal from '@/shared/components/ExtensionStatusModal';
+
+import queryClient from '../infra/reactQueryConfig';
 
 export default function GlobalContext(props: PropsWithChildren) {
   return (

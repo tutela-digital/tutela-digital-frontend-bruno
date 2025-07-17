@@ -1,13 +1,14 @@
+import { useQuery } from '@tanstack/react-query';
 import { Button } from 'primereact/button';
-import useWizard, { Step } from '../hooks/useWizard';
-
-import { useCertificates } from '@/shared/hooks/useCertificates';
-import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
-import { showModalSelecionarCertParaCadastro } from './SelectCertificate';
-import useAuth from '../hooks/useAuth';
 
 import userApi from '@/services/userApi';
-import { useQuery } from '@tanstack/react-query';
+import { useCertificates } from '@/shared/hooks/useCertificates';
+import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
+
+import useAuth from '../hooks/useAuth';
+import useWizard, { Step } from '../hooks/useWizard';
+
+import { showModalSelecionarCertParaCadastro } from './SelectCertificate';
 
 export default function Certificate() {
   const { certificates } = useCertificates();

@@ -1,4 +1,5 @@
 import { Button } from 'primereact/button';
+
 import useWizard, { Step, steps } from '../hooks/useWizard';
 
 export interface WizardFooterProps {

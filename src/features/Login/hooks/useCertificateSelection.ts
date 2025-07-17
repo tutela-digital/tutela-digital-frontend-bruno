@@ -1,7 +1,9 @@
+import { useState } from 'react';
+
 import { format, isBefore, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 import { Certificate } from '@/shared/types/certificate';
-import { useState } from 'react';
 
 export function useCertificateSelection() {
   const [selectedCertificate, setSelectedCertificate] =

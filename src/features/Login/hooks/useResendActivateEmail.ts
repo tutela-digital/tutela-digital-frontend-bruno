@@ -1,7 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
+
+import useAuth from '@/features/Register/hooks/useAuth';
 import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
-import useAuth from '@/features/Register/hooks/useAuth';
 
 interface UseResendActivateEmailProps {
   onSuccess?: () => void;

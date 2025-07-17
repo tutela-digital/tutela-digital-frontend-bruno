@@ -1,12 +1,14 @@
-import { useForm, Controller } from 'react-hook-form';
-import { z } from 'zod';
-import { paymentSchema } from '../schemas';
+import { Controller,useForm } from 'react-hook-form';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Step } from '../hooks/useWizard';
-import { ScrollPanel } from 'primereact/scrollpanel';
-import { InputText } from 'primereact/inputtext';
 import { InputMask } from 'primereact/inputmask';
+import { InputText } from 'primereact/inputtext';
+import { ScrollPanel } from 'primereact/scrollpanel';
 import { classNames } from 'primereact/utils';
+import { z } from 'zod';
+
+import { Step } from '../hooks/useWizard';
+import { paymentSchema } from '../schemas';
 
 type PaymentFormData = z.infer<typeof paymentSchema>;
 

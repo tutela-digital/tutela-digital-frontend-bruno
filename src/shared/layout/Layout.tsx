@@ -1,6 +1,7 @@
-import { SideMenu } from '@/components/SideMenu';
-import { NavBar } from '@/components/NavBar';
 import { Outlet } from 'react-router-dom';
+
+import { NavBar } from '@/components/NavBar';
+import { SideMenu } from '@/components/SideMenu';
 
 export default function Layout() {
   return (

@@ -1,9 +1,10 @@
-import { useToast } from '@/shared/hooks/use-toast';
-import userApi from '@/services/userApi';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+
 import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
 import useBrowser from '@/features/Register/hooks/useBrowser';
+import userApi from '@/services/userApi';
+import { useToast } from '@/shared/hooks/use-toast';
 
 export interface User {
   name: string;

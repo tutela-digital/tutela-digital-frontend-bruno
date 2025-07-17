@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+
 import schedulingApi from '@/services/schedulingApi';
 
 interface Appointment {

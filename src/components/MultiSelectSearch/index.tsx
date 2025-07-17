@@ -1,9 +1,11 @@
+import { useState } from 'react';
+
+import { Button } from 'primereact/button';
+import { MultiSelect } from 'primereact/multiselect';
+
 import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
 import useGetTagsByUser from '@/features/Home/hooks/useGetTagsByUser';
 import { Tag } from '@/features/Home/types';
-import { useState } from 'react';
-import { MultiSelect } from 'primereact/multiselect';
-import { Button } from 'primereact/button';
 
 export const MultiSelectSearch = () => {
   const { data: tags, isLoading } = useGetTagsByUser();

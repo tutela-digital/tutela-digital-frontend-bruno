@@ -1,7 +1,9 @@
 import { Button } from 'primereact/button';
 import { Menubar } from 'primereact/menubar';
-import { MultiSelectSearch } from '../MultiSelectSearch';
+
 import { useLogout } from '@/shared/hooks/useLogout';
+
+import { MultiSelectSearch } from '../MultiSelectSearch';
 
 interface NavBarProps {
   variant?: 'public' | 'protected';

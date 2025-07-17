@@ -1,9 +1,10 @@
+import { useForm } from 'react-hook-form';
+
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from 'primereact/button';
 import { Checkbox } from 'primereact/checkbox';
-import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 
 const termsSchema = z.object({
   acceptTerms: z.boolean().refine(val => val === true, {

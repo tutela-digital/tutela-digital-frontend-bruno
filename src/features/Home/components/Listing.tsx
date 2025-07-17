@@ -1,6 +1,7 @@
 import DropzonePage from '@/features/Home/components/DropzonePage';
-import { FileResponse } from '../hooks/useGetFilesByUser';
 import FilesList from '@/features/Home/components/FilesList';
+
+import { FileResponse } from '../hooks/useGetFilesByUser';
 
 function Listing({
   files,

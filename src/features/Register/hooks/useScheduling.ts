@@ -1,11 +1,13 @@
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { useToast } from '@/shared/hooks/use-toast';
 import { useModal } from '@ebay/nice-modal-react';
-import schedulingApi from '@/services/schedulingApi';
-import useWizard, { Step } from './useWizard';
-import useAuth from './useAuth';
-import { format, addHours } from 'date-fns';
+import { useMutation,useQuery } from '@tanstack/react-query';
+import { addHours,format } from 'date-fns';
+
 import { showModalAppointment } from '@/features/Login/components/ModalAppointment';
+import schedulingApi from '@/services/schedulingApi';
+import { useToast } from '@/shared/hooks/use-toast';
+
+import useAuth from './useAuth';
+import useWizard, { Step } from './useWizard';
 
 export function useScheduling() {
   const { toast } = useToast();

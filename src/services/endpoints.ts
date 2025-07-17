@@ -1,8 +1,8 @@
-export enum Endpoints {
-  LOGIN = '/auth',
-  TAGS = '/tags',
-  LISTAR_TAGS = TAGS + '/users/{userId}',
-  FILES = '/files',
-  LISTAR_ARQUIVOS = '/files/users/{userId}',
-  SOLICITAR_DOWNLOAD = LISTAR_ARQUIVOS + '/downloads/{fileId}',
-}
+export const Endpoints = {
+  LOGIN: '/auth',
+  TAGS: '/tags',
+  LISTAR_TAGS: '/tags' + '/users/{userId}',
+  FILES: '/files',
+  LISTAR_ARQUIVOS: '/files/users/{userId}',
+  SOLICITAR_DOWNLOAD: '/files/users/{userId}' + '/downloads/{fileId}',
+} as const;

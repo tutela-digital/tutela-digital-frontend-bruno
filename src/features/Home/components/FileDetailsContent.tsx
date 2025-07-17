@@ -1,8 +1,9 @@
 import { Divider } from 'primereact/divider';
-import { FileResponse } from '../hooks/useGetFilesByUser';
-import { formatFileSize } from '../utils/fileHelpers';
-import { getStatusText } from '../utils/fileHelpers';
 import { Tag } from 'primereact/tag';
+
+import { FileResponse } from '../hooks/useGetFilesByUser';
+import { formatFileSize , getStatusText } from '../utils/fileHelpers';
+
 
 interface FileDetailsContentProps {
   file: FileResponse;

@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
 import { jwtDecode } from 'jwt-decode';
+import { create } from 'zustand';
+import { createJSONStorage,persist } from 'zustand/middleware';
 
 interface State {
   token?: string;

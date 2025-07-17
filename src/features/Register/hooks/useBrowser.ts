@@ -1,5 +1,6 @@
-import { useToast } from '@/shared/hooks/use-toast';
 import { useQuery } from '@tanstack/react-query';
+
+import { useToast } from '@/shared/hooks/use-toast';
 
 function useBrowser() {
   const { toast } = useToast();
