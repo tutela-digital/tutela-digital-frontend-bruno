@@ -32,7 +32,9 @@ export const addressSchema = z.object({
     .string({ error: 'Estado é obrigatório' })
     .length(2, 'Use a sigla do estado com 2 letras')
     .toUpperCase(),
-  country: z.string({ error: 'País é obrigatório' }).default('Brasil'),
+  country: z
+    .string({ error: 'País é obrigatório' })
+    .min(1, 'País é obrigatório'),
 });
 
 // Dados Pessoais Schema

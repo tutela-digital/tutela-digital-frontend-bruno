@@ -8,15 +8,22 @@ import { InputText } from 'primereact/inputtext';
 import { InputMask } from 'primereact/inputmask';
 import { classNames } from 'primereact/utils';
 
+type PaymentFormData = z.infer<typeof paymentSchema>;
+
 export interface PaymentProps {
-  onSubmit: (data: z.infer<typeof paymentSchema>) => void;
+  onSubmit: (data: PaymentFormData) => void;
 }
 
 export default function Payment({ onSubmit }: PaymentProps) {
-  const form = useForm<z.infer<typeof paymentSchema>>({
+  const form = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),
     mode: 'onBlur',
     criteriaMode: 'all',
+    defaultValues: {
+      address: {
+        country: 'Brasil',
+      },
+    },
   });
 
   return (
