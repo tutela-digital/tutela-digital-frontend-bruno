@@ -4,7 +4,3 @@
 @import 'primereact/resources/themes/lara-light-cyan/theme.css';
 @import 'primeicons/primeicons.css';
 @import './custom-theme.css';
-
-@theme {
-  --color-primary: #825b3b;
-}

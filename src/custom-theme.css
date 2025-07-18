@@ -1,8 +1,14 @@
-/* Branco e preto são os extremos da cor 'slate' do tailwind */
+/* Branco e preto são os extremos da cor 'slate' do Tailwind */
 :root {
   --primary-color: #825b3b;
   --white: #f8fafc;
   --black: #020618;
+}
+
+@theme {
+  --color-primary: #825b3b;
+  --color-white: #f8fafc;
+  --color-black: #020618;
 }
 
 .primary-button {
@@ -42,5 +48,5 @@ input:hover {
 /* Sobreescreve z-index de dialog para garantir que o modal de extensao vai aparecer */
 
 .p-dialog-mask {
-  z-index: 100!important; /* Deve haver outra forma, porem, por hora é isso :) */
+  z-index: 100 !important; /* Deve haver outra forma, porem, por hora é isso :) */
 }
