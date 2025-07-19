@@ -6,7 +6,18 @@
 }
 
 @theme {
+  /* Cores da Tutela Digital */
   --color-primary: #825b3b;
+  --color-primary-50: #f7f2ef;
+  --color-primary-100: #e9dbd3;
+  --color-primary-200: #d3b7a7;
+  --color-primary-300: #bd937b;
+  --color-primary-400: #a76f4f;
+  --color-primary-500: #825b3b; /* Cor principal */
+  --color-primary-600: #6b482f;
+  --color-primary-700: #553523;
+  --color-primary-800: #3e2217;
+  --color-primary-900: #28110b;
   --color-white: #f8fafc;
   --color-black: #020618;
 }
