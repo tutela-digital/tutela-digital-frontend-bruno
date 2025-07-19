@@ -1,6 +1,15 @@
-@import 'tailwindcss';
+@layer tailwind-base, primereact, tailwind-utilities;
 
 /* IMPORTANT: In "styled" mode you must add the PrimeReact Theme here. Do NOT include in "unstyled" mode */
-@import '../src/styles/tutela.css';
-@import 'primeicons/primeicons.css';
+@import '../src/styles/tutela.css' layer(primereact);
+@import 'primeicons/primeicons.css' layer(primereact);
+
+@layer tailwind-base {
+  @import 'tailwindcss';
+}
+
+@layer tailwind-utilities {
+  /* Custom theme variables and utilities */
+}
+
 @import './custom-theme.css';
