@@ -1,6 +1,6 @@
-### Visão Geral da Configuração
+### Visão Geral da Configuração (PrimeReact v10 + Tailwind CSS v4)
 
-Esta configuração foi projetada para aproveitar ao máximo os benefícios do PrimeReact como sistema de design, enquanto permite personalizações específicas através do Tailwind CSS. O PrimeReact fornece uma base sólida de componentes estilizados, enquanto o Tailwind permite ajustes finos sem comprometer a consistência visual.
+Esta configuração utiliza PrimeReact v10 no modo "styled" com um tema customizado gerado com as cores da marca Tutela Digital, combinado com Tailwind CSS v4 para ajustes finos. O PrimeReact fornece a base sólida de componentes com design consistente através do tema customizado (tutela.css), enquanto o Tailwind CSS v4 permite personalizações pontuais e utilitários específicos quando necessário.
 
 ### Fluxo de Estilos
 
@@ -8,153 +8,287 @@ Para entender melhor como os estilos são aplicados e sobrepostos, observe este 
 
 ```mermaid
 flowchart TD
-    subgraph Camadas["Camadas de Estilo"]
+    subgraph Camadas["Camadas de Estilo (v4)"]
         direction TB
 
-        subgraph Base["Base"]
+        subgraph Base["Base Tailwind"]
+            V4["@tailwindcss/vite plugin"]
             T1["@layer tailwind-base"]
-            P1["PrimeReact Theme"]
-            T2["@tailwind base"]
+            T2["@import 'tailwindcss'"]
         end
 
-        subgraph Prime["Componentes PrimeReact"]
-            P2["@import primereact/resources/themes/lara-light-cyan/theme.css"]
+        subgraph Prime["PrimeReact v10 (Styled)"]
+            TUT["tutela.css (Custom Theme)"]
             PI["primeicons/primeicons.css"]
-            CT["custom-theme.css"]
+            TM["twMerge para ajustes"]
         end
 
-        subgraph Tailwind["Utilitários Tailwind"]
-            T3["@layer tailwind-utilities"]
-            TU["@tailwind utilities"]
+        subgraph Utilities["Ajustes Finos"]
+            AT["@theme directive"]
+            CV["CSS Variables"]
+            TU["Tailwind Utilities"]
         end
     end
 
-    T1 --> P1 --> T2
-    P1 --> P2 --> PI --> CT
-    T2 --> T3 --> TU
+    V4 --> T1 --> T2
+    T2 --> TUT --> PI --> TM
+    AT --> CV --> TU
+    TM --> TU
 
     classDef layer fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
     classDef prime fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
-    classDef tw fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
+    classDef utilities fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
 
-    class T1,T2,T3,TU layer
-    class P1,P2,PI,CT prime
+    class V4,T1,T2 layer
+    class TUT,PI,TM prime
+    class AT,CV,TU utilities
 ```
 
 No diagrama acima:
 
-- As caixas em azul representam as camadas do Tailwind CSS
-- As caixas em roxo representam os componentes do PrimeReact
-- As caixas em verde representam os utilitários do Tailwind
+- As caixas em azul representam o sistema de integração do Tailwind CSS v4 com Vite
+- As caixas em roxo representam o PrimeReact v10 no modo "styled" com tema customizado da marca
+- As caixas em verde representam os utilitários Tailwind para ajustes finos e customizações pontuais
 
-Esta ordem específica é crucial porque:
+Esta arquitetura híbrida é eficiente porque:
 
-1. Primeiro carregamos a base do Tailwind para definir estilos fundamentais
-2. Em seguida, aplicamos o tema do PrimeReact como uma camada intermediária
-3. Por fim, adicionamos os utilitários do Tailwind para personalizações finas
+1. **Vite Plugin**: O `@tailwindcss/vite` plugin oferece compilação mais rápida e melhor integração
+2. **Styled Mode**: O PrimeReact v10 em modo "styled" fornece uma base visual consistente com o tema da marca
+3. **Tema Customizado**: O tutela.css define o design system da marca Tutela Digital
+4. **Ajustes Finos**: O Tailwind complementa com utilitários para customizações específicas
 
 ### Configuração Detalhada
 
-Vamos analisar cada parte da configuração fornecida:
+Vamos analisar cada parte da nova configuração:
 
-1. **tailwind.config.js**:
+1. **vite.config.ts** (Tailwind CSS v4 integração):
+
+```typescript
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  // ... resto da configuração
+});
+```
+
+O plugin `@tailwindcss/vite` substitui a configuração tradicional, oferecendo melhor performance e integração nativa.
+
+2. **tailwind.config.js** (simplificado):
 
 ```javascript
 export default {
-  darkMode: ['class'],
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
     './node_modules/primereact/**/*.{js,ts,jsx,tsx}',
   ],
-  // ... resto da configuração
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#f7f2ef',
+          // ... escala de cores
+          500: '#825b3b', // Cor principal
+          // ... resto da escala
+        },
+      },
+    },
+  },
 };
 ```
 
-Esta configuração garante que o Tailwind processe tanto os arquivos do seu projeto quanto os componentes PrimeReact, permitindo personalizações consistentes em toda a aplicação. 2. **GlobalContext.tsx**:
+3. **src/index.css** (nova estrutura de layers):
+
+```css
+@layer tailwind-base, primereact, tailwind-utilities;
+
+@import '../src/styles/tutela.css' layer(primereact);
+@import 'primeicons/primeicons.css' layer(primereact);
+
+@layer tailwind-base {
+  @import 'tailwindcss';
+}
+
+@layer tailwind-utilities {
+  /* Custom utilities */
+}
+```
+
+4. **src/custom-theme.css** (design tokens com @theme):
+
+```css
+@theme {
+  --color-primary: #825b3b;
+  --color-primary-50: #f7f2ef;
+  /* ... definições de tokens */
+}
+
+:root {
+  --primary-color: #825b3b;
+  /* ... variáveis CSS tradicionais */
+}
+``` 5. **GlobalContext.tsx** (PrimeReact v10 styled com twMerge):
 
 ```typescript
 <PrimeReactProvider
-    value={{
-        ptOptions: {
-            mergeSections: true,
-            mergeProps: true,
-            classNameMergeFunction: twMerge,
-        },
-    }}
+  value={{
+    ptOptions: {
+      mergeSections: true,
+      mergeProps: true,
+      classNameMergeFunction: twMerge,
+    },
+    // Sem pt: Tailwind - usando modo styled padrão
+  }}
 >
 ```
 
-Este trecho é fundamental porque permite mesclar classes do Tailwind com as classes existentes do PrimeReact de forma segura e controlada.
+As principais características:
+- **Modo Styled**: Utiliza o tema customizado tutela.css como base
+- **twMerge**: Permite mesclar classes Tailwind para ajustes finos quando necessário
+- **Sem passthrough**: Componentes mantêm seus estilos padrão do tema customizado
 
-### Processo de Personalização
+### Processo de Personalização (PrimeReact v10 Styled + Tailwind)
 
-Para entender como as personalizações são aplicadas sobre o sistema base do PrimeReact, observe este fluxo:
+Com o PrimeReact v10 no modo "styled" e Tailwind para ajustes finos:
 
 ```mermaid
 flowchart LR
     subgraph Base["Sistema Base"]
-        P[Componentes PrimeReact]
+        ST[PrimeReact Styled]
+        TC[tutela.css Theme]
     end
 
-    subgraph Custom["Personalização"]
-        T[Tailwind CSS]
-        C[custom-theme.css]
+    subgraph Ajustes["Ajustes Finos"]
+        TW[Tailwind Utilities]
+        TM[twMerge]
+        CV[CSS Variables]
     end
 
     subgraph Resultado["Resultado Final"]
-        F[Componentes Estilizados]
+        FC[Componentes com Marca + Ajustes]
     end
 
-    P -->|"ptOptions.mergeSections = true"| M[Mesclagem de Classes]
-    T --> M
-    C --> M
-    M --> F
+    ST --> TC
+    TC -->|"className adicional"| TM
+    TW --> TM
+    CV --> TW
+    TM --> FC
 
     classDef base fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
-    classDef custom fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
+    classDef ajustes fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
     classDef result fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
 
-    class P base
-    class T,C custom
-    class F,M result
+    class ST,TC base
+    class TW,TM,CV ajustes
+    class FC result
 ```
 
-No diagrama acima podemos ver como o processo de personalização funciona na prática:
+As principais vantagens desta abordagem híbrida:
 
-1. **Sistema Base**: Os componentes PrimeReact fornecem a estrutura inicial com seus estilos padrão
-2. **Personalização**:
+1. **Design System Consistente**: O tutela.css garante identidade visual da marca
+2. **Flexibilidade Controlada**: Tailwind para ajustes específicos sem quebrar a consistência
+3. **Manutenibilidade**: Tema centralizado com possibilidade de customizações pontuais
+4. **Performance**: Aproveita a otimização do PrimeReact com complementos Tailwind
 
-- O Tailwind CSS permite adicionar classes utilitárias para ajustes finos
-- O arquivo custom-theme.css define variáveis de tema que podem ser usadas em ambos os sistemas
+### Exemplo Prático de Personalização (Styled + Tailwind)
 
-3. **Resultado Final**: A mesclagem inteligente das classes cria componentes estilizados mantendo a consistência
+Com a estrutura híbrida, você tem o melhor dos dois mundos:
 
-### Exemplo Prático de Personalização
+1. **Tema Base** (tutela.css já aplicado automaticamente):
 
-Por exemplo, usando o custom-theme.css fornecido:
+```jsx
+import { Button } from 'primereact/button';
+
+// Componente com tema da marca aplicado automaticamente
+<Button label="Clique aqui" />
+```
+
+2. **Ajustes finos com Tailwind**:
+
+```jsx
+// Adicionando classes Tailwind para customizações específicas
+<Button 
+  label="Clique aqui"
+  className="shadow-lg hover:shadow-xl transition-shadow duration-300"
+/>
+```
+
+3. **Combinando design tokens**:
 
 ```css
-.primary-button {
-  background-color: var(--primary-color);
-  color: var(--white);
-  border: none;
+/* Em custom-theme.css - tokens disponíveis para ambos os sistemas */
+@theme {
+  --color-primary: #825b3b;
+  --color-primary-50: #f7f2ef;
+  --color-primary-500: #825b3b;
+}
+
+:root {
+  --primary-color: #825b3b; /* Usado pelo tema PrimeReact */
+  --white: #f8fafc;
 }
 ```
 
-Você pode combinar isso com utilitários Tailwind:
+4. **Customização avançada quando necessário**:
 
 ```jsx
-<Button className="primary-button px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">
-  Clique aqui
-</Button>
+<Button 
+  label="Botão Especial"
+  className="!bg-gradient-to-r !from-primary-400 !to-primary-600 hover:!from-primary-500 hover:!to-primary-700"
+/>
 ```
 
-### Benefícios desta Abordagem
+Note o uso de `!` para forçar classes Tailwind quando necessário sobrescrever o tema.
 
-1. **Consistência Visual**: O PrimeReact mantém um sistema de design consistente em toda a aplicação
-2. **Flexibilidade**: O Tailwind permite ajustes específicos onde necessário sem comprometer a base
-3. **Manutenção**: As variáveis CSS centralizam as definições de cores e espaçamento
-4. **Escalabilidade**: Nova funcionalidade pode ser adicionada facilmente mantendo o padrão visual
+### Benefícios desta Abordagem Híbrida (Styled + Tailwind)
 
-Esta configuração funciona perfeitamente porque aproveita os pontos fortes de cada ferramenta: o PrimeReact como sistema de design robusto e o Tailwind para personalizações pontuais, tudo isso organizado através das camadas CSS que garantem uma aplicação correta dos estilos.
+1. **Consistência de Marca**: 
+   - Tema customizado tutela.css garante identidade visual consistente
+   - Todos os componentes seguem automaticamente o design system da marca
+   - Reduz a necessidade de estilização manual repetitiva
+
+2. **Flexibilidade Controlada**: 
+   - Tailwind disponível para ajustes específicos e casos especiais
+   - twMerge permite sobrescrever estilos quando necessário
+   - Mantém a base sólida sem comprometer a personalização
+
+3. **Produtividade**: 
+   - Desenvolvimento mais rápido com componentes pré-estilizados
+   - Menos decisões de design necessárias
+   - Foco no comportamento ao invés de aparência básica
+
+4. **Manutenibilidade**: 
+   - Mudanças globais de tema centralizadas no tutela.css
+   - Customizações pontuais isoladas e identificáveis
+   - Estrutura de layers organizada e previsível
+
+5. **Performance**: 
+   - CSS do tema otimizado e pré-compilado
+   - Tailwind tree-shaking remove utilitários não utilizados
+   - Compilação Vite otimizada para ambos os sistemas
+
+6. **Developer Experience**: 
+   - IntelliSense para classes Tailwind quando necessário
+   - Componentes funcionam "out of the box" com o tema da marca
+   - Curva de aprendizado reduzida para novos desenvolvedores
+
+### Migração e Considerações
+
+**Características da configuração atual:**
+
+- **Modo Styled mantido**: Componentes PrimeReact mantêm seus estilos base do tema customizado
+- **Tema da marca**: tutela.css define toda a identidade visual da Tutela Digital
+- **Tailwind complementar**: Usado apenas para ajustes finos e utilitários específicos
+- **Plugin Vite**: Integração moderna do Tailwind CSS v4 via Vite
+- **Design tokens híbridos**: CSS variables para PrimeReact + @theme para Tailwind
+
+**Vantagens desta abordagem:**
+
+- **Menor curva de aprendizado**: Desenvolvedores não precisam conhecer toda a API de passthrough
+- **Desenvolvimento mais rápido**: Componentes já vêm estilizados com a marca
+- **Consistência automática**: Tema centralizado garante uniformidade visual
+- **Flexibilidade sob demanda**: Tailwind disponível quando precisar de ajustes específicos
+
+Esta configuração oferece o equilíbrio ideal entre consistência de marca, produtividade de desenvolvimento e flexibilidade para customizações pontuais, aproveitando as melhorias de performance do Tailwind CSS v4 sem abrir mão da robustez do sistema de temas do PrimeReact.
