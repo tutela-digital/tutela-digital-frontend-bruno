@@ -22,12 +22,6 @@
   --color-black: #020618;
 }
 
-.primary-button {
-  background-color: var(--primary-color);
-  color: var(--white);
-  border: none;
-}
-
 .secondary-button {
   background-color: none;
   color: var(--primary-color);
@@ -60,4 +54,10 @@ input:hover {
 
 .p-dialog-mask {
   z-index: 100 !important; /* Deve haver outra forma, porem, por hora é isso :) */
+}
+
+.p-menubar {
+  background: var(--color-primary);
+  border-radius: 0;
+  border: none;
 }
