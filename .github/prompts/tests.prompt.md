@@ -12,11 +12,12 @@ Padrões para testes **React + TypeScript + Testing Library + Vitest**. Priorize
 ## Padrões Essenciais
 
 ```tsx
-// ✅ Testar comportamento (não implementação)
-import { describe, test, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+// ✅ Imports corretos para Vitest
+import { describe, test, expect, vi, beforeEach } from 'vitest';
+import { render, screen } from '@/test/test-utils'; // Use test-utils customizado
 import userEvent from '@testing-library/user-event';
 
+// ✅ Testar comportamento (não implementação)
 test('deve mostrar erro ao submeter email inválido', async () => {
   const user = userEvent.setup();
   render(<LoginForm />);
@@ -28,36 +29,34 @@ test('deve mostrar erro ao submeter email inválido', async () => {
 });
 
 // ✅ Queries por prioridade
-screen.getByRole('button', { name: /salvar/i })     // 1. Por papel
+screen.getByRole('button', { name: /salvar/i })     // 1. Por papel (acessibilidade)
 screen.getByLabelText(/nome/i)                      // 2. Por label
 screen.getByText(/carregando/i)                     // 3. Por texto
 screen.getByTestId('submit-button')                 // 4. Último recurso
 
-// ✅ Mock de APIs com MSW
-import { beforeAll, afterEach, afterAll } from 'vitest';
-import { server } from '../mocks/server';
+// ✅ Mock com vi (Vitest)
+const mockFn = vi.fn();
+vi.mock('@/services/api', () => ({
+  fetchUser: vi.fn().mockResolvedValue({ name: 'João' }),
+}));
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+// ✅ Estrutura AAA + Reset entre testes
+describe('Counter', () => {
+  beforeEach(() => {
+    vi.clearAllMocks(); // Reset mocks entre testes
+  });
 
-test('deve carregar dados do usuário', async () => {
-  render(<UserProfile />);
+  test('deve incrementar contador', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    render(<Counter />);
 
-  expect(await screen.findByText('João Silva')).toBeInTheDocument();
-});
+    // Act
+    await user.click(screen.getByRole('button', { name: /incrementar/i }));
 
-// ✅ Estrutura AAA
-test('deve incrementar contador', async () => {
-  // Arrange
-  const user = userEvent.setup();
-  render(<Counter />);
-
-  // Act
-  await user.click(screen.getByRole('button', { name: /incrementar/i }));
-
-  // Assert
-  expect(screen.getByText(/contador: 1/i)).toBeInTheDocument();
+    // Assert
+    expect(screen.getByText(/contador: 1/i)).toBeInTheDocument();
+  });
 });
 ```
 
@@ -73,7 +72,10 @@ test('deve incrementar contador', async () => {
 1. **Nome descritivo**: "deve fazer X quando Y"
 2. **Async/await**: sempre para interações do usuário
 3. **findBy**: para elementos que aparecem depois
-4. **beforeEach**: reset estado entre testes
+4. **beforeEach**: reset mocks/estado entre testes
 5. **Case insensitive**: use regex `/texto/i`
+6. **Test-utils**: use `@/test/test-utils` para render com contextos
+
+**Comandos**: `npm test` (watch) | `npm run test:coverage` (cobertura) | `npm run test:ui` (interface visual)
 
 **Objetivo**: Testes que **garantem qualidade** e funcionam como **documentação viva** do comportamento esperado.
