@@ -1,6 +1,6 @@
 # Testes Front-end - Tutela Digital
 
-Padrões para testes **React + TypeScript + Testing Library**. Priorize comportamento do usuário sobre implementação.
+Padrões para testes **React + TypeScript + Testing Library + Vitest**. Priorize comportamento do usuário sobre implementação.
 
 ## Prioridades de Teste
 
@@ -13,6 +13,10 @@ Padrões para testes **React + TypeScript + Testing Library**. Priorize comporta
 
 ```tsx
 // ✅ Testar comportamento (não implementação)
+import { describe, test, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
 test('deve mostrar erro ao submeter email inválido', async () => {
   const user = userEvent.setup();
   render(<LoginForm />);
@@ -30,13 +34,17 @@ screen.getByText(/carregando/i)                     // 3. Por texto
 screen.getByTestId('submit-button')                 // 4. Último recurso
 
 // ✅ Mock de APIs com MSW
+import { beforeAll, afterEach, afterAll } from 'vitest';
 import { server } from '../mocks/server';
+
+beforeAll(() => server.listen());
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
 test('deve carregar dados do usuário', async () => {
   render(<UserProfile />);
 
-  await waitFor(() => {
-    expect(screen.getByText('João Silva')).toBeInTheDocument();
-  });
+  expect(await screen.findByText('João Silva')).toBeInTheDocument();
 });
 
 // ✅ Estrutura AAA
@@ -64,7 +72,7 @@ test('deve incrementar contador', async () => {
 
 1. **Nome descritivo**: "deve fazer X quando Y"
 2. **Async/await**: sempre para interações do usuário
-3. **waitFor**: para elementos que aparecem depois
+3. **findBy**: para elementos que aparecem depois
 4. **beforeEach**: reset estado entre testes
 5. **Case insensitive**: use regex `/texto/i`
 
