@@ -1,7 +1,7 @@
 /* Branco e preto são os extremos da cor 'slate' do Tailwind */
 :root {
   --primary-color: #825b3b;
-  --white: #f8fafc;
+  --white: #ffffff;
   --black: #020618;
 }
 
@@ -18,7 +18,7 @@
   --color-primary-700: #553523;
   --color-primary-800: #3e2217;
   --color-primary-900: #28110b;
-  --color-white: #f8fafc;
+  --color-white: #ffffff;
   --color-black: #020618;
 }
 
@@ -26,23 +26,6 @@
   background: none;
   color: var(--primary-color);
   border: var(--primary-color) 2px solid;
-}
-
-button:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-input:focus,
-input:hover {
-  border: 1px solid var(--primary-color);
-  outline: none;
-  box-shadow: none;
-}
-
-.p-steps .p-steps-item.p-highlight .p-steps-number {
-  color: var(--white);
-  background-color: var(--primary-color);
 }
 
 .p-datepicker table td > span.p-highlight {
