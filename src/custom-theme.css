@@ -22,12 +22,6 @@
   --color-black: #020618;
 }
 
-.secondary-button {
-  background: none;
-  color: var(--primary-color);
-  border: var(--primary-color) 2px solid;
-}
-
 .p-datepicker table td > span.p-highlight {
   background-color: var(--primary-color);
   color: var(--white);
