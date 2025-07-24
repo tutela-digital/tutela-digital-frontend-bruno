@@ -7,6 +7,11 @@ export interface Plan {
   trialPeriod: number;
 }
 
+export interface PlanGroup {
+  interval: string;
+  plans: Plan[];
+}
+
 export interface Payment {
   customer: {
     name: string;

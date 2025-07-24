@@ -1,14 +1,16 @@
-import { FileResponse } from '../hooks/useGetFilesByUser';
+import { useRef } from 'react';
+
 import { format, parseISO } from 'date-fns';
+import { Button } from 'primereact/button';
 import { OverlayPanel } from 'primereact/overlaypanel';
 import { ScrollPanel } from 'primereact/scrollpanel';
 
+import { FileResponse } from '../hooks/useGetFilesByUser';
 import useRequestDownload from '../hooks/useRequestDownload';
 import { getStatusText } from '../utils/fileHelpers';
-import { FileDetailsContent } from './FileDetailsContent';
+
 import { DownloadButton } from './DownloadButton';
-import { Button } from 'primereact/button';
-import { useRef } from 'react';
+import { FileDetailsContent } from './FileDetailsContent';
 
 interface FileDetailsPopoverProps {
   arquivo: FileResponse;

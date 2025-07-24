@@ -1,14 +1,17 @@
 import { createBrowserRouter, Outlet, RouteObject } from 'react-router-dom';
+
+import GlobalContext from '@/contexts/GlobalContext';
+import AdditionalUser from '@/features/AdditionalUser';
+import { UserManagement } from '@/features/UserManagement';
+import { PublicLayout } from '@/shared/layout/PublicLayout';
+
 import Home from '../../features/Home';
 import Login from '../../features/Login';
 import ValidateFiles from '../../features/ValidateFiles';
 import Layout from '../../shared/layout/Layout';
-import { PublicLayout } from '@/shared/layout/PublicLayout';
 import { Paths } from '../paths';
+
 import { ProtectedRoute } from './ProtectedRoute';
-import GlobalContext from '@/contexts/GlobalContext';
-import { UserManagement } from '@/features/UserManagement';
-import AdditionalUser from '@/features/AdditionalUser';
 
 const createProtectedRoute = (
   element: React.ReactElement

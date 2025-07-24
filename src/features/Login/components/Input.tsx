@@ -1,6 +1,7 @@
-import { twMerge } from 'tailwind-merge';
 import React, { forwardRef } from 'react';
 import InputMask from 'react-input-mask';
+
+import { twMerge } from 'tailwind-merge';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   mask?: string;

@@ -1,15 +1,18 @@
 /* eslint-disable react-refresh/only-export-components */
+import { useState } from 'react';
+
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import { useMutation } from '@tanstack/react-query';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { Fieldset } from 'primereact/fieldset';
 import { RadioButton } from 'primereact/radiobutton';
-import { useToast } from '@/shared/hooks/use-toast';
+
 import userApi from '@/services/userApi';
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import { useMutation } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Certificate } from '../types';
+import { useToast } from '@/shared/hooks/use-toast';
+
 import { useSelectCertificate } from '../hooks/useSelectCertificate';
+import { Certificate } from '../types';
 
 export interface SelectCertificateProps {
   id: string;

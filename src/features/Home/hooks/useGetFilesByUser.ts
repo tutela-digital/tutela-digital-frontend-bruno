@@ -1,9 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import filesApi from '../../../services/filesApi';
+
 import { Tag } from '@/features/Home/components/Tag';
-import useFilesFilters from './useFilesFilters';
 import useAuth from '@/features/Register/hooks/useAuth';
+
+import filesApi from '../../../services/filesApi';
 import { FileStatus } from '../types';
+
+import useFilesFilters from './useFilesFilters';
 
 export interface FileResponse {
   created_at: string;

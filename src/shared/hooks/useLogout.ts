@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { Paths } from '@/infra/paths';
-import useAuth from '@/features/Register/hooks/useAuth';
+
 import { useDecodedToken } from '@/features/Login/hooks/useDecodedToken';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { Paths } from '@/infra/paths';
 
 export const useLogout = () => {
   const navigate = useNavigate();

@@ -1,15 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useState } from 'react';
-import { usePreventRefresh } from '@/shared/hooks/usePreventRefresh';
-import useGetTagsByUser from '../hooks/useGetTagsByUser';
-import useAuth from '@/features/Register/hooks/useAuth';
-import { DropzoneContent } from './DropzoneContent';
-import { CertificateSelect } from './CertificateSelect';
-import { useFileUpload } from '../hooks/useFileUpload';
-import Tag from './Tag';
-import { ProgressSpinner } from 'primereact/progressspinner';
+
 import { Message } from 'primereact/message';
 import { ProgressBar } from 'primereact/progressbar';
+import { ProgressSpinner } from 'primereact/progressspinner';
+
+import useAuth from '@/features/Register/hooks/useAuth';
+import { usePreventRefresh } from '@/shared/hooks/usePreventRefresh';
+
+import { useFileUpload } from '../hooks/useFileUpload';
+import useGetTagsByUser from '../hooks/useGetTagsByUser';
+
+import { CertificateSelect } from './CertificateSelect';
+import { DropzoneContent } from './DropzoneContent';
+import Tag from './Tag';
 
 export interface FileUploadData {
   name: string;

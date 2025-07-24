@@ -1,19 +1,22 @@
+import { Controller,useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { useForm, Controller } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog } from 'primereact/dialog';
-import { Button } from 'primereact/button';
-import { OTPInput } from 'input-otp';
+
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { OTPInput } from 'input-otp';
+import { jwtDecode } from 'jwt-decode';
+import { Button } from 'primereact/button';
+import { Dialog } from 'primereact/dialog';
+import { z } from 'zod';
+
 import useSendCode from '@/features/Register/hooks/useSendCode';
 import useValidateMFACode from '@/features/Register/hooks/useValidateMFACode';
 import { Paths } from '@/infra/paths';
-import { useDecodedToken } from '../hooks/useDecodedToken';
-import { DecodedToken } from '../hooks/useUserStatus';
-import { jwtDecode } from 'jwt-decode';
 import { toast } from '@/shared/hooks/use-toast';
 import { useLogout } from '@/shared/hooks/useLogout';
+
+import { useDecodedToken } from '../hooks/useDecodedToken';
+import { DecodedToken } from '../hooks/useUserStatus';
 
 /**
  * Este componente precisa ser refatorado, sendo dividido em componentes menores,

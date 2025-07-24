@@ -1,4 +1,5 @@
 import { Button } from 'primereact/button';
+
 import useWizard, { Step, steps } from '../hooks/useWizard';
 
 export interface WizardFooterProps {
@@ -26,7 +27,7 @@ export default function WizardFooter({ isLoading }: WizardFooterProps) {
           type="button"
           onClick={gotToPrevStep}
           disabled={step === Step.DADOS_PESSOAIS}
-          className="secondary-button bg-transparent h-12 px-8 font-semibold"
+          className="p-button-outlined h-12 px-8 font-semibold"
         />
       )}
       <Button

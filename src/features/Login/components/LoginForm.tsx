@@ -1,11 +1,14 @@
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { Button } from 'primereact/button';
-import { InputText } from 'primereact/inputtext';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { showModalRegister } from '@/features/Register/components/ModalRegister';
-import { showTemporaryLoginModal } from './TemporaryLoginModal';
+import { Button } from 'primereact/button';
 import { Divider } from 'primereact/divider';
+import { InputText } from 'primereact/inputtext';
+import { z } from 'zod';
+
+import { showModalRegister } from '@/features/Register/components/ModalRegister';
+
+import { showTemporaryLoginModal } from './TemporaryLoginModal';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido').min(1, 'Email é obrigatório'),

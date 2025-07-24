@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { jwtDecode } from 'jwt-decode';
+import { create } from 'zustand';
+import { createJSONStorage,persist } from 'zustand/middleware';
 
 interface State {
   token?: string;
@@ -26,7 +26,7 @@ const useAuth = create(
     }),
     {
       name: 'tutela-digital-auth',
-      getStorage: () => localStorage,
+      storage: createJSONStorage(() => localStorage),
     }
   )
 );

@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { Dialog } from 'primereact/dialog';
-import { Button } from 'primereact/button';
-import { Message } from 'primereact/message';
+
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import { Button } from 'primereact/button';
+import { Dialog } from 'primereact/dialog';
+import { Message } from 'primereact/message';
 
 const BROWSER_LINKS = {
   chrome:

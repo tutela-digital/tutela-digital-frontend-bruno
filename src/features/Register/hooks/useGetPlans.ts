@@ -1,8 +1,12 @@
-import paymentApi from '@/services/paymentApi';
-import { useQuery } from '@tanstack/react-query';
-import useWizard from './useWizard';
-import { Plan } from '../types';
 import { useSearchParams } from 'react-router-dom';
+
+import { useQuery } from '@tanstack/react-query';
+
+import paymentApi from '@/services/paymentApi';
+
+import { PlanGroup } from '../types';
+
+import useWizard from './useWizard';
 
 function useGetPlans() {
   const userId = useWizard(state => state.userId);
@@ -14,7 +18,7 @@ function useGetPlans() {
   return useQuery({
     queryKey: ['planos', userId],
     queryFn: async () => {
-      const { data } = await paymentApi.get<Plan[]>(`/plans${param}`, {
+      const { data } = await paymentApi.get<PlanGroup[]>(`/plans${param}`, {
         headers: {
           Authorization: 'jwt-from-the-temporary-login',
           'user-id': userId,

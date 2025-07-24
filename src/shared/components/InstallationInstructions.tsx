@@ -1,6 +1,8 @@
 import { Button } from 'primereact/button';
 import { Divider } from 'primereact/divider';
-import { EXTENSION_MESSAGES, EXTENSION_LINKS } from '../constants/extension';
+
+import { EXTENSION_LINKS,EXTENSION_MESSAGES } from '../constants/extension';
+
 import { InstallationStep } from './InstallationStep';
 
 export interface InstallationInstructionsProps {

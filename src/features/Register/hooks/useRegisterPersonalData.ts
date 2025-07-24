@@ -1,12 +1,15 @@
-import userApi from '@/services/userApi';
 import { useModal } from '@ebay/nice-modal-react';
 import { useMutation } from '@tanstack/react-query';
-import { z } from 'zod';
-import useWizard from './useWizard';
-import { useToast } from '@/shared/hooks/use-toast';
-import { personalDataSchema } from '../schemas';
 import { AxiosError } from 'axios';
+import { z } from 'zod';
+
+import userApi from '@/services/userApi';
+import { useToast } from '@/shared/hooks/use-toast';
+
+import { personalDataSchema } from '../schemas';
 import { TermsData } from '../stores/useTermsStore';
+
+import useWizard from './useWizard';
 
 function useRegisterPersonalData() {
   const modal = useModal();

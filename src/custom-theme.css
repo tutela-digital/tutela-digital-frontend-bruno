@@ -1,37 +1,25 @@
-/* Branco e preto são os extremos da cor 'slate' do tailwind */
+/* Branco e preto são os extremos da cor 'slate' do Tailwind */
 :root {
   --primary-color: #825b3b;
-  --white: #f8fafc;
+  --white: #ffffff;
   --black: #020618;
 }
 
-.primary-button {
-  background-color: var(--primary-color);
-  color: var(--white);
-  border: none;
-}
-
-.secondary-button {
-  background-color: none;
-  color: var(--primary-color);
-  border: var(--primary-color) 2px solid;
-}
-
-button:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-input:focus,
-input:hover {
-  border: 1px solid var(--primary-color);
-  outline: none;
-  box-shadow: none;
-}
-
-.p-steps .p-steps-item.p-highlight .p-steps-number {
-  color: var(--white);
-  background-color: var(--primary-color);
+@theme {
+  /* Cores da Tutela Digital */
+  --color-primary: #825b3b;
+  --color-primary-50: #f7f2ef;
+  --color-primary-100: #e9dbd3;
+  --color-primary-200: #d3b7a7;
+  --color-primary-300: #bd937b;
+  --color-primary-400: #a76f4f;
+  --color-primary-500: #825b3b; /* Cor principal */
+  --color-primary-600: #6b482f;
+  --color-primary-700: #553523;
+  --color-primary-800: #3e2217;
+  --color-primary-900: #28110b;
+  --color-white: #ffffff;
+  --color-black: #020618;
 }
 
 .p-datepicker table td > span.p-highlight {
@@ -42,5 +30,11 @@ input:hover {
 /* Sobreescreve z-index de dialog para garantir que o modal de extensao vai aparecer */
 
 .p-dialog-mask {
-  z-index: 100!important; /* Deve haver outra forma, porem, por hora é isso :) */
+  z-index: 100 !important; /* Deve haver outra forma, porem, por hora é isso :) */
+}
+
+.p-menubar {
+  background: var(--color-primary);
+  border-radius: 0;
+  border: none;
 }

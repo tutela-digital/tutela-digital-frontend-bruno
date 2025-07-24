@@ -1,4 +1,5 @@
 import axios from "axios";
+
 import { API_BASE_URL } from "../infra/env";
 
 const api = axios.create({

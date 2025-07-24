@@ -1,11 +1,14 @@
 import { useMutation } from '@tanstack/react-query';
-import userApi from '@/services/userApi';
-import { Certificate } from '@/shared/types/certificate';
-import { useToast } from '@/shared/hooks/use-toast';
+
 import { createInitializePayload } from '@/features/Home/hooks/useFileUpload';
-import useUserStatus from './useUserStatus';
-import useStageRegister from './useStageRegister';
+import userApi from '@/services/userApi';
+import { useToast } from '@/shared/hooks/use-toast';
+import { Certificate } from '@/shared/types/certificate';
+
 import { showModalMFA } from '../components/ModalMFA';
+
+import useStageRegister from './useStageRegister';
+import useUserStatus from './useUserStatus';
 
 interface CertificateValidationResult {
   token: string;

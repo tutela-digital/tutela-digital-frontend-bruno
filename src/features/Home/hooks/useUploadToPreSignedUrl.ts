@@ -1,6 +1,7 @@
-import useAuth from '@/features/Register/hooks/useAuth';
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
+
+import useAuth from '@/features/Register/hooks/useAuth';
 
 interface UploadToPreSignedUrlProps {
   file: File;

@@ -1,9 +1,11 @@
-import { FileResponse } from '../hooks/useGetFilesByUser';
-import { parseISO, format } from 'date-fns';
-import { FileDetailsPopover } from './FileDetailsPopover';
-import { getStatusText } from '../utils/fileHelpers';
-import { Panel } from 'primereact/panel';
+import { format,parseISO } from 'date-fns';
 import { Chip } from 'primereact/chip';
+import { Panel } from 'primereact/panel';
+
+import { FileResponse } from '../hooks/useGetFilesByUser';
+import { getStatusText } from '../utils/fileHelpers';
+
+import { FileDetailsPopover } from './FileDetailsPopover';
 
 interface FileCardProps {
   file: FileResponse;

@@ -1,9 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Paths } from '@/infra/paths';
+import { useNavigate } from 'react-router-dom';
+
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
-import { useNavigate } from 'react-router-dom';
+
+import { Paths } from '@/infra/paths';
 
 const ModalFinalized = NiceModal.create(() => {
   {

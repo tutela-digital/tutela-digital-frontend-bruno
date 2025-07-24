@@ -1,17 +1,20 @@
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { pdfjs } from 'react-pdf';
+
 import { Button } from 'primereact/button';
 import { Checkbox } from 'primereact/checkbox';
-import { useRef, useState } from 'react';
-import { pdfjs } from 'react-pdf';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
-import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
+import { Message } from 'primereact/message';
 
-import { useTermsStore } from '../stores/useTermsStore';
-import useTerms from '../hooks/useTerms';
 import useBrowser from '../hooks/useBrowser';
 import { useScrollDetection } from '../hooks/useScrollDetection';
+import useTerms from '../hooks/useTerms';
+import { useTermsStore } from '../stores/useTermsStore';
+
 import { PDFViewer } from './PDFViewer';
-import { Message } from 'primereact/message';
+
+import 'react-pdf/dist/esm/Page/TextLayer.css';
+import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -30,7 +33,7 @@ interface TermsProps {
 export const Terms = ({ onAccept }: { onAccept?: () => void }) => {
   const { data: terms } = useTerms();
   const { browserInfo } = useBrowser();
-  const pdfContainerRef = useRef<HTMLDivElement>(null);
+  const pdfContainerRef = useRef<HTMLDivElement>(null!);
   const isFullyScrolled = useScrollDetection(pdfContainerRef);
 
   const form = useForm<TermsProps>({

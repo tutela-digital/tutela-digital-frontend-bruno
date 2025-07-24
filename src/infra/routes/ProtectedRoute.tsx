@@ -1,14 +1,16 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { Paths } from '../paths';
+
 import useAuth from '@/features/Register/hooks/useAuth';
 import useInactivity from '@/shared/hooks/useInactivity';
 import { useLogout } from '@/shared/hooks/useLogout';
+
+import { Paths } from '../paths';
 
 // Constante para o tempo de inatividade (em minutos)
 const INACTIVITY_TIMEOUT_MINUTES = 5;
 
 interface ProtectedRouteProps {
-  children: JSX.Element;
+  children: React.ReactElement;
 }
 
 /**

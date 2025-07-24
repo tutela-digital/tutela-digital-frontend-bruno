@@ -1,5 +1,6 @@
 import React from 'react';
 import { useDropzone } from 'react-dropzone';
+
 import { Button } from 'primereact/button';
 
 export const DropzoneContent = React.memo<{

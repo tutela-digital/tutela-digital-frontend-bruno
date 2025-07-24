@@ -1,20 +1,24 @@
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import { Dialog } from 'primereact/dialog';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from 'primereact/button';
-import { InputMask } from 'primereact/inputmask';
 import { useMutation } from '@tanstack/react-query';
+import { Button } from 'primereact/button';
+import { Dialog } from 'primereact/dialog';
+import { InputMask } from 'primereact/inputmask';
+import { InputText } from 'primereact/inputtext';
+import { z } from 'zod';
+
+import { showModalRegister } from '@/features/Register/components/ModalRegister';
 import useAuth from '@/features/Register/hooks/useAuth';
 import useWizard from '@/features/Register/hooks/useWizard';
 import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
+
 import { personalDataSchema } from '../../Register/schemas';
 import useStageRegister from '../hooks/useStageRegister';
-import { showModalRegister } from '@/features/Register/components/ModalRegister';
+
 import { showModalUserStatus } from './ModalUserStatus';
-import { InputText } from 'primereact/inputtext';
 
 const temporaryLoginSchema = personalDataSchema.pick({
   cpf_cnpj: true,

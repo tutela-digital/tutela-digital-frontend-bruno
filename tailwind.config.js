@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ['class'],
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
@@ -8,21 +7,23 @@ export default {
   ],
   theme: {
     extend: {
-      gridTemplateRows: {
-        layout: '64px 1fr',
-      },
-      gridTemplateColumns: {
-        layout: '72px 1fr',
-      },
       colors: {
-        primary: '#825B3B',
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        primary: {
+          50: '#f7f2ef',
+          100: '#e9dbd3',
+          200: '#d3b7a7',
+          300: '#bd937b',
+          400: '#a76f4f',
+          500: '#825b3b', // Cor principal
+          600: '#6b482f',
+          700: '#553523',
+          800: '#3e2217',
+          900: '#28110b',
+        },
+        white: '#f8fafc',
+        black: '#020618',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [],
 };
