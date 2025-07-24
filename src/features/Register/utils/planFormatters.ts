@@ -47,8 +47,8 @@ export const formatTabLabel = (interval: string) => {
 };
 
 export const getStorageSize = (planName: string) => {
-  const match = planName.match(/(\d+)\s*GB/i);
-  return match ? `${match[1]}GB` : planName;
+  const match = planName.match(/(\d+\s*GB)/i);
+  return match ? match[0].replace(/\s/g, '') : planName;
 };
 
 export const isRecommendedPlan = (plan: Plan, plans: Plan[]) => {
