@@ -1,4 +1,4 @@
-import { useEffect,useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { usePayment } from '../hooks/usePayment';
 import useRegisterPersonalData from '../hooks/useRegisterPersonalData';
@@ -69,7 +69,7 @@ export default function WizardContent({ step }: { step: Step }) {
           </div>
         </div>
       </div>
-      <div className="border-y border-gray-100 my-4"></div>
+      <div className="my-4 border-y border-gray-100"></div>
       <WizardFooter isLoading={isLoading} />
     </div>
   );
