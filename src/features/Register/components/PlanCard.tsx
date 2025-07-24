@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-// import { Badge } from 'primereact/badge';
+import { Badge } from 'primereact/badge';
 import { Button } from 'primereact/button';
 import { Card } from 'primereact/card';
 
@@ -28,7 +27,7 @@ export const PlanCard = ({
   return (
     <div className="relative">
       {/* Discount Badge */}
-      {/* {hasDiscount && (
+      {hasDiscount && (
         <div className="absolute -top-3 -right-3 z-10">
           <Badge
             value="-17%"
@@ -36,7 +35,7 @@ export const PlanCard = ({
             className="animate-pulse rounded-full bg-green-500 px-3 py-1 text-sm font-semibold text-white"
           />
         </div>
-      )} */}
+      )}
 
       {/* Recommended Badge */}
       {isRecommended && (
