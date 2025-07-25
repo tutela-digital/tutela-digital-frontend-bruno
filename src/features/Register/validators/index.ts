@@ -65,3 +65,14 @@ export function isValidCreditCard(cardNumber: string): boolean {
 
   return sum % 10 === 0;
 }
+
+export function validatePlanSelection(planId?: string | number) {
+  if (!planId) {
+    return {
+      valid: false,
+      title: 'Selecione um plano',
+      description: 'Por favor, selecione um plano para continuar',
+    };
+  }
+  return { valid: true };
+}
