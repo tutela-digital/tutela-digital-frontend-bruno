@@ -58,6 +58,13 @@ export interface UseTerm {
   term_url: string;
 }
 
+// Re-export scheduling types
+export type {
+  AvailableSlot,
+  ScheduleAppointmentPayload,
+  SchedulingHeaders,
+} from './scheduling';
+
 export interface Accepted {
   accepted_label: string;
   accepted_type: string;
