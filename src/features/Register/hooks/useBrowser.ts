@@ -1,72 +1,103 @@
-import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 
 import { useToast } from '@/shared/hooks/use-toast';
+
+import { useBrowserInfo } from './useBrowserInfo';
+import { useUserIP } from './useUserIP';
+import { useUserLocation } from './useUserLocation';
+
+export interface CompleteBrowserInfo {
+  browser: string;
+  os: string;
+  latitude: number | null;
+  longitude: number | null;
+  ip: string | null;
+}
 
 function useBrowser() {
   const { toast } = useToast();
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['browserInfo'],
-    queryFn: async () => {
-      try {
-        const browser = navigator.userAgent;
-        const os = navigator.platform;
+  const {
+    browserInfo,
+    isLoading: isBrowserLoading,
+    isError: isBrowserError,
+  } = useBrowserInfo();
 
-        // Obter IP do usuário usando serviço externo
-        let ip: string | null = null;
-        try {
-          const ipResponse = await fetch('https://checkip.amazonaws.com/');
-          const ipText = await ipResponse.text();
-          // O serviço retorna apenas o IP como texto, precisamos remover espaços em branco e quebras de linha
-          ip = ipText.trim();
-        } catch (ipError) {
-          toast({
-            title: 'Erro ao obter IP',
-            description: 'Não foi possível obter seu endereço IP',
-            variant: 'destructive',
-          });
-          console.error('Error getting IP address:', ipError);
-        }
+  const {
+    userIP,
+    isLoading: isIPLoading,
+    isError: isIPError,
+    error: ipError,
+  } = useUserIP();
 
-        const getPosition = (): Promise<GeolocationPosition> => {
-          return new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject);
-          });
-        };
+  const {
+    userLocation,
+    isLoading: isLocationLoading,
+    isError: isLocationError,
+    error: locationError,
+  } = useUserLocation();
 
-        let latitude: number | null = null;
-        let longitude: number | null = null;
+  // Tratamento de erros com toast
+  useEffect(() => {
+    if (isIPError && ipError) {
+      toast({
+        title: 'Erro ao obter IP',
+        description: 'Não foi possível obter seu endereço IP',
+        variant: 'destructive',
+      });
+      console.error('Error getting IP address:', ipError);
+    }
+  }, [isIPError, ipError, toast]);
 
-        try {
-          const position = await getPosition();
-          latitude = position.coords.latitude;
-          longitude = position.coords.longitude;
-        } catch (geoError) {
-          toast({
-            title: 'Erro de Localização',
-            description:
-              'Não foi possível obter sua localização. Verifique se você permitiu o acesso.',
-            variant: 'destructive',
-          });
-          console.error('Error getting geolocation:', geoError);
-        }
+  useEffect(() => {
+    if (isLocationError && locationError) {
+      toast({
+        title: 'Erro de Localização',
+        description:
+          'Não foi possível obter sua localização. Verifique se você permitiu o acesso.',
+        variant: 'destructive',
+      });
+      console.error('Error getting geolocation:', locationError);
+    }
+  }, [isLocationError, locationError, toast]);
 
-        return { browser, os, latitude, longitude, ip };
-      } catch (error) {
-        toast({
-          title: 'Erro ao obter informações',
-          description: 'Não foi possível obter as informações do navegador',
-          variant: 'destructive',
-        });
-        throw error; // Permite que o React Query gerencie o estado de erro
+  // Combinar os dados em um formato compatível com a interface original
+  const combinedData: CompleteBrowserInfo | undefined = browserInfo
+    ? {
+        browser: browserInfo.userAgent,
+        os: browserInfo.platform,
+        latitude: userLocation?.latitude ?? null,
+        longitude: userLocation?.longitude ?? null,
+        ip: userIP?.ip ?? null,
       }
-    },
-  });
+    : undefined;
+
+  // Loading se qualquer um dos hooks críticos ainda estiver carregando
+  // Localização não é crítica, então não bloqueia o loading
+  const isLoading = isBrowserLoading || isIPLoading;
+
+  // Error se algum hook crítico falhar
+  // IP e localização são opcionais, então não geram erro geral
+  const isError = isBrowserError;
 
   return {
-    browserInfo: data,
+    browserInfo: combinedData,
     isLoading,
     isError,
+    // Informações detalhadas para debugging
+    details: {
+      browser: {
+        data: browserInfo,
+        loading: isBrowserLoading,
+        error: isBrowserError,
+      },
+      ip: { data: userIP, loading: isIPLoading, error: isIPError },
+      location: {
+        data: userLocation,
+        loading: isLocationLoading,
+        error: isLocationError,
+      },
+    },
   };
 }
 
