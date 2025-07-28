@@ -1,9 +1,12 @@
 import { jwtDecode } from 'jwt-decode';
-import { showModalUserStatus } from '../components/ModalUserStatus';
-import { DecodedToken } from './useUserStatus';
-import { showTemporaryLoginModal } from '../components/TemporaryLoginModal';
+
 import useWizard, { Step } from '@/features/Register/hooks/useWizard';
+
 import { showModalAppointment } from '../components/ModalAppointment';
+import { showModalUserStatus } from '../components/ModalUserStatus';
+import { showTemporaryLoginModal } from '../components/TemporaryLoginModal';
+
+import { DecodedToken } from './useUserStatus';
 
 function useStageRegister() {
   const { setUserId } = useWizard();

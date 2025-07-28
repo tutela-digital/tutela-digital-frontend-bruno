@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { showModalMFA } from './components/ModalMFA';
+
 import { LoadingSpinner } from '@/components/spinner';
+
+import { showModalMFA } from './components/ModalMFA';
 
 /**
  * Componente responsável por exibir um modal de autenticação MFA

@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+import { usePayment } from '../hooks/usePayment';
+import useRegisterPersonalData from '../hooks/useRegisterPersonalData';
 import { Step } from '../hooks/useWizard';
+
+import Certificate from './Certificate';
+import Payment from './Payment';
 import PersonalData from './PersonalData';
 import Plano from './Plan';
 import Scheduling from './Scheduling';
-import Certificate from './Certificate';
-import Payment from './Payment';
 import WizardFooter from './WizardFooter';
-import useRegisterPersonalData from '../hooks/useRegisterPersonalData';
-import { usePayment } from '../hooks/usePayment';
 
 export default function WizardContent({ step }: { step: Step }) {
   const [fadeStep, setFadeStep] = useState(step);
@@ -67,7 +69,7 @@ export default function WizardContent({ step }: { step: Step }) {
           </div>
         </div>
       </div>
-      <div className="border-y border-gray-100 my-4"></div>
+      <div className="my-4 border-y border-gray-100"></div>
       <WizardFooter isLoading={isLoading} />
     </div>
   );

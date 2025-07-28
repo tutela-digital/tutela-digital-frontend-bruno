@@ -1,7 +1,8 @@
 import { Button } from 'primereact/button';
-import { showModalRepresentative } from './components/ModalRepresentative';
-import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
+import { DataTable } from 'primereact/datatable';
+
+import { showModalRepresentative } from './components/ModalRepresentative';
 import useUsers from './hooks/useUsers';
 // import { showModalDelete } from './components/ModalDelete';
 

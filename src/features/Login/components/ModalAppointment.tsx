@@ -1,7 +1,8 @@
-import { useAppointments } from '@/features/Register/hooks/useAppointments';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
+
+import { useAppointments } from '@/features/Register/hooks/useAppointments';
 
 interface Props {
   userId: string;

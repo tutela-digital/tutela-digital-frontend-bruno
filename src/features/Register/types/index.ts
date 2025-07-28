@@ -7,6 +7,11 @@ export interface Plan {
   trialPeriod: number;
 }
 
+export interface PlanGroup {
+  interval: string;
+  plans: Plan[];
+}
+
 export interface Payment {
   customer: {
     name: string;
@@ -52,6 +57,13 @@ export interface UseTerm {
   accepteds: Accepted[];
   term_url: string;
 }
+
+// Re-export scheduling types
+export type {
+  AvailableSlot,
+  ScheduleAppointmentPayload,
+  SchedulingHeaders,
+} from './scheduling';
 
 export interface Accepted {
   accepted_label: string;

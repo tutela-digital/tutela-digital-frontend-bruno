@@ -1,18 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useToast } from '@/shared/hooks/use-toast';
-import useFilesFilters from './useFilesFilters';
 import { useCallback, useMemo, useState } from 'react';
-import useGetPreSignedUrl from './useGetPreSignedUrl';
-import useAuth from '@/features/Register/hooks/useAuth';
+
 import { useMutation } from '@tanstack/react-query';
+
 import {
   FileUploadData,
   PreSignedUrlResponse,
 } from '@/features/Home/components/Dropzone';
+import useAuth from '@/features/Register/hooks/useAuth';
 import queryClient from '@/infra/reactQueryConfig';
+import fileBryApi from '@/services/filesBryApi';
+import { useToast } from '@/shared/hooks/use-toast';
+
 import { DigitalCertificate } from '../components/CertificateSelect';
 import { hideModalDropzone } from '../components/ModalDropzone';
-import fileBryApi from '@/services/filesBryApi';
+
+import useFilesFilters from './useFilesFilters';
+import useGetPreSignedUrl from './useGetPreSignedUrl';
 
 // Tamanho máximo permitido para upload (80MB)
 const MAX_SIZE = 80 * 1024 * 1024;

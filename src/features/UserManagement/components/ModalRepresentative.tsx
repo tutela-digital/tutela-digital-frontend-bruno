@@ -1,16 +1,20 @@
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from 'primereact/button';
-import { InputText } from 'primereact/inputtext';
-import { InputMask } from 'primereact/inputmask';
-import { classNames } from 'primereact/utils';
 import { useEffect, useState } from 'react';
-import { showModalTerms } from './ModalTerms';
-import useUsers, { User } from '../hooks/useUsers';
+import { useForm } from 'react-hook-form';
+
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { format,parse } from 'date-fns';
+import { Button } from 'primereact/button';
+import { InputMask } from 'primereact/inputmask';
+import { InputText } from 'primereact/inputtext';
+import { classNames } from 'primereact/utils';
+import { z } from 'zod';
+
 import { paymentSchema, personalDataSchema } from '@/features/Register/schemas';
-import { parse, format } from 'date-fns';
+
+import useUsers, { User } from '../hooks/useUsers';
+
+import { showModalTerms } from './ModalTerms';
 
 const representativeSchema = z.object({
   ...personalDataSchema.pick({

@@ -1,9 +1,10 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
 import Portal from '../../../shared/components/Portal';
+
 import { Terms } from './Terms';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+ 
 const ModalTerms = NiceModal.create(() => {
   const modal = useModal();
 

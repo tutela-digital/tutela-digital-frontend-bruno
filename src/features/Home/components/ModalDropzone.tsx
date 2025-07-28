@@ -1,8 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import Dropzone from '@/features/Home/components/Dropzone';
-import Portal from '@/shared/components/Portal';
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
+
+import Dropzone from '@/features/Home/components/Dropzone';
+import Portal from '@/shared/components/Portal';
 
 const ModalDropzone = NiceModal.create(() => {
   const modal = useModal();

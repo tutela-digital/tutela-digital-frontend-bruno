@@ -1,8 +1,10 @@
-import userApi from '@/services/userApi';
 import { useMutation } from '@tanstack/react-query';
-import { showModalCertificate } from '../components/ModalCertificate';
+
+import userApi from '@/services/userApi';
 import { useCertificates } from '@/shared/hooks/useCertificates';
 import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
+
+import { showModalCertificate } from '../components/ModalCertificate';
 
 function useValidateMFACode(
   userId: string,

@@ -1,6 +1,7 @@
 import Dropzone from '@/features/Home/components/Dropzone';
-import useGetFilesByUser from './hooks/useGetFilesByUser';
+
 import Listing from './components/Listing';
+import useGetFilesByUser from './hooks/useGetFilesByUser';
 
 export default function Home() {
   const { data, isLoading } = useGetFilesByUser();

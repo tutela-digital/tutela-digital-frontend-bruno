@@ -1,22 +1,31 @@
-import { useForm, Controller } from 'react-hook-form';
-import { z } from 'zod';
-import { paymentSchema } from '../schemas';
+import { Controller,useForm } from 'react-hook-form';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Step } from '../hooks/useWizard';
-import { ScrollPanel } from 'primereact/scrollpanel';
-import { InputText } from 'primereact/inputtext';
 import { InputMask } from 'primereact/inputmask';
+import { InputText } from 'primereact/inputtext';
+import { ScrollPanel } from 'primereact/scrollpanel';
 import { classNames } from 'primereact/utils';
+import { z } from 'zod';
+
+import { Step } from '../hooks/useWizard';
+import { paymentSchema } from '../schemas';
+
+type PaymentFormData = z.infer<typeof paymentSchema>;
 
 export interface PaymentProps {
-  onSubmit: (data: z.infer<typeof paymentSchema>) => void;
+  onSubmit: (data: PaymentFormData) => void;
 }
 
 export default function Payment({ onSubmit }: PaymentProps) {
-  const form = useForm<z.infer<typeof paymentSchema>>({
+  const form = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),
     mode: 'onBlur',
     criteriaMode: 'all',
+    defaultValues: {
+      address: {
+        country: 'Brasil',
+      },
+    },
   });
 
   return (

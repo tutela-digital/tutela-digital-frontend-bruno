@@ -1,10 +1,12 @@
+import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
-import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Fieldset } from 'primereact/fieldset';
 import { RadioButton } from 'primereact/radiobutton';
+
 import { useCertificates } from '@/shared/hooks/useCertificates';
 import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
+
 import { useCertificateSelection } from '../hooks/useCertificateSelection';
 import { useCertificateValidation } from '../hooks/useCertificateValidation';
 

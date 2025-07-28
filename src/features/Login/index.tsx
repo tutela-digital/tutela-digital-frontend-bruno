@@ -1,8 +1,9 @@
 import { Button } from 'primereact/button';
-import { Image } from 'primereact/image';
-import { LoginForm } from './components/LoginForm';
 import { Divider } from 'primereact/divider';
+import { Image } from 'primereact/image';
+
 import { showCertificateSelectorModal } from './components/CertificateSelectorModal';
+import { LoginForm } from './components/LoginForm';
 
 export default function Login() {
   return (

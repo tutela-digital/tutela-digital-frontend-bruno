@@ -1,5 +1,6 @@
-import { Dialog } from 'primereact/dialog';
 import { useState } from 'react';
+
+import { Dialog } from 'primereact/dialog';
 
 const OtherBrowser = () => {
   const [visible, setVisible] = useState(true);

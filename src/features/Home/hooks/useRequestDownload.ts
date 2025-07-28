@@ -1,8 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
-import filesApi from '../../../services/filesApi';
-import { useToast } from '@/shared/hooks/use-toast';
-import { Endpoints } from '@/services/endpoints';
+
 import useAuth from '@/features/Register/hooks/useAuth';
+import { Endpoints } from '@/services/endpoints';
+import { useToast } from '@/shared/hooks/use-toast';
+
+import filesApi from '../../../services/filesApi';
 
 export default function useRequestDownload() {
   const { toast } = useToast();

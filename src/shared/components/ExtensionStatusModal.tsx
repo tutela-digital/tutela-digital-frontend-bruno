@@ -1,11 +1,14 @@
-import { useExtensionStatus } from '../hooks/useExtensionStatus';
-import { Dialog } from 'primereact/dialog';
-import { InstallationInstructions } from './InstallationInstructions';
 import { useEffect, useState } from 'react';
+
+import { Dialog } from 'primereact/dialog';
 import { Divider } from 'primereact/divider';
-import OtherBrowser from './OtherBrowser';
-import { useBrowserDetection } from '../hooks/useBrowserDetection';
+
 import { EXTENSION_MESSAGES } from '../constants/extension';
+import { useBrowserDetection } from '../hooks/useBrowserDetection';
+import { useExtensionStatus } from '../hooks/useExtensionStatus';
+
+import { InstallationInstructions } from './InstallationInstructions';
+import OtherBrowser from './OtherBrowser';
 
 const ExtensionStatusModal = () => {
   const { name: detectBrowser, isSupported } = useBrowserDetection();

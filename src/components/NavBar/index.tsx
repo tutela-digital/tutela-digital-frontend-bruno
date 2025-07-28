@@ -1,7 +1,9 @@
 import { Button } from 'primereact/button';
 import { Menubar } from 'primereact/menubar';
-import { MultiSelectSearch } from '../MultiSelectSearch';
+
 import { useLogout } from '@/shared/hooks/useLogout';
+
+import { MultiSelectSearch } from '../MultiSelectSearch';
 
 interface NavBarProps {
   variant?: 'public' | 'protected';
@@ -13,12 +15,14 @@ export const NavBar = ({ variant = 'public' }: NavBarProps) => {
 
   if (variant === 'public') {
     return (
-      <Menubar start={start} className="px-10 bg-primary h-16 rounded-none" />
+      <header className="bg-primary flex min-h-16 items-center justify-center px-10">
+        <Menubar start={start} className="h-16 w-full max-w-7xl" />
+      </header>
     );
   }
   if (variant === 'protected') {
     return (
-      <header className="bg-primary px-10 min-h-16 flex justify-between items-center">
+      <header className="bg-primary flex min-h-16 items-center justify-between px-10">
         <div className="flex items-center">{start}</div>
         <MultiSelectSearch />
         <Button

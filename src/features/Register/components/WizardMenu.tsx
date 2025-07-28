@@ -1,4 +1,5 @@
 import { Steps } from 'primereact/steps';
+
 import useWizard, { steps } from '../hooks/useWizard';
 
 // TODO: Ver possibilidade de customizar os steps

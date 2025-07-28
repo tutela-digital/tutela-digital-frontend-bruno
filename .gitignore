@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build files
+*.tsbuildinfo
+
+# Test coverage and artifacts
+coverage/
+*.coverage
+.vitest/

@@ -1,9 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import filesApi from '../../../services/filesApi';
-import { useToast } from '@/shared/hooks/use-toast';
-import { Endpoints } from '@/services/endpoints';
-import useAuth from '@/features/Register/hooks/useAuth';
+
 import { Tag } from '@/features/Home/components/Tag';
+import useAuth from '@/features/Register/hooks/useAuth';
+import { Endpoints } from '@/services/endpoints';
+import { useToast } from '@/shared/hooks/use-toast';
+
+import filesApi from '../../../services/filesApi';
 
 interface CreateTagParams {
   name: string;

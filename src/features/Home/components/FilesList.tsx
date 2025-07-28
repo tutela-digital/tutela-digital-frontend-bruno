@@ -1,12 +1,14 @@
-import useGetFilesByUser, {
-  FileResponse,
-} from '@/features/Home/hooks/useGetFilesByUser';
-import FileCard from './FileCard';
-import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
 import { Dropdown } from 'primereact/dropdown';
 import { Paginator } from 'primereact/paginator';
 import { Panel } from 'primereact/panel';
 import { ProgressSpinner } from 'primereact/progressspinner';
+
+import useFilesFilters from '@/features/Home/hooks/useFilesFilters';
+import useGetFilesByUser, {
+  FileResponse,
+} from '@/features/Home/hooks/useGetFilesByUser';
+
+import FileCard from './FileCard';
 
 function FilesList({
   files,

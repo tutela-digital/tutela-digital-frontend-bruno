@@ -1,16 +1,15 @@
 @layer tailwind-base, primereact, tailwind-utilities;
 
 /* IMPORTANT: In "styled" mode you must add the PrimeReact Theme here. Do NOT include in "unstyled" mode */
-@import 'primereact/resources/themes/lara-light-cyan/theme.css'
-  layer(primereact);
+@import '../src/styles/theme.css' layer(primereact);
 @import 'primeicons/primeicons.css' layer(primereact);
-@import './custom-theme.css' layer(primereact);
 
 @layer tailwind-base {
-  @tailwind base;
+  @import 'tailwindcss';
 }
 
 @layer tailwind-utilities {
-  @tailwind components;
-  @tailwind utilities;
+  /* Custom theme variables and utilities */
 }
+
+@import './custom-theme.css';

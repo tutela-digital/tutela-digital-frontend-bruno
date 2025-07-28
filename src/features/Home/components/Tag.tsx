@@ -1,10 +1,13 @@
 import { Dispatch, SetStateAction, useState } from 'react';
-import useCreateTag from '../hooks/useCreateTag';
-import useAuth from '@/features/Register/hooks/useAuth';
-import { InputText } from 'primereact/inputtext';
+
 import { Button } from 'primereact/button';
 import { Chip } from 'primereact/chip';
+import { InputText } from 'primereact/inputtext';
 import { ProgressSpinner } from 'primereact/progressspinner';
+
+import useAuth from '@/features/Register/hooks/useAuth';
+
+import useCreateTag from '../hooks/useCreateTag';
 
 export interface Tag {
   id: string;
