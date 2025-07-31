@@ -50,6 +50,7 @@ export const steps: Steps[] = [
 interface State {
   step: Step;
   setStep: (step: Step) => void;
+  initializeStep: (step?: Step) => void;
   gotToNextStep: () => void;
   gotToPrevStep: () => void;
 
@@ -75,6 +76,11 @@ interface State {
 const useWizard = create<State>((set, get) => ({
   step: Step.DADOS_PESSOAIS,
   setStep: step => set(state => ({ ...state, step })),
+  initializeStep: step => {
+    if (step) {
+      set({ step: step });
+    }
+  },
   gotToNextStep: () => {
     const currentStepIndex = steps.findIndex(s => s.value === get().step);
 
