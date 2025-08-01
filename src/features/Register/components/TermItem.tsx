@@ -1,5 +1,6 @@
-import { Checkbox } from 'primereact/checkbox';
 import { Control, Controller } from 'react-hook-form';
+
+import { Checkbox } from 'primereact/checkbox';
 
 interface TermItemProps {
   control: Control<any>;
