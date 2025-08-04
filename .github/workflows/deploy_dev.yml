@@ -26,6 +26,8 @@ jobs:
 
   deploy:
     needs: test
+    # Deploy só executa em push, não em pull_request
+    if: github.event_name == 'push'
     environment: dev
     runs-on: ubuntu-latest
     permissions:
