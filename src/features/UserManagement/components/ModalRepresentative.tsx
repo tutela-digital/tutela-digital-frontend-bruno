@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, UseFormReturn } from 'react-hook-form';
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { format,parse } from 'date-fns';
+import { format, parse } from 'date-fns';
 import { Button } from 'primereact/button';
 import { InputMask } from 'primereact/inputmask';
 import { InputText } from 'primereact/inputtext';
@@ -15,6 +15,34 @@ import { paymentSchema, personalDataSchema } from '@/features/Register/schemas';
 import useUsers, { User } from '../hooks/useUsers';
 
 import { showModalTerms } from './ModalTerms';
+
+// Componente filho para campo de formulário
+const FormField = ({
+  label,
+  id,
+  children,
+  error,
+}: {
+  label: string;
+  id: string;
+  children: React.ReactNode;
+  error?: string;
+}) => (
+  <div className="flex w-full flex-col gap-2">
+    <label htmlFor={id} className="text-base font-bold text-slate-600">
+      {label}
+    </label>
+    {children}
+    {error && <small className="text-red-500">{error}</small>}
+  </div>
+);
+
+function getFormError(
+  form: UseFormReturn<z.infer<typeof representativeSchema>>,
+  field: keyof z.infer<typeof representativeSchema>
+) {
+  return form.formState.errors[field]?.message;
+}
 
 const representativeSchema = z.object({
   ...personalDataSchema.pick({
@@ -63,15 +91,7 @@ const ModalRepresentative = NiceModal.create<{ user?: User }>(props => {
     }
   }, [modal.visible, form]);
 
-  const getFormErrorClass = (fieldName: string) => {
-    return classNames({
-      'p-invalid':
-        form.formState.errors[fieldName as keyof typeof form.formState.errors],
-    });
-  };
-
   const handleSubmit = (data: z.infer<typeof representativeSchema>) => {
-    // conversao da data
     const parsedDate = parse(data.birth_date, 'dd/MM/yyyy', new Date());
     const formattedDate = format(parsedDate, 'yyyy-MM-dd');
     createUser({
@@ -90,127 +110,98 @@ const ModalRepresentative = NiceModal.create<{ user?: User }>(props => {
 
   if (!modal.visible) return null;
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div
-        className="backdrop-blur-sm bg-black/30 absolute inset-0"
+        className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={modal.hide}
       ></div>
-      <div className="relative min-h-72 bg-white rounded w-1/2 max-w-4xl shadow-xl p-4">
-        <h1 className="text-xl mb-4">
+      <div className="relative min-h-72 w-1/2 max-w-4xl rounded bg-white p-4 shadow-xl">
+        <h1 className="mb-4 text-xl">
           {isEditing ? 'Editar preposto' : 'Convidar preposto'}
         </h1>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
           className="flex flex-col gap-4"
         >
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="name"
-              className="text-slate-600 font-bold text-base"
-            >
-              Nome
-            </label>
+          <FormField label="Nome" id="name" error={getFormError(form, 'name')}>
             <InputText
               id="name"
               placeholder="Nome completo"
-              className={classNames('w-full', getFormErrorClass('name'))}
+              className={classNames('w-full', {
+                'p-invalid': !!getFormError(form, 'name'),
+              })}
               {...form.register('name')}
             />
-            {form.formState.errors.name && (
-              <small className="text-red-500">
-                {form.formState.errors.name.message}
-              </small>
-            )}
-          </div>
+          </FormField>
 
           <div className="flex gap-4">
-            <div className="flex flex-col gap-2 w-full">
-              <label
-                htmlFor="cpf_cnpj"
-                className="text-slate-600 font-bold text-base"
-              >
-                CPF/CNPJ
-              </label>
+            <FormField
+              label="CPF/CNPJ"
+              id="cpf_cnpj"
+              error={getFormError(form, 'cpf_cnpj')}
+            >
               <InputText
                 id="cpf_cnpj"
                 placeholder="000.000.000-00"
-                className={classNames('w-full', getFormErrorClass('cpf_cnpj'))}
+                className={classNames('w-full', {
+                  'p-invalid': !!getFormError(form, 'cpf_cnpj'),
+                })}
                 {...form.register('cpf_cnpj')}
               />
-              {form.formState.errors.cpf_cnpj && (
-                <small className="text-red-500">
-                  {form.formState.errors.cpf_cnpj.message}
-                </small>
-              )}
-            </div>
+            </FormField>
 
-            <div className="flex flex-col gap-2 w-full">
-              <label
-                htmlFor="email"
-                className="text-slate-600 font-bold text-base"
-              >
-                E-mail
-              </label>
+            <FormField
+              label="E-mail"
+              id="email"
+              error={getFormError(form, 'email')}
+            >
               <InputText
                 id="email"
                 placeholder="exemplo@email.com"
-                className={classNames('w-full', getFormErrorClass('email'))}
+                className={classNames('w-full', {
+                  'p-invalid': !!getFormError(form, 'email'),
+                })}
                 {...form.register('email')}
               />
-              {form.formState.errors.email && (
-                <small className="text-red-500">
-                  {form.formState.errors.email.message}
-                </small>
-              )}
-            </div>
+            </FormField>
           </div>
 
           <div className="flex gap-4">
-            <div className="flex flex-col gap-2 w-full">
-              <label
-                htmlFor="phone"
-                className="text-slate-600 font-bold text-base"
-              >
-                Celular (WhatsApp)
-              </label>
+            <FormField
+              label="Celular (WhatsApp)"
+              id="phone"
+              error={getFormError(form, 'phone')}
+            >
               <InputMask
                 id="phone"
                 mask="(99) 9 9999-9999"
                 placeholder="(99) 9 9999-9999"
-                className={classNames('w-full', getFormErrorClass('phone'))}
+                className={classNames('w-full', {
+                  'p-invalid': !!getFormError(form, 'phone'),
+                })}
                 {...form.register('phone')}
               />
-              {form.formState.errors.phone && (
-                <small className="text-red-500">
-                  {form.formState.errors.phone.message}
-                </small>
-              )}
-            </div>
+            </FormField>
 
-            <div className="flex flex-col gap-2 w-full">
-              <label
-                htmlFor="birth_date"
-                className="text-slate-600 font-bold text-base"
-              >
-                Data de Nascimento
-              </label>
+            <FormField
+              label="Data de Nascimento"
+              id="birth_date"
+              error={getFormError(form, 'birth_date')}
+            >
               <InputMask
                 id="birth_date"
                 mask="99/99/9999"
                 placeholder="DD/MM/AAAA"
-                className={classNames('w-full', getFormErrorClass('birthdate'))}
+                className={classNames('w-full', {
+                  'p-invalid': !!getFormError(form, 'birth_date'),
+                })}
                 {...form.register('birth_date')}
               />
-              {form.formState.errors.birth_date && (
-                <small className="text-red-500">
-                  {form.formState.errors.birth_date.message}
-                </small>
-              )}
-            </div>
+            </FormField>
           </div>
 
           {!isEditing && (
-            <div className="flex flex-col justify-center items-center gap-2">
+            <div className="flex flex-col items-center justify-center gap-2">
               <Button
                 type="button"
                 label="Ler e aceitar os termos"
@@ -220,12 +211,12 @@ const ModalRepresentative = NiceModal.create<{ user?: User }>(props => {
                 size="small"
               />
               {termsAccepted && (
-                <span className="text-green-600 text-sm">Termos aceitos ✓</span>
+                <span className="text-sm text-green-600">Termos aceitos ✓</span>
               )}
             </div>
           )}
 
-          <div className="flex justify-end gap-2 mt-4">
+          <div className="mt-4 flex justify-end gap-2">
             <Button
               type="button"
               label="Cancelar"
