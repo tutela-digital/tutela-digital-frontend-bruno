@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
 import Portal from '../../../shared/components/Portal';
@@ -13,16 +11,8 @@ export interface ModalRegisterProps {
   continuation?: Step;
 }
 
- 
 const ModalRegister = NiceModal.create((_: ModalRegisterProps) => {
-  const { step, setStep } = useWizard();
-  // Caso seja continuação de cadastro, seta o passo
-  useEffect(() => {
-    if (_.continuation) {
-      setStep(_.continuation);
-    }
-  }, [_.continuation, setStep]);
-
+  const { step } = useWizard();
   const modal = useModal();
 
   if (!modal.visible) return null;
@@ -47,7 +37,10 @@ const ModalRegister = NiceModal.create((_: ModalRegisterProps) => {
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const showModalRegister = (props: ModalRegisterProps) =>
+export const showModalRegister = (props: ModalRegisterProps) => {
+  const { initializeStep } = useWizard.getState();
+  initializeStep(props.continuation);
   NiceModal.show(ModalRegister, props);
+};
 
 export default ModalRegister;
