@@ -7,6 +7,17 @@ import { Dialog } from 'primereact/dialog';
 
 import { useMfa } from '../hooks/useMfa';
 
+function SubmitButton({ isPending }: { isPending: boolean }) {
+  return (
+    <Button
+      type="submit"
+      label={isPending ? 'Validando código...' : 'Validar código de ativação'}
+      disabled={isPending}
+      className="primary-button h-12 w-80"
+    />
+  );
+}
+
 const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
   const { form, onSubmit, isPending, phone_mask, modal } = useMfa(base64);
 
@@ -37,7 +48,7 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
                   {...field}
                   autoFocus
                   maxLength={6}
-                  containerClassName="flex gap-1" // Adicionado para layout horizontal
+                  containerClassName="flex gap-1"
                   render={({ slots }) => (
                     <>
                       {slots.map((slot, idx) => (
@@ -63,14 +74,7 @@ const ModalMFA = NiceModal.create(({ base64 }: { base64: string }) => {
             )}
           />
           <div className="flex flex-col gap-4">
-            <Button
-              type="submit"
-              label={
-                isPending ? 'Validando código...' : 'Validar código de ativação'
-              }
-              disabled={isPending}
-              className="primary-button h-12 w-80"
-            />
+            <SubmitButton isPending={isPending} />
           </div>
         </form>
       </div>
