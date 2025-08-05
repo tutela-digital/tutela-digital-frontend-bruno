@@ -55,6 +55,12 @@ global.IntersectionObserver = vi.fn().mockImplementation(() => ({
   disconnect: vi.fn(),
 }));
 
+// Mock para input-otp - evita erro "document.elementFromPoint is not a function"
+Object.defineProperty(document, 'elementFromPoint', {
+  writable: true,
+  value: vi.fn().mockReturnValue(null),
+});
+
 // Mock do pdfjs-dist para testes com PDFViewer
 vi.mock('pdfjs-dist', () => ({
   GlobalWorkerOptions: {
