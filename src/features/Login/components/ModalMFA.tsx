@@ -4,12 +4,6 @@ import { useModalMFA } from '../hooks/useModalMFA';
 
 import { ModalMFAView } from './ModalMFAView';
 
-/**
- * Este componente precisa ser refatorado, sendo dividido em componentes menores,
- * a parte logica deve ser isolada em um hook,
- * e a parte visual em um componente separado.
- */
-
 const ModalMFA = NiceModal.create(({ token }: { token: string }) => {
   const modal = useModal();
   const {
