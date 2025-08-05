@@ -2,13 +2,14 @@ import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { Fieldset } from 'primereact/fieldset';
-import { RadioButton } from 'primereact/radiobutton';
 
 import { useCertificates } from '@/shared/hooks/useCertificates';
 import { useValidCertificates } from '@/shared/hooks/useValidCertificates';
 
 import { useCertificateSelection } from '../hooks/useCertificateSelection';
 import { useCertificateValidation } from '../hooks/useCertificateValidation';
+
+import { CertificateItem } from './CertificateItem';
 
 const CertificateSelectorModal = NiceModal.create(() => {
   const { certificates } = useCertificates();
@@ -20,8 +21,8 @@ const CertificateSelectorModal = NiceModal.create(() => {
     handleCertificateSelection,
   } = useCertificateSelection();
 
-  const { sortedCertificates } = useValidCertificates(certificates);
-  const { validCertificates } = useValidCertificates(certificates);
+  const { sortedCertificates, validCertificates } =
+    useValidCertificates(certificates);
 
   const { validateCertificate, isPending } = useCertificateValidation({
     onHideModal: modal.hide,
@@ -54,63 +55,21 @@ const CertificateSelectorModal = NiceModal.create(() => {
       }
       onHide={modal.hide}
     >
-      <div className="sm:max-w-[600px] w-full">
+      <div className="w-full sm:max-w-[600px]">
         <Fieldset
           legend="Escolha um certificado válido da lista abaixo e clique em
               confirmar."
         >
-          {sortedCertificates.map(cert => {
-            const isValid = isCertificateValid(cert);
-            return (
-              <div
-                className={`flex items-center h-16 px-2 rounded transition-colors ${
-                  selectedCertificate?.name === cert.name
-                    ? 'bg-primary/10 border border-primary'
-                    : isValid
-                      ? 'hover:bg-gray-100'
-                      : 'bg-gray-100 opacity-50 cursor-not-allowed'
-                }`}
-                key={cert.name}
-                onClick={() => handleCertificateSelection(cert)}
-                role="button"
-                tabIndex={0}
-                onKeyPress={e => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    handleCertificateSelection(cert);
-                  }
-                }}
-              >
-                <div className="sr-only">
-                  <RadioButton
-                    inputId={cert.name}
-                    name="certificate-selection"
-                    value={cert.name}
-                    disabled={!isValid}
-                    checked={selectedCertificate?.name === cert.name}
-                    onChange={() => handleCertificateSelection(cert)}
-                  />
-                </div>
-                <label
-                  htmlFor={cert.name}
-                  className={`flex-1 cursor-pointer ${
-                    selectedCertificate?.name === cert.name
-                      ? 'font-medium text-primary'
-                      : ''
-                  }`}
-                >
-                  <div className="flex flex-col">
-                    <span className="font-semibold">
-                      {cert.name || '[CERTIFICADO SEM NOME]'}
-                    </span>
-                    <span className="text-sm text-gray-500">
-                      Expira em: {formatExpirationDate(cert.expirationDate)}{' '}
-                      {!isValid && ' - Certificado Inválido'}
-                    </span>
-                  </div>
-                </label>
-              </div>
-            );
-          })}
+          {sortedCertificates.map(cert => (
+            <CertificateItem
+              key={cert.name}
+              certificate={cert}
+              isSelected={selectedCertificate?.name === cert.name}
+              isValid={isCertificateValid(cert)}
+              onSelect={handleCertificateSelection}
+              formatExpirationDate={formatExpirationDate}
+            />
+          ))}
         </Fieldset>
       </div>
     </Dialog>
