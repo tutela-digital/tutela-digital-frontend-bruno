@@ -3,6 +3,7 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 
 import { useAppointments } from '@/features/Register/hooks/useAppointments';
+import { formatAppointmentDate } from '@/shared/utils/dateUtils';
 
 interface Props {
   userId: string;
@@ -18,10 +19,7 @@ const ModalAppointment = NiceModal.create(({ userId, action }: Props) => {
     return null;
   }
 
-  // 2025-03-30T10:15:00Z to 30/03/2025 10:15:00 (sempre em UTC)
-  const dateFormated = new Date(data.available_dates.date_time_init)
-    .toLocaleString('pt-BR', { timeZone: 'UTC', hour12: false })
-    .replace(/:\d{2}(?!.*:)/g, '');
+  const dateFormated = formatAppointmentDate(data.available_dates.date_time_init);
 
   return (
     <Dialog
