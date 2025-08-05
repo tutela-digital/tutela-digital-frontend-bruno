@@ -2,6 +2,45 @@ import { RadioButton } from 'primereact/radiobutton';
 
 import { Certificate } from '@/features/Register/types';
 
+function getContainerClasses(isSelected: boolean, isValid: boolean) {
+  if (isSelected)
+    return 'flex items-center h-16 px-2 rounded transition-colors bg-primary/10 border border-primary';
+  if (isValid)
+    return 'flex items-center h-16 px-2 rounded transition-colors hover:bg-gray-100';
+  return 'flex items-center h-16 px-2 rounded transition-colors bg-gray-100 opacity-50 cursor-not-allowed';
+}
+
+function getLabelClasses(isSelected: boolean) {
+  return `flex-1 cursor-pointer${isSelected ? ' font-medium text-primary' : ''}`;
+}
+
+interface CertificateRadioProps {
+  cert: Certificate;
+  isSelected: boolean;
+  isValid: boolean;
+  onSelect: () => void;
+}
+
+function CertificateRadio({
+  cert,
+  isSelected,
+  isValid,
+  onSelect,
+}: CertificateRadioProps) {
+  return (
+    <div className="sr-only">
+      <RadioButton
+        inputId={cert.label}
+        name="certificate-selection"
+        value={cert.label}
+        disabled={!isValid}
+        checked={isSelected}
+        onChange={onSelect}
+      />
+    </div>
+  );
+}
+
 interface CertificateItemProps {
   cert: Certificate;
   isSelected: boolean;
@@ -17,17 +56,8 @@ export function CertificateItem({
   onSelect,
   formatExpirationDate,
 }: CertificateItemProps) {
-  const containerClasses = `flex items-center h-16 px-2 rounded transition-colors ${
-    isSelected
-      ? 'bg-primary/10 border border-primary'
-      : isValid
-        ? 'hover:bg-gray-100'
-        : 'bg-gray-100 opacity-50 cursor-not-allowed'
-  }`;
-
-  const labelClasses = `flex-1 cursor-pointer ${
-    isSelected ? 'font-medium text-primary' : ''
-  }`;
+  const containerClasses = getContainerClasses(isSelected, isValid);
+  const labelClasses = getLabelClasses(isSelected);
 
   function handleInteraction() {
     if (isValid) {
@@ -48,16 +78,12 @@ export function CertificateItem({
         }
       }}
     >
-      <div className="sr-only">
-        <RadioButton
-          inputId={cert.label}
-          name="certificate-selection"
-          value={cert.label}
-          disabled={!isValid}
-          checked={isSelected}
-          onChange={handleInteraction}
-        />
-      </div>
+      <CertificateRadio
+        cert={cert}
+        isSelected={isSelected}
+        isValid={isValid}
+        onSelect={handleInteraction}
+      />
       <label htmlFor={cert.label} className={labelClasses}>
         <div className="flex flex-col">
           <span className="font-semibold">
