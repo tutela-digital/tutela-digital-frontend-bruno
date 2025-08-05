@@ -72,8 +72,10 @@ export function CertificateItem({
       onClick={handleInteraction}
       role="button"
       tabIndex={0}
-      onKeyPress={e => {
+      aria-label={cert.label || '[CERTIFICADO SEM NOME]'}
+      onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
           handleInteraction();
         }
       }}
