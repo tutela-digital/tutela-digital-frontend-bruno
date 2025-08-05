@@ -5,7 +5,7 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { z } from 'zod';
 
-import { formSchema } from './useModalMFA';
+import { formSchema } from '../hooks/useModalMFA';
 
 interface ModalMFAViewProps {
   visible: boolean;

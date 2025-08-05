@@ -1,7 +1,8 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 
+import { useModalMFA } from '../hooks/useModalMFA';
+
 import { ModalMFAView } from './ModalMFAView';
-import { useModalMFA } from './useModalMFA';
 
 /**
  * Este componente precisa ser refatorado, sendo dividido em componentes menores,
