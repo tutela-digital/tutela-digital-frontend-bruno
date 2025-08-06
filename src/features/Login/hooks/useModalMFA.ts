@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { SubmitHandler, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,6 +13,24 @@ import { useLogout } from '@/shared/hooks/useLogout';
 
 import { useDecodedToken } from './useDecodedToken';
 import { DecodedToken } from './useUserStatus';
+
+// Função pura para verificar autorização
+function isAuthorized(decoded: DecodedToken): boolean {
+  return (
+    decoded.groups.includes('MASTER') || decoded.groups.includes('ADDITIONAL')
+  );
+}
+
+// Função pura para tratar erro de autenticação
+function handleAuthError(logout: () => void, onClose?: () => void) {
+  toast({
+    title: 'Erro de autenticação',
+    description: 'Ocorreu um erro ao processar sua autenticação.',
+    variant: 'destructive',
+  });
+  logout();
+  onClose?.();
+}
 
 export const formSchema = z.object({
   code: z
@@ -46,10 +64,7 @@ export function useModalMFA(
       try {
         const decoded = jwtDecode<DecodedToken>(newToken);
         setDecodedToken(decoded);
-        const isAuthorized =
-          decoded.groups.includes('MASTER') ||
-          decoded.groups.includes('ADDITIONAL');
-        if (isAuthorized) {
+        if (isAuthorized(decoded)) {
           navigate(Paths.HOME);
           onSuccess?.();
         } else {
@@ -62,20 +77,14 @@ export function useModalMFA(
           onClose?.();
         }
       } catch {
-        toast({
-          title: 'Erro de autenticação',
-          description: 'Ocorreu um erro ao processar sua autenticação.',
-          variant: 'destructive',
-        });
-        logout();
-        onClose?.();
+        handleAuthError(logout, onClose);
       }
     }
   );
 
-  function handleSubmit(values: z.infer<typeof formSchema>) {
+  const handleSubmit: SubmitHandler<z.infer<typeof formSchema>> = values => {
     validateMFACode(values.code);
-  }
+  };
 
   return {
     decodedToken,
