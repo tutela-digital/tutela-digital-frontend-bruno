@@ -1,25 +1,33 @@
-import { ReactNode } from 'react';
+import { Button } from 'primereact/button';
 
 interface InstallationStepProps {
   stepNumber: number;
-  title: string;
-  children: ReactNode;
+  text: string;
+  buttonOptions?: {
+    label: string;
+    icon: string;
+    onClick: () => void;
+  };
 }
 
-export const InstallationStep = ({
-  stepNumber,
-  title,
-  children,
-}: InstallationStepProps) => {
+export function InstallationStep({ stepNumber, text, buttonOptions }: InstallationStepProps) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3 mb-2">
-        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary text-white text-lg font-medium rounded-full">
-          {stepNumber}
-        </span>
-        <span className="font-medium">{title}</span>
-      </div>
-      {children}
-    </div>
+    <li className="flex items-center gap-2">
+      <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white">
+        {stepNumber}
+      </span>
+      {buttonOptions ? (
+        <Button
+          label={buttonOptions.label}
+          icon={buttonOptions.icon}
+          onClick={buttonOptions.onClick}
+          link
+          className="h-1 px-0 text-slate-600"
+          iconPos="right"
+        />
+      ) : (
+        <span dangerouslySetInnerHTML={{ __html: text }} />
+      )}
+    </li>
   );
-};
+}
