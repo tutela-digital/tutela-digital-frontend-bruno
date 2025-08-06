@@ -1,4 +1,5 @@
-import { useForm } from 'react-hook-form';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { SubmitHandler, useForm } from 'react-hook-form';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
@@ -20,6 +21,53 @@ export const temporaryLoginSchema = personalDataSchema.pick({
   birth_date: true,
 });
 
+// Função pura para requisição
+async function createTemporaryUserRequest(
+  data: z.infer<typeof temporaryLoginSchema>,
+  setToken: (token: string) => void,
+  setTemporaryLogin: (data: z.infer<typeof temporaryLoginSchema>) => void
+) {
+  const formattedDate = data.birth_date.split('/').reverse().join('-');
+  const response = await userApi.post<{ token: string }>(
+    '/users/temporary-login',
+    { ...data, birth_date: formattedDate }
+  );
+  setToken(response.data.token);
+  setTemporaryLogin(data);
+  return response.data;
+}
+
+// Função pura para sucesso
+function handleSuccess(
+  data: { token: string },
+  getStage: (token: string) => any,
+  onSuccess: (() => void) | undefined
+) {
+  onSuccess?.();
+  const stage = getStage(data.token);
+  if (stage) {
+    showModalRegister({ continuation: stage });
+  } else {
+    showModalUserStatus({
+      title: 'Cadastro Completo',
+      description:
+        'Seu cadastro está completo ou aguardando reunião com o cartório, tente fazer login com seu certificado digital.',
+    });
+  }
+}
+
+// Função pura para erro
+function handleError(
+  toast: ReturnType<typeof useToast>['toast'],
+  onClose?: () => void
+) {
+  toast({
+    title: 'Erro ao tentar logar temporariamente',
+    variant: 'destructive',
+  });
+  onClose?.();
+}
+
 export function useTemporaryLoginModal(
   onSuccess?: () => void,
   onClose?: () => void
@@ -36,41 +84,17 @@ export function useTemporaryLoginModal(
   });
 
   const { mutate: createTemporaryUser, isPending } = useMutation({
-    mutationFn: async (data: z.infer<typeof temporaryLoginSchema>) => {
-      const formattedDate = data.birth_date.split('/').reverse().join('-');
-      const response = await userApi.post<{ token: string }>(
-        '/users/temporary-login',
-        { ...data, birth_date: formattedDate }
-      );
-      setToken(response.data.token);
-      setTemporaryLogin(data);
-      return response.data;
-    },
-    onSuccess: data => {
-      onSuccess?.();
-      const stage = getStage(data.token);
-      if (stage) {
-        showModalRegister({ continuation: stage });
-      } else {
-        showModalUserStatus({
-          title: 'Cadastro Completo',
-          description:
-            'Seu cadastro está completo ou aguardando reunião com o cartório, tente fazer login com seu certificado digital.',
-        });
-      }
-    },
-    onError: () => {
-      toast({
-        title: 'Erro ao tentar logar temporariamente',
-        variant: 'destructive',
-      });
-      onClose?.();
-    },
+    mutationFn: (data: z.infer<typeof temporaryLoginSchema>) =>
+      createTemporaryUserRequest(data, setToken, setTemporaryLogin),
+    onSuccess: data => handleSuccess(data, getStage, onSuccess),
+    onError: () => handleError(toast, onClose),
   });
 
-  function handleSubmit(data: z.infer<typeof temporaryLoginSchema>) {
+  const handleSubmit: SubmitHandler<
+    z.infer<typeof temporaryLoginSchema>
+  > = data => {
     createTemporaryUser(data);
-  }
+  };
 
   return {
     form,
