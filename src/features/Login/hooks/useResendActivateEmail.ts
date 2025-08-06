@@ -64,14 +64,14 @@ export function useResendActivateEmail({
   const userId = useAuth(state => state.user_id);
   const token = useAuth(state => state.token);
 
-  const { mutate, isPending } = useMutation({
+  const { mutateAsync, isPending } = useMutation({
     mutationFn: () => resendActivateEmailRequest(userId, token),
     onSuccess: () => handleSuccess(toast, onSuccess),
     onError: error => handleError(toast, error, onError),
   });
 
   return {
-    resendActivateEmail: mutate,
+    resendActivateEmail: mutateAsync,
     isPending,
   };
 }
