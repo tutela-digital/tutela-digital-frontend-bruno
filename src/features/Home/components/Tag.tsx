@@ -23,20 +23,21 @@ interface TagProps {
   setSelectedTags: Dispatch<SetStateAction<string[]>>;
 }
 
-const Tag: React.FC<TagProps> = ({
-  tags,
-  selectedTags,
-  setSelectedTags,
-  isLoading = false,
-}) => {
+// Hook customizado para encapsular lógica de tags
+function useTagManager(
+  tags: Tag[],
+  selectedTags: string[],
+  setSelectedTags: Dispatch<SetStateAction<string[]>>,
+  isLoading: boolean
+) {
   const [newTag, setNewTag] = useState('');
+  const user_id = useAuth(state => state.user_id) as string;
   const { mutate: createTag, isPending } = useCreateTag(afterCreate);
 
   function afterCreate(data: Tag) {
     setSelectedTags([...selectedTags, data.id]);
   }
 
-  const user_id = useAuth(state => state.user_id) as string;
   const isLoadingTags = isLoading || isPending;
 
   const handleAddTag = async () => {
@@ -57,12 +58,39 @@ const Tag: React.FC<TagProps> = ({
         : [...prevSelected, tag]
     );
   };
+
   const filteredTags = tags.filter(tag =>
     tag.name.toLowerCase().includes(newTag.toLowerCase())
   );
+
+  return {
+    newTag,
+    setNewTag,
+    isLoadingTags,
+    handleAddTag,
+    handleSelectTag,
+    filteredTags,
+  };
+}
+
+const Tag: React.FC<TagProps> = ({
+  tags,
+  selectedTags,
+  setSelectedTags,
+  isLoading = false,
+}) => {
+  const {
+    newTag,
+    setNewTag,
+    isLoadingTags,
+    handleAddTag,
+    handleSelectTag,
+    filteredTags,
+  } = useTagManager(tags, selectedTags, setSelectedTags, isLoading);
+
   return (
-    <div className="w-full mt-1">
-      <div className="block text-center mx-auto">
+    <div className="mt-1 w-full">
+      <div className="mx-auto block text-center">
         {tags.length === 0 ? (
           <b>
             2° Passo - É necessário cadastrar e selecionar ao menos uma
@@ -75,9 +103,9 @@ const Tag: React.FC<TagProps> = ({
           </b>
         )}
       </div>
-      <h2 className="text-md mt-4 font-bold mb-4">Categorias*</h2>
+      <h2 className="text-md mt-4 mb-4 font-bold">Categorias*</h2>
 
-      <div className="flex items-center gap-2 mb-4">
+      <div className="mb-4 flex items-center gap-2">
         <InputText
           placeholder="Digite uma nova categoria OU busque por uma categoria"
           className="flex-grow"
@@ -96,7 +124,7 @@ const Tag: React.FC<TagProps> = ({
 
       <div className="flex flex-wrap gap-2">
         {isLoadingTags ? (
-          <div className="flex justify-center w-full">
+          <div className="flex w-full justify-center">
             <ProgressSpinner style={{ width: '50px', height: '50px' }} />
           </div>
         ) : (
