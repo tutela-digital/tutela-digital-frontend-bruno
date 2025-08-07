@@ -29,7 +29,8 @@ export interface PreSignedUrlResponse {
   pre_signed_url: string;
 }
 
-const Dropzone: React.FC = React.memo(() => {
+// Hook customizado para encapsular lógica de seleção/callbacks do Dropzone
+function useDropzoneState() {
   const { data, isPending: isTagsPending } = useGetTagsByUser();
   const [selectedCertificate, setSelectedCertificate] = useState<any>(null);
   const USER_ID = useAuth(state => state.user_id) as string;
@@ -59,32 +60,76 @@ const Dropzone: React.FC = React.memo(() => {
     'Operação de upload ou assinatura em andamento. Se você sair agora, o processo será interrompido.'
   );
 
+  return {
+    data,
+    isTagsPending,
+    selectedCertificate,
+    handleSelectCertificate,
+    selectedTags,
+    setSelectedTags,
+    isLoading,
+    uploadProgress,
+    isLoadingActive,
+    handleDrop,
+  };
+}
+
+// Componente filho para UI de loading
+function DropzoneLoading({
+  isPendingUpload,
+  uploadProgress,
+}: {
+  isPendingUpload: boolean;
+  uploadProgress: number;
+}) {
+  return (
+    <div className="flex h-72 flex-col items-center justify-center gap-4">
+      <ProgressSpinner style={{ width: '3rem', height: '3rem' }} />
+      <span className="text-lg font-semibold">
+        {isPendingUpload
+          ? 'Fazendo upload do arquivo'
+          : 'Realizando a assinatura digital do arquivo'}
+      </span>
+      <div className="w-full max-w-md">
+        <ProgressBar value={uploadProgress} />
+      </div>
+      <Message
+        severity="warn"
+        text={
+          isPendingUpload
+            ? 'Upload em andamento, não feche ou atualize a página'
+            : 'Assinatura digital em andamento, não feche ou atualize a página'
+        }
+      />
+    </div>
+  );
+}
+
+const Dropzone: React.FC = React.memo(() => {
+  const {
+    data,
+    isTagsPending,
+    selectedCertificate,
+    handleSelectCertificate,
+    selectedTags,
+    setSelectedTags,
+    isLoading,
+    uploadProgress,
+    isLoadingActive,
+    handleDrop,
+  } = useDropzoneState();
+
   if (isLoadingActive) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 h-72">
-        <ProgressSpinner style={{ width: '3rem', height: '3rem' }} />
-        <span className="text-lg font-semibold">
-          {isLoading.isPendingUpload
-            ? 'Fazendo upload do arquivo'
-            : 'Realizando a assinatura digital do arquivo'}
-        </span>
-        <div className="w-full max-w-md">
-          <ProgressBar value={uploadProgress} />
-        </div>
-        <Message
-          severity="warn"
-          text={
-            isLoading.isPendingUpload
-              ? 'Upload em andamento, não feche ou atualize a página'
-              : 'Assinatura digital em andamento, não feche ou atualize a página'
-          }
-        />
-      </div>
+      <DropzoneLoading
+        isPendingUpload={isLoading.isPendingUpload}
+        uploadProgress={uploadProgress}
+      />
     );
   }
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 border border-gray-200 rounded shadow-sm gap-4">
+    <div className="flex flex-col items-center justify-center gap-4 rounded border border-gray-200 p-4 shadow-sm">
       <span className="text-2xl font-bold">Upload de arquivos digitais</span>
 
       <div className="w-full">

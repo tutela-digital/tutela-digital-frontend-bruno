@@ -21,10 +21,10 @@ function FilesList({
     <Panel
       headerTemplate={<FilesHeader />}
       footer={<Pagination />}
-      className="shadow-md w-4/5 mx-auto flex flex-col max-w-[1296px]"
+      className="mx-auto flex w-4/5 max-w-[1296px] flex-col shadow-md"
     >
       {isLoading ? (
-        <div className="h-80 w-full flex items-center justify-center">
+        <div className="flex h-80 w-full items-center justify-center">
           <ProgressSpinner></ProgressSpinner>
         </div>
       ) : (
@@ -57,7 +57,7 @@ function FileFilter() {
 //Lista de arquivos
 function FileList({ files }: { files: FileResponse[] }) {
   return (
-    <div className="flex h-fit flex-wrap gap-4 justify-center">
+    <div className="flex h-fit flex-wrap justify-center gap-4">
       {files.map((file, i) => (
         <FileCard key={i} file={file} />
       ))}
@@ -90,9 +90,9 @@ function Pagination() {
 
 function FilesHeader() {
   return (
-    <div className=" bg-slate-50 flex justify-between items-center p-4 border">
+    <div className="flex items-center justify-between border bg-slate-50 p-4">
       <h2 className="text-lg font-semibold">Meus Arquivos</h2>
-      {FileFilter()}
+      <FileFilter />
     </div>
   );
 }
