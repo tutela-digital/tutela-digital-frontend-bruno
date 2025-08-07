@@ -73,4 +73,8 @@ const { state, dispatch } = useFormState();
 6. **React Query** para server state, **Zustand** para client state
 7. **Componentes compostos** para UIs complexas com estado compartilhado
 
-**Objetivo**: Componentes **testáveis** e **reutilizáveis** que seguem Single Responsibility Principle.
+## **Objetivo**: Componentes **testáveis** e **reutilizáveis** que seguem Single Responsibility Principle.
+
+## Instrução Adicional
+
+Analise o componente em questão: ele precisa de refatoração? Caso sim, faça a refatoração seguindo as instruções deste arquivo de prompt. Lembre-se sempre de revisar tudo que foi feito ao final da refatoração para evitar regressões.

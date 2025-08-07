@@ -79,3 +79,9 @@ describe('Counter', () => {
 **Comandos**: `npm test` (watch) | `npm run test:coverage` (cobertura) | `npm run test:ui` (interface visual)
 
 **Objetivo**: Testes que **garantem qualidade** e funcionam como **documentação viva** do comportamento esperado.
+
+---
+
+## Instrução Adicional
+
+Escreva os testes automatizados para este componente com base nas instruções especificadas neste arquivo de prompt. Utilize os exemplos de testes já existentes no projeto como referência, se necessário. Execute os testes com `npx vitest run` e realize quaisquer ajustes no componente até que todos os testes obtenham 100% de aprovação. Caso precise consultar informações adicionais, utilize a documentação disponível em context7.
