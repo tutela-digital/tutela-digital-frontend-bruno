@@ -45,21 +45,35 @@ describe('DropzoneContent', () => {
     expect(input.disabled).toBe(true);
   });
 
-  test('deve chamar onDrop ao soltar arquivos', () => {
+  test('deve chamar onDrop ao soltar arquivos', async () => {
     const onDrop = vi.fn();
-    const useDropzone = require('react-dropzone').useDropzone;
-    vi.spyOn(require('react-dropzone'), 'useDropzone').mockImplementationOnce(
-      (opts: any) => ({
-        getRootProps: () => ({ className: 'mock-dropzone', onClick: vi.fn() }),
-        getInputProps: () => ({ type: 'file', disabled: false }),
-        onDrop: opts.onDrop,
-      })
+    const dropzoneModule = await import('react-dropzone');
+    const spy = vi.spyOn(dropzoneModule, 'useDropzone').mockImplementationOnce(
+      (opts: unknown) =>
+        ({
+          getRootProps: () => ({
+            className: 'mock-dropzone',
+            onClick: vi.fn(),
+          }),
+          getInputProps: () => ({ type: 'file', disabled: false }),
+          onDrop: (opts as { onDrop: unknown }).onDrop,
+          open: vi.fn(),
+          isFocused: false,
+          isDragActive: false,
+          isDragAccept: false,
+          isDragReject: false,
+          isFileDialogActive: false,
+          acceptedFiles: [],
+          fileRejections: [],
+          rootRef: { current: document.createElement('div') },
+          inputRef: { current: document.createElement('input') },
+        }) as import('react-dropzone').DropzoneState
     );
     render(<DropzoneContent selectedTags={['tag']} onDrop={onDrop} />);
     // Simula drop manualmente
     onDrop([{ name: 'file.txt', size: 123 }]);
     expect(onDrop).toHaveBeenCalledWith([{ name: 'file.txt', size: 123 }]);
     // Restaura o mock original
-    vi.spyOn(require('react-dropzone'), 'useDropzone').mockRestore();
+    spy.mockRestore();
   });
 });

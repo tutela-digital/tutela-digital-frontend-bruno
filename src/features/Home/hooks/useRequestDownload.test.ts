@@ -59,9 +59,8 @@ describe('useRequestDownload', () => {
     await act(async () => {
       const { mutateAsync } = result.current;
       await mutateAsync('file-123');
-      const { __mockToast: mockToast } = await import(
-        '@/shared/hooks/use-toast'
-      );
+      const { useToast } = await import('@/shared/hooks/use-toast');
+      const { toast: mockToast } = useToast();
       expect(mockToast).toHaveBeenCalledWith(
         expect.objectContaining({
           title: expect.stringMatching(/sucesso/i),
