@@ -87,9 +87,9 @@ function PersonalData({ onSubmit }: PersonalDataProps) {
           control={form.control}
         >
           <Dropdown
-            options={Object.entries(CIVIL_STATES).map(([, value]) => ({
+            options={Object.entries(CIVIL_STATES).map(([key, value]) => ({
               label: value,
-              value: value,
+              value: key,
             }))}
             optionValue="value"
             optionLabel="label"
