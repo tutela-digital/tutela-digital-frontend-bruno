@@ -38,3 +38,12 @@
   border-radius: 0;
   border: none;
 }
+.secondary-button {
+  background: var(--white);
+  color: var(--primary-color);
+  border-radius: 5px;
+}
+
+* {
+  box-sizing: border-box;
+}
