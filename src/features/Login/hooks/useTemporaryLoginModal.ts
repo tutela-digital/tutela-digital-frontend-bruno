@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { showModalRegister } from '@/features/Register/components/ModalRegister';
 import useAuth from '@/features/Register/hooks/useAuth';
 import useWizard from '@/features/Register/hooks/useWizard';
+import { formatDate } from '@/features/Register/utils/dateFormater';
 import userApi from '@/services/userApi';
 import { useToast } from '@/shared/hooks/use-toast';
 
@@ -93,6 +94,7 @@ export function useTemporaryLoginModal(
   const handleSubmit: SubmitHandler<
     z.infer<typeof temporaryLoginSchema>
   > = data => {
+    data.birth_date = formatDate(data.birth_date);
     createTemporaryUser(data);
   };
 
