@@ -51,7 +51,7 @@ export const PlanTabs = ({
                   key={planItem.id}
                   plan={planItem}
                   isSelected={planId === planItem.id}
-                  isRecommended={isRecommendedPlan(planItem, group.plans)}
+                  isRecommended={isRecommendedPlan(planItem)}
                   hasDiscount={
                     group.interval === 'Annual' ||
                     group.interval === 'SemiAnnual'
