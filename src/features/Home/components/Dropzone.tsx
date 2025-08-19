@@ -21,6 +21,13 @@ export interface FileUploadData {
   extension: string;
   user_id: string;
   tag_ids: string[];
+  additional_information: {
+    ip: string;
+    browser: string;
+    so: string;
+    latitude: string;
+    longitude: string;
+  };
 }
 
 export interface PreSignedUrlResponse {
