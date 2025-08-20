@@ -8,6 +8,7 @@ import {
   PreSignedUrlResponse,
 } from '@/features/Home/components/Dropzone';
 import useAuth from '@/features/Register/hooks/useAuth';
+import useBrowser from '@/features/Register/hooks/useBrowser';
 import queryClient from '@/infra/reactQueryConfig';
 import fileBryApi from '@/services/filesBryApi';
 import { useToast } from '@/shared/hooks/use-toast';
@@ -26,6 +27,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
   const { sortBy, tagIds, pageNumber } = useFilesFilters();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const { browserInfo } = useBrowser();
   const {
     mutate: getPreSignedUrlMutation,
     isPending: isPendingGetPreSignedUrl,
@@ -159,6 +161,13 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
           extension: file.type.split('/').pop() ?? '',
           user_id: userId,
           tag_ids: selectedTags,
+          additional_information: {
+            ip: browserInfo?.ip || '',
+            browser: browserInfo?.browser || '',
+            so: browserInfo?.os || '',
+            latitude: browserInfo?.latitude ? String(browserInfo.latitude) : '',
+            longitude: browserInfo?.longitude ? String(browserInfo.longitude) : '',
+          },
         };
 
         getPreSignedUrlMutation(fileData, {
@@ -197,6 +206,7 @@ export const useFileUpload = (selectedCertificate: DigitalCertificate) => {
       tagIds,
       pageNumber,
       toast,
+      browserInfo,
     ]
   );
 

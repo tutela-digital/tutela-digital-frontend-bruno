@@ -28,7 +28,7 @@ export const NavBar = ({ variant = 'public' }: NavBarProps) => {
         <Button
           label="Sair"
           icon="pi pi-sign-out"
-          className="secondary-button bg-white"
+          className="secondary-button"
           onClick={handleLogout}
         />
       </header>

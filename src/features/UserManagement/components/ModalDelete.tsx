@@ -1,8 +1,7 @@
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
 import { Button } from 'primereact/button';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ModalDelete = NiceModal.create<{ user?: any }>(props => {
+const ModalDelete = NiceModal.create<{ user?: unknown }>(props => {
   const modal = useModal();
   const handleDelete = () => {
     console.log(props.user);
@@ -12,14 +11,14 @@ const ModalDelete = NiceModal.create<{ user?: any }>(props => {
   if (!modal.visible) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div
-        className="backdrop-blur-sm bg-black/30 absolute inset-0"
+        className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={modal.hide}
       ></div>
-      <div className="relative  bg-white rounded w-1/2 max-w-4xl shadow-xl p-4">
-        <h1 className="text-xl mb-4">Remover preposto</h1>
-        <p className="text-slate-600 mb-6">
+      <div className="relative w-1/2 max-w-4xl rounded bg-white p-4 shadow-xl">
+        <h1 className="mb-4 text-xl">Remover preposto</h1>
+        <p className="mb-6 text-slate-600">
           Tem certeza que deseja excluir este preposto?
         </p>
         <div className="flex justify-end gap-2">
@@ -42,7 +41,7 @@ const ModalDelete = NiceModal.create<{ user?: any }>(props => {
   );
 });
 
-export const showModalDelete = (user?: any) =>
+export const showModalDelete = (user?: unknown) =>
   NiceModal.show(ModalDelete, { user });
 
 export default ModalDelete;

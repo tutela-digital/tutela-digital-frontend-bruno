@@ -1,3 +1,5 @@
+import { useEffect, useMemo, useState } from 'react';
+
 import { useModal } from '@ebay/nice-modal-react';
 
 import { showModalAppointment } from '@/features/Login/components/ModalAppointment';
@@ -15,15 +17,89 @@ export function useScheduling() {
   const userId = useWizard(state => state.userId);
   const modal = useModal();
 
-  const {
-    data: availableSlots,
-    isLoading,
-    isError,
-  } = useAvailableSlots({
+  const { data, isLoading, isError } = useAvailableSlots({
     userId: userId!,
     token: token!,
     enabled: step === Step.AGENDAMENTO,
   });
+
+  const [selectedDate, setSelectedDate] = useState<Date>();
+
+  useEffect(() => {
+    if (isError) {
+      toast({
+        title: 'Erro ao carregar datas de agendamento',
+        description: 'Tente novamente mais tarde',
+        variant: 'destructive',
+      });
+    }
+  }, [isError, toast]);
+
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const hasAvailableToday = data.some(item => {
+        const itemDate = new Date(item.date_time_init);
+        return (
+          item.status === 'AVAILABLE' &&
+          itemDate.toDateString() === today.toDateString()
+        );
+      });
+
+      if (hasAvailableToday) {
+        setSelectedDate(today);
+      } else {
+        const firstAvailableDate = data
+          .filter(
+            item =>
+              item.status === 'AVAILABLE' &&
+              new Date(item.date_time_init) > today,
+          )
+          .sort(
+            (a, b) =>
+              new Date(a.date_time_init).getTime() -
+              new Date(b.date_time_init).getTime(),
+          )[0];
+
+        if (firstAvailableDate) {
+          setSelectedDate(new Date(firstAvailableDate.date_time_init));
+        }
+      }
+    }
+  }, [data]);
+
+  const availableDates = useMemo(
+    () =>
+      data
+        ?.filter(item => item.status === 'AVAILABLE')
+        .map(item => new Date(item.date_time_init)),
+    [data],
+  );
+
+  const filteredTimes = useMemo(
+    () =>
+      data
+        ?.filter(item => {
+          const initDate = new Date(item.date_time_init);
+          return (
+            item.status === 'AVAILABLE' &&
+            selectedDate &&
+            initDate.toDateString() === selectedDate.toDateString()
+          );
+        })
+        .map(item => ({
+          label: new Date(item.date_time_init).toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'UTC',
+          }),
+          value: item.id,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [selectedDate, data],
+  );
 
   const handleScheduleSuccess = () => {
     modal.hide();
@@ -50,7 +126,7 @@ export function useScheduling() {
     useScheduleAppointment({
       userId: userId!,
       token: token!,
-      availableSlots,
+      availableSlots: data,
       onSuccess: handleScheduleSuccess,
       onError: handleScheduleError,
     });
@@ -61,10 +137,12 @@ export function useScheduling() {
   };
 
   return {
-    data: availableSlots,
     isLoading,
-    isError,
-    schedule,
     isByScheduling,
+    schedule,
+    selectedDate,
+    availableDates,
+    filteredTimes,
+    handleDateSelect: setSelectedDate,
   };
 }

@@ -13,11 +13,8 @@ interface PlanSummaryProps {
   planGroups: PlanGroup[];
 }
 
-export const PlanSummary = ({ plan, planGroups }: PlanSummaryProps) => {
-  const isRecommended = isRecommendedPlan(
-    plan,
-    planGroups.find(g => g.plans.some(p => p.id === plan.id))?.plans || []
-  );
+export const PlanSummary = ({ plan }: PlanSummaryProps) => {
+  const isRecommended = isRecommendedPlan(plan);
 
   return (
     <>

@@ -16,7 +16,7 @@ export const SideMenu = () => {
     <div className="p-3">
       <div className="flex items-center gap-3">
         <Avatar icon="pi pi-user" shape="circle" size="large" />
-        <div className="flex-col flex">
+        <div className="flex flex-col">
           <span className="text-sm font-bold">{decodedToken?.sub}</span>
           <span className="text-sm">{decodedToken?.upn}</span>
         </div>
@@ -102,8 +102,8 @@ export const SideMenu = () => {
   ];
 
   return (
-    <div className="shadow-md h-full">
-      <Menu model={menuItems} className="w-64" />
+    <div className="h-full shadow-md">
+      <Menu model={menuItems} className="!w-72" /> {/* Pode ser feito via PT */}
     </div>
   );
 };

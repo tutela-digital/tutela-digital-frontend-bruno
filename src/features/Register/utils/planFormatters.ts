@@ -51,14 +51,8 @@ export const getStorageSize = (planName: string) => {
   return match ? match[0].replace(/\s/g, '') : planName;
 };
 
-export const isRecommendedPlan = (plan: Plan, plans: Plan[]) => {
-  if (plans.length === 3) {
-    return plans[1].id === plan.id;
-  }
-  return (
-    plan.name.toLowerCase().includes('5gb') ||
-    plans.indexOf(plan) === Math.floor(plans.length / 2)
-  );
+export const isRecommendedPlan = (plan: Plan) => {
+  return plan.name.toLowerCase().includes('5gb');
 };
 
 export const generateWhatsAppMessage = () => {

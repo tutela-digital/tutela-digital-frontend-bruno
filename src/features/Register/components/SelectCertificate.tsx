@@ -2,17 +2,15 @@
 import { useState } from 'react';
 
 import NiceModal, { useModal } from '@ebay/nice-modal-react';
-import { useMutation } from '@tanstack/react-query';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { Fieldset } from 'primereact/fieldset';
-import { RadioButton } from 'primereact/radiobutton';
 
-import userApi from '@/services/userApi';
-import { useToast } from '@/shared/hooks/use-toast';
-
+import { useLinkCertificate } from '../hooks/useLinkCertificate';
 import { useSelectCertificate } from '../hooks/useSelectCertificate';
 import { Certificate } from '../types';
+
+import { CertificateItem } from './CertificateItem';
 
 export interface SelectCertificateProps {
   id: string;
@@ -24,47 +22,20 @@ export interface SelectCertificateProps {
 const SelectCertificate = NiceModal.create(
   ({ id, certificates, onSuccess, token }: SelectCertificateProps) => {
     const modal = useModal();
-    const { toast } = useToast();
     const [selectedCertificate, setSelectedCertificate] =
       useState<Certificate | null>(null);
-    const { formatExpirationDate, isCertificateValid, sortCertificates } =
-      useSelectCertificate();
-
-    const { mutate, isPending } = useMutation({
-      mutationFn: async (certificate: Certificate) => {
-        const { certificateData } = certificate;
-        const res = await userApi.post<{
-          token: string;
-        }>(`/users/${id}/certificates`, null, {
-          headers: {
-            'X-Client-Cert': encodeURIComponent(certificateData),
-            Authorization: `Bearer ${token}`,
-            'Content-Type': '*/*',
-          },
-        });
-
-        return res.data;
-      },
-      onSuccess: async () => {
-        modal.hide();
-        onSuccess?.();
-      },
-      onError: () => {
-        toast({
-          title: 'Erro ao carregar certificado',
-          description: 'Tente novamente mais tarde',
-          variant: 'destructive',
-        });
-      },
-    });
+    const { sortCertificates } = useSelectCertificate();
+    const { mutate, isPending } = useLinkCertificate({ id, token, onSuccess });
 
     const sortedCertificates = sortCertificates(certificates);
 
-    function handleSelect() {
-      mutate(selectedCertificate!);
-    }
+    const handleSelect = () => {
+      if (selectedCertificate) {
+        mutate(selectedCertificate);
+      }
+    };
 
-    const getButton = () => (
+    const footer = (
       <Button
         onClick={handleSelect}
         disabled={!selectedCertificate || isPending}
@@ -77,65 +48,19 @@ const SelectCertificate = NiceModal.create(
       <Dialog
         visible={modal.visible}
         header="Selecione um Certificado"
-        footer={getButton()}
+        footer={footer}
         onHide={modal.hide}
       >
-        <div className="sm:max-w-[600px] w-full">
+        <div className="w-full sm:max-w-[600px]">
           <Fieldset legend="Escolha um certificado válido da lista abaixo e clique em confirmar.">
-            {sortedCertificates.map(cert => {
-              const isValid = isCertificateValid(cert);
-              return (
-                <div
-                  className={`flex items-center h-16 px-2 rounded transition-colors ${
-                    selectedCertificate?.label === cert.label
-                      ? 'bg-primary/10 border border-primary'
-                      : isValid
-                        ? 'hover:bg-gray-100'
-                        : 'bg-gray-100 opacity-50 cursor-not-allowed'
-                  }`}
-                  key={cert.label}
-                  onClick={() => isValid && setSelectedCertificate(cert)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyPress={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      if (isValid) {
-                        setSelectedCertificate(cert);
-                      }
-                    }
-                  }}
-                >
-                  <div className="sr-only">
-                    <RadioButton
-                      inputId={cert.label}
-                      name="certificate-selection"
-                      value={cert.label}
-                      disabled={!isValid}
-                      checked={selectedCertificate?.label === cert.label}
-                      onChange={() => isValid && setSelectedCertificate(cert)}
-                    />
-                  </div>
-                  <label
-                    htmlFor={cert.label}
-                    className={`flex-1 cursor-pointer ${
-                      selectedCertificate?.label === cert.label
-                        ? 'font-medium text-primary'
-                        : ''
-                    }`}
-                  >
-                    <div className="flex flex-col">
-                      <span className="font-semibold">
-                        {cert.label || '[CERTIFICADO SEM NOME]'}
-                      </span>
-                      <span className="text-sm text-gray-500">
-                        Expira em: {formatExpirationDate(cert.expirationDate)}
-                        {!isValid && ' - Certificado Inválido'}
-                      </span>
-                    </div>
-                  </label>
-                </div>
-              );
-            })}
+            {sortedCertificates.map(cert => (
+              <CertificateItem
+                key={cert.label}
+                certificate={cert}
+                isSelected={selectedCertificate?.label === cert.label}
+                onSelect={setSelectedCertificate}
+              />
+            ))}
           </Fieldset>
         </div>
       </Dialog>

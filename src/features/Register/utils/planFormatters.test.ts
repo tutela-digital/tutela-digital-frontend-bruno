@@ -71,24 +71,16 @@ describe('planFormatters', () => {
       ];
     });
 
-    test('deve identificar plano recomendado (5GB ou do meio)', () => {
-      // Comportamento: plano com "5gb" é sempre recomendado
+    test('deve identificar plano recomendado (apenas 5GB)', () => {
       const planWith5gb = plans.find(p => p.name.toLowerCase().includes('5gb'));
-      expect(isRecommendedPlan(planWith5gb!, plans)).toBe(true);
+      expect(isRecommendedPlan(planWith5gb!)).toBe(true);
     });
 
-    test('deve recomendar plano do meio quando não há 5GB', () => {
-      const plansWithout5gb = [
-        createPlan('1', 'Plano 1GB', 1000),
-        createPlan('3', 'Plano 10GB', 3000),
-      ]; // 2 planos sem 5GB
-
-      const secondPlan = plansWithout5gb[1]; // O segundo plano (10GB)
-      expect(isRecommendedPlan(secondPlan, plansWithout5gb)).toBe(true);
-    });
-
-    test('não deve recomendar nenhum plano se lista vazia', () => {
-      expect(isRecommendedPlan(plans[0], [])).toBe(false);
+    test('não deve recomendar plano que não seja 5GB', () => {
+      const planWithout5gb = plans.find(
+        p => !p.name.toLowerCase().includes('5gb')
+      );
+      expect(isRecommendedPlan(planWithout5gb!)).toBe(false);
     });
   });
 

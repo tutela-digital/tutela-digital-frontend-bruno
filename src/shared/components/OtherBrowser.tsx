@@ -1,27 +1,11 @@
-import { useState } from 'react';
+import { Message } from 'primereact/message';
 
-import { Dialog } from 'primereact/dialog';
-
-const OtherBrowser = () => {
-  const [visible, setVisible] = useState(true);
+export function OtherBrowser() {
   return (
-    <Dialog
-      header="Browser não suportado"
-      onHide={() => {
-        setVisible(visible => !visible);
-      }}
-      visible={visible}
-      className="max-w-2xl"
-    >
-      <div className="flex flex-col gap-4">
-        <span>
-          O navegador detectado não é suportado. Por favor, faça o acesso com o
-          navegador <b>Google Chrome</b> ou <b>Mozilla Firefox</b> para usar a
-          extensão de assinatura digital.
-        </span>
-      </div>
-    </Dialog>
+    <Message
+      severity="warn"
+      text="Desculpe, mas seu navegador não é suportado. Por favor, use o Chrome ou o Firefox para instalar a extensão."
+      className="w-full"
+    />
   );
-};
-
-export default OtherBrowser;
+}
